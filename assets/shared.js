@@ -11,6 +11,7 @@ window.IFRANK = (() => {
     restock:  { label: 'RESTOCK',     icon: '🔄', bg: '#0f2d24', fg: '#01f5a0' },
     low:      { label: 'ใกล้หมด',      icon: '⚠️', bg: '#3a2408', fg: '#ffb95f' },
     sale:     { label: 'SALE',        icon: '🏷️', bg: '#ff4799', fg: '#ffffff' },
+    pop:      { label: 'POP BUDS',    icon: '🍿', bg: '#2a2410', fg: '#ffe9a8' },
   };
 
   /* ================= FLAVORS (card colour) ================= */

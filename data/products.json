@@ -400,6 +400,190 @@
       }
     },
     {
+      "id": "mango-madness",
+      "name": "Mango Madness",
+      "emoji": "🥭⚡",
+      "category": "premium",
+      "strain": "Sativa",
+      "lineage": "Mango Mintality x Platinum",
+      "flavor": "fruit",
+      "terp": "mango, gassy, sweet, funk",
+      "effect": "สดชื่น ครีเอทีฟ ตื่นตัว",
+      "feel": "มะม่วงหวานตัดแก๊สฟังกี้ — สดใส คึกคัก · ดอก pop",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new",
+        "pop"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "myrcene",
+          "level": 65
+        },
+        {
+          "key": "terpinolene",
+          "level": 55
+        },
+        {
+          "key": "limonene",
+          "level": 45
+        }
+      ],
+      "profile": {
+        "citrus": 3,
+        "floral": 1,
+        "earthy": 2,
+        "gas": 4,
+        "sweet": 4,
+        "berry": 1
+      }
+    },
+    {
+      "id": "magic-strawz",
+      "name": "Magic Strawz",
+      "emoji": "🍓🪄",
+      "category": "premium",
+      "strain": "Indica",
+      "lineage": "Magic Marker x Sour Ztrawz",
+      "flavor": "candy",
+      "terp": "strawberry, candy, chemical gas",
+      "effect": "ผ่อนคลาย อารมณ์ดี body นุ่ม",
+      "feel": "สตรอว์เบอร์รี่ลูกอมตัดเคมีแก๊ส — หวานจัดปลายฉุน · ดอก pop",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new",
+        "pop"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "caryophyllene",
+          "level": 65
+        },
+        {
+          "key": "limonene",
+          "level": 55
+        },
+        {
+          "key": "myrcene",
+          "level": 45
+        }
+      ],
+      "profile": {
+        "citrus": 1,
+        "floral": 1,
+        "earthy": 1,
+        "gas": 4,
+        "sweet": 5,
+        "berry": 4
+      }
+    },
+    {
+      "id": "bling-blaow",
+      "name": "Bling Blaow",
+      "emoji": "🍇💎",
+      "category": "premium",
+      "strain": "Hybrid",
+      "lineage": "Gritter Bomb x Gastro Pop",
+      "flavor": "exotic",
+      "terp": "grape, gassy, haze",
+      "effect": "อารมณ์ดี บาลานซ์",
+      "feel": "องุ่นแน่นตัดแก๊สกลิ่นเฮซ — exotic ฟุ้ง · ดอก pop",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new",
+        "pop"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "caryophyllene",
+          "level": 60
+        },
+        {
+          "key": "limonene",
+          "level": 50
+        },
+        {
+          "key": "linalool",
+          "level": 45
+        }
+      ],
+      "profile": {
+        "citrus": 1,
+        "floral": 2,
+        "earthy": 1,
+        "gas": 4,
+        "sweet": 3,
+        "berry": 5
+      }
+    },
+    {
+      "id": "dopamine",
+      "name": "Dopamine",
+      "emoji": "🧠🚀",
+      "category": "premium",
+      "strain": "Hybrid",
+      "lineage": "Grape Gas x Blueberry Banana",
+      "flavor": "exotic",
+      "terp": "grape, gas, floral",
+      "effect": "อารมณ์ดี ครีเอทีฟ โฟกัส",
+      "feel": "องุ่นแก๊สปลายดอกไม้ — ฟุ้งชัด ตัวแรง · ดอก pop",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new",
+        "pop"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "limonene",
+          "level": 60
+        },
+        {
+          "key": "caryophyllene",
+          "level": 55
+        },
+        {
+          "key": "linalool",
+          "level": 50
+        }
+      ],
+      "profile": {
+        "citrus": 1,
+        "floral": 4,
+        "earthy": 1,
+        "gas": 4,
+        "sweet": 3,
+        "berry": 4
+      }
+    },
+    {
       "id": "mango-sunrise",
       "name": "Sunburst Haze",
       "emoji": "☀️🍋",
