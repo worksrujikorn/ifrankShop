@@ -179,6 +179,33 @@ window.IFRANK = (() => {
       fontd: "'Outfit','Anuphan',sans-serif", radius: '20px', pill: '999px',
       brandgrad: 'linear-gradient(180deg,#fff6e0 20%,#ffd36b)', brandw: '800', brandcase: 'none', brandls: '-1.5px', brandsize: '50px',
     }),
+    cny: T('Lunar New Year', 'แดงมงคล ทองอร่าม ลายเมฆจีน', {
+      bg: '#1a0506', bgfx: 'radial-gradient(circle at 50% -10%, rgba(255,196,77,.28), transparent 50%), radial-gradient(circle at 0% 100%, rgba(230,30,40,.25), transparent 55%), radial-gradient(rgba(255,210,110,.06) 1.2px, transparent 1.6px) 0 0 / 22px 22px',
+      card: '#2a0b0c', card2: '#331012', sheet: '#2f0e10', line: '#4a1a1a', line2: '#6b2a22', input: '#220809',
+      accent: '#e8202f', accent2: '#ffc44d', soft: '#ffd98a', on: '#ffffff', mint: '#ffc44d', amber: '#ffc44d',
+      text: '#fff1dc', muted: '#e0b08a', dim: '#a8735a', red: '#ff5a5a',
+      glow: 'rgba(232,32,47,.4)', barbg: 'rgba(26,5,6,.88)', overlay: 'rgba(10,2,2,.8)', btnoff: '#4a1a1a',
+      fontd: "'Outfit','Anuphan',sans-serif", radius: '18px', pill: '999px',
+      brandgrad: 'linear-gradient(180deg,#fff3c4 15%,#ffc44d 60%,#e89a1a)', brandw: '800', brandcase: 'none', brandls: '-1.5px', brandsize: '50px',
+    }),
+    valentine: T('Valentine', 'ชมพูกุหลาบ แดงหัวใจ หวานละมุน', {
+      bg: '#1a0712', bgfx: 'radial-gradient(circle at 15% 0%, rgba(255,92,150,.26), transparent 45%), radial-gradient(circle at 100% 30%, rgba(255,40,80,.16), transparent 45%)',
+      card: '#2a0d1d', card2: '#331224', sheet: '#2e1020', line: '#47192f', line2: '#6a2646', input: '#210a17',
+      accent: '#ff3d7f', accent2: '#ff9ec4', soft: '#ffc2da', on: '#ffffff', mint: '#ff9ec4', amber: '#ffb3a1',
+      text: '#ffeaf3', muted: '#d99ab6', dim: '#9c6a82', red: '#ff4d6d',
+      glow: 'rgba(255,61,127,.38)', barbg: 'rgba(26,7,18,.88)', overlay: 'rgba(10,2,6,.8)', btnoff: '#47192f',
+      fontd: "'Outfit','Anuphan',sans-serif", radius: '22px', pill: '999px',
+      brandgrad: 'linear-gradient(180deg,#ffffff 20%,#ff9ec4)', brandw: '800', brandcase: 'none', brandls: '-1.5px', brandsize: '50px',
+    }),
+    songkran: T('Songkran', 'ฟ้าใส น้ำสาด ดอกไม้สดชื่น', {
+      bg: '#021827', bgfx: 'radial-gradient(circle at 80% -5%, rgba(0,200,255,.3), transparent 50%), radial-gradient(circle at 0% 60%, rgba(255,120,200,.12), transparent 45%), radial-gradient(rgba(140,230,255,.08) 1.5px, transparent 2px) 0 0 / 26px 26px',
+      card: '#06263a', card2: '#0a2f47', sheet: '#0a2c44', line: '#11405e', line2: '#1d5c84', input: '#041f31',
+      accent: '#00c2ff', accent2: '#ff7ac8', soft: '#9fe8ff', on: '#02121d', mint: '#5ff2d0', amber: '#ffd34d',
+      text: '#e8f8ff', muted: '#8fc3dd', dim: '#5a8aa3', red: '#ff6b8a',
+      glow: 'rgba(0,194,255,.38)', barbg: 'rgba(2,24,39,.88)', overlay: 'rgba(0,8,14,.8)', btnoff: '#11405e',
+      fontd: "'Outfit','Anuphan',sans-serif", radius: '22px', pill: '999px',
+      brandgrad: 'linear-gradient(135deg,#ffffff,#9fe8ff 45%,#00c2ff)', brandw: '800', brandcase: 'none', brandls: '-1.5px', brandsize: '50px',
+    }),
     gold: T('Midnight Gold', 'ดำอุ่น ทองหรู แบบ luxury boutique', {
       bg: '#080604', bgfx: 'radial-gradient(circle at 50% 0%, rgba(196,154,60,.14), transparent 45%)',
       card: '#0f0c08', card2: '#15110b', sheet: '#15110b', line: '#211a0e', line2: '#3a2d14', input: '#0a0806',
@@ -247,15 +274,30 @@ window.IFRANK = (() => {
 
   /* ================= FESTIVALS =================
      During a festival the shop switches to its theme automatically (Bangkok date),
-     overriding the theme picked in /admin. Dates are MM-DD, inclusive; a range may
-     wrap past New Year. Add a row (and a theme above) for each new festival. */
+     overriding the theme picked in /admin. Dates are inclusive: MM-DD repeats every
+     year (and may wrap past New Year); YYYY-MM-DD is for festivals that move, like
+     Lunar New Year. The first matching row wins. `palette` recolours product cards
+     and jar lids so they match the festival. */
   const FESTIVALS = [
-    { theme: 'xmas', label: '🎄 Happy Holidays', from: '12-01', to: '01-07' },
+    { theme: 'xmas', label: '🎄 Happy Holidays', from: '12-01', to: '01-07', palette: ['#e8384f', '#ffd36b', '#6fe39a', '#f4ecdc'] },
+    { theme: 'cny', label: '🧧 ตรุษจีน 2027', from: '2027-01-30', to: '2027-02-09', palette: ['#e8202f', '#ffc44d', '#ff8a3d', '#fff1dc'] },
+    { theme: 'valentine', label: '💘 Happy Valentine', from: '02-10', to: '02-15', palette: ['#ff3d7f', '#ff9ec4', '#ff6b6b', '#ffd1e3'] },
+    { theme: 'songkran', label: '💦 สุขสันต์วันสงกรานต์', from: '04-10', to: '04-17', palette: ['#00c2ff', '#ff7ac8', '#5ff2d0', '#ffd34d'] },
   ];
   function festival(now = new Date()) {
-    const md = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' }).slice(5);
-    return FESTIVALS.find((f) => THEMES[f.theme] &&
-      (f.from <= f.to ? md >= f.from && md <= f.to : md >= f.from || md <= f.to)) || null;
+    const ymd = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' }), md = ymd.slice(5);
+    const hit = (f) => {
+      if (f.from.length === 10) return ymd >= f.from && ymd <= f.to;
+      return f.from <= f.to ? md >= f.from && md <= f.to : md >= f.from || md <= f.to;
+    };
+    return FESTIVALS.find((f) => THEMES[f.theme] && hit(f)) || null;
+  }
+  // Card colours for a product: its own flavour, or the festival palette while one is on.
+  function cardColors(key, fest = festival()) {
+    const f = flavor(key);
+    if (!fest?.palette) return f;
+    const c = fest.palette[Math.max(0, Object.keys(FLAVORS).indexOf(key)) % fest.palette.length];
+    return { ...f, c1: c, c2: c };
   }
 
   const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&family=DM+Serif+Display&display=swap';
@@ -329,7 +371,7 @@ window.IFRANK = (() => {
 
   return {
     BADGES, FLAVORS, STRAIN_TYPES, EMOJI_SETS, MOODS, TERPENES, PROFILE_AXES, THEMES, DEFAULT_THEME, FESTIVALS, FONTS_URL,
-    festival,
+    festival, cardColors,
     loadData, fmt, esc, flavor, onColor, badgeHTML, priceSummary, store, thaiDate,
     productMoods, hasProfile, radarSVG,
     themeKey, themeStyle, applyTheme, themePreviewHTML, injectThemePreviewCSS,

@@ -567,7 +567,7 @@
     const available = () => visible().filter((p) => !p.soldOut);
     const first = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')][0].segment; } catch (_) { return [...(e || '🌿')][0]; } };
     const graphemes = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')].length; } catch (_) { return [...(e || '🌿')].length; } };
-    const cssVars = (p) => { const f = flavor(p.flavor); return `--c1:${f.c1};--c2:${f.c2};--ct:${onColor(f.c1)}`; };
+    const cssVars = (p) => { const f = I.cardColors(p.flavor, PREVIEW ? I.FESTIVALS.find((f) => f.theme === PREVIEW) : FEST); return `--c1:${f.c1};--c2:${f.c2};--ct:${onColor(f.c1)}`; };
     function toast(msg) {
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
       clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
