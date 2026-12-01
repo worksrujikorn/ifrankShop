@@ -627,8 +627,62 @@ body.has-dock .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .legend{gap:6px 10px;font-size:11.5px}
 }
 
-body:not([data-pane="day"]) .today-box{display:none} /* other panes get a short hero */
-body:not([data-pane="day"]) .hero{padding-bottom:16px}
+/* ---------- SLIM TOP BAR: the cards below are the focus ---------- */
+.hero{padding:10px 12px 10px 16px;border-radius:18px}
+.hero-top{gap:8px}
+.hero-top > div:first-child{flex:1;min-width:0}
+.hero h1{font-size:19px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:none}
+.kicker{font-size:10px;padding:2px 8px}
+.hero .today-box{display:none}
+.hero-btns{flex:none;flex-wrap:nowrap;gap:5px}
+.hero .sync{height:34px;padding:0 10px}
+#syncBtn span{display:none}
+#syncBtn{width:34px;padding:0;justify-content:center}
+#syncBtn i{width:10px;height:10px}
+.lock-btn{font-size:12px}
+.ring{width:46px;height:46px}
+.ring circle{stroke-width:11}
+.ring-txt b{font-size:13px}
+.ring-txt span{display:none}
+.kicker{white-space:nowrap}
+@media (max-width:520px){.kicker,.h1-long{display:none}.hero h1{margin-top:0;font-size:22px}}
+
+/* ---------- MOTION ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes slidein{from{opacity:0;transform:translateX(calc(var(--dir,1) * 28px))}}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
+.pane{animation:none}
+.pane.enter{animation:slidein .32s cubic-bezier(.2,.8,.2,1)}
+.pane.enter .slot,.pane.enter .panel,.pane.enter .card,.pane.enter .fd-meal,.pane.enter .fd-top,.pane.enter .wk-row,.pane.enter .hrow{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+.pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(2){animation-delay:.05s}
+.pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(3){animation-delay:.1s}
+.pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(4){animation-delay:.15s}
+.pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(5){animation-delay:.2s}
+.pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(n+6){animation-delay:.24s}
+.fd-body.unfold{animation:unfold .28s ease}
+.chev{transition:transform .25s ease}
+.seg{--i:0}
+.seg::before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - 16px) / 5);border-radius:14px;
+  background:linear-gradient(110deg,var(--pink),var(--fire2));box-shadow:0 6px 14px -6px rgba(255,80,40,.7);
+  transform:translateX(calc(var(--i) * (100% + 4px)));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+[data-season="xmas"] .seg::before{background:linear-gradient(110deg,#0F7A43,#1FA35B);box-shadow:0 6px 14px -6px rgba(16,120,70,.7)}
+.seg button{position:relative;z-index:1;transition:color .2s,transform .15s}
+.seg button[aria-selected="true"],[data-season="xmas"] .seg button[aria-selected="true"]{background:transparent;box-shadow:none}
+.seg button[aria-selected="true"] b{animation:pop .35s ease}
+.tab{transition:transform .15s,background-color .2s,box-shadow .2s}
+button:active:not(:disabled),summary:active{transform:scale(.96)}
+.dot:active{transform:scale(.88)}
+.ring .val{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:720px){
+  .seg{position:fixed}
+  .seg::before{top:6px;bottom:calc(6px + env(safe-area-inset-bottom,0px));left:max(8px,env(safe-area-inset-left,0px));
+    width:calc((100% - max(8px,env(safe-area-inset-left,0px)) - max(8px,env(safe-area-inset-right,0px)) - 8px) / 5);
+    transform:translateX(calc(var(--i) * (100% + 2px)))}
+}
+@media (prefers-reduced-motion: reduce){
+  .pane.enter,.pane.enter *,.fd-body.unfold,.seg button b{animation:none!important}
+  .seg::before,.chev,.ring .val{transition:none}
+}
 
 /* ---------- CHRISTMAS (html[data-season="xmas"], Dec 1 – Jan 6, automatic) ---------- */
 .snow,.hero > .lights{display:none}
@@ -673,7 +727,12 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     <div class="hero-top">
       <div>
         <span class="kicker" id="kicker">SOUTHPAW · FIGHT CAMP</span>
-        <h1>ตารางซ้อม Southpaw</h1>
+        <h1><span class="h1-long">ตารางซ้อม </span>Southpaw</h1>
+      </div>
+      <div class="hero-btns">
+        <button type="button" class="sync lock-btn" id="lockBtn" data-state="locked">🔒 ล็อกอยู่</button>
+        <button type="button" class="sync" id="syncBtn" data-state="off"><i></i><span id="syncTxt">กำลังโหลด…</span></button>
+        <button type="button" class="sync" id="setBtn" aria-label="ตั้งค่า">⚙️</button>
       </div>
       <div class="ring" id="ring" aria-label="ความคืบหน้าสัปดาห์นี้">
         <svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" id="ringVal" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg>
@@ -686,11 +745,6 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       <button type="button" class="hero-go" id="heroGo">▶ เริ่มซ้อมวันนี้</button>
       <div class="hero-foot">
         <span class="cheer" id="cheer"></span>
-        <div class="hero-btns">
-          <button type="button" class="sync lock-btn" id="lockBtn" data-state="locked">🔒 ล็อกอยู่</button>
-          <button type="button" class="sync" id="syncBtn" data-state="off"><i></i><span id="syncTxt">กำลังโหลด…</span></button>
-          <button type="button" class="sync" id="setBtn" aria-label="ตั้งค่า">⚙️</button>
-        </div>
       </div>
     </div>
   </header>
@@ -1450,8 +1504,15 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   /* ---------- PANES ---------- */
   var PANES = ['day','food','week','cal','stats'];
   var pane = lsGet('southpaw-pane'); if(PANES.indexOf(pane) < 0) pane = 'day';
+  function animIn(el, dir){
+    if(!el) return;
+    el.style.setProperty('--dir', dir || 1);
+    el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+    clearTimeout(el._enterT); el._enterT = setTimeout(function(){ el.classList.remove('enter'); }, 900);
+  }
   function renderPane(){
     PANES.forEach(function(p){ $('pane-'+p).hidden = p !== pane; });
+    $('seg').style.setProperty('--i', PANES.indexOf(pane));
     document.body.setAttribute('data-pane', pane);
     document.querySelectorAll('#seg button').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.pane === pane)); });
     if(pane === 'day'){ renderTabs(); renderView(); renderHealth(); }
@@ -1461,8 +1522,10 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     else renderStats();
   }
   function setPane(p){
-    if(p !== pane) window.scrollTo(0, 0);
+    var from = PANES.indexOf(pane), changed = p !== pane;
+    if(changed) window.scrollTo(0, 0);
     pane = p; lsSet('southpaw-pane', p); renderPane(); applyLock();
+    if(changed) animIn($('pane-'+p), PANES.indexOf(p) > from ? 1 : -1);
     if(p !== 'day' && !histLoaded) loadHistory().then(function(){ if(pane === p) renderPane(); });
   }
   function renderAll(){ renderHero(); renderPane(); applyLock(); if(sheetKind) refreshSheet(); if(!$('wo').hidden) renderWorkout(); }
@@ -1842,7 +1905,8 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     // iOS keeps focus in a text field when a button is tapped; let go so the screen can re-render
     var a = document.activeElement; if(a && a !== b && (a.tagName==='INPUT' || a.tagName==='TEXTAREA') && !b.closest('#pinOv')) a.blur();
     if(b.dataset.pane){ setPane(b.dataset.pane); return; }
-    if(b.dataset.day !== undefined){ sel = +b.dataset.day; renderTabs(); renderView(); renderFood(); applyLock(); return; }
+    if(b.dataset.day !== undefined){ var nd = +b.dataset.day, od = sel; sel = nd; renderTabs(); renderView(); renderFood(); applyLock();
+      if(nd !== od) animIn($('pane-'+pane), DAY_ORDER.indexOf(nd) > DAY_ORDER.indexOf(od) ? 1 : -1); return; }
     if(b.dataset.k){
       var k = b.dataset.k;
       if(!guard(function(){ toggleSet(k); })) return;
@@ -2225,6 +2289,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   }
   // Which meal is unfolded: the one the user opened on this day, else the first meal still to log.
   var fdExp = null; // {id, mid}; mid '' = all folded
+  var fdLastOpen = '';
   function fdOpenId(id, meals){
     if(fdF) return fdF.mid;
     if(fdExp && fdExp.id === id) return fdExp.mid;
@@ -2280,6 +2345,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       '<div class="fd-links"><button type="button" data-fd-form="x">✏️ พิมพ์เพิ่มเอง</button></div>'+(fdF && fdF.mid === 'x' ? fdFormHtml() : '')+'</div>';
     h += '</div>';
     box.innerHTML = h;
+    var ok = id+'|'+open; if(ok !== fdLastOpen){ fdLastOpen = ok; var ob = open && $('fdm-'+open); ob = ob && ob.querySelector('.fd-body'); if(ob) ob.classList.add('unfold'); }
   }
   function fdSave(id, field){
     var v = fdDay(id); v.ts[field] = Date.now();
