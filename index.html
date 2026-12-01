@@ -157,7 +157,7 @@
     .jar.open .lid { animation: lid-off .5s cubic-bezier(.3,.7,.4,1) forwards; }
     @keyframes lid-off { 40% { translate: 0 -26px; rotate: -18deg; } 100% { translate: 10px -48px; rotate: 32deg; opacity: 0; } }
     .jar.open .glass { box-shadow: inset 0 0 26px color-mix(in srgb, var(--c1) 55%, transparent), 0 0 28px color-mix(in srgb, var(--c1) 45%, transparent); transition: box-shadow .25s; }
-    #productBody.fresh .p-emoji { animation: emoji-pop .6s cubic-bezier(.34,1.56,.64,1) both; }
+    #productBody.fresh .ps-jar .glass { animation: emoji-pop .6s cubic-bezier(.34,1.56,.64,1) both; }
     @keyframes emoji-pop { from { scale: .3; rotate: -25deg; opacity: 0; } }
     #productBody.fresh > :not(.sheet-x):not(.handle) { animation: rise .45s cubic-bezier(.2,.9,.3,1) both; }
     #productBody.fresh > :nth-child(4) { animation-delay: .06s; } #productBody.fresh > :nth-child(5) { animation-delay: .1s; }
@@ -205,26 +205,57 @@
     .drawer-list hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
 
     /* product sheet */
-    .p-top { display: flex; gap: 14px; align-items: center; }
-    .p-emoji { width: 78px; height: 78px; flex-shrink: 0; border-radius: var(--radius); background: color-mix(in srgb, var(--c1) 12%, var(--input)); border: 1px solid color-mix(in srgb, var(--c1) 35%, var(--line)); display: grid; place-items: center; font-size: 38px; white-space: nowrap; }
-    .p-emoji.duo { font-size: 28px; letter-spacing: -1px; }
+    /* ---------- product sheet (jar hero) ---------- */
+    #productBody { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--c1) 22%, transparent), transparent 60%), var(--sheet); }
+    .ps-hero { position: relative; height: 210px; margin: -8px -20px 0; display: grid; place-items: end center; padding-bottom: 6px; overflow: hidden; }
+    .ps-hero::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 220px; height: 26px; margin-left: -110px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 45%, transparent), transparent); }
+    .ps-jar { position: relative; z-index: 1; width: 132px; animation: ps-hover 4s ease-in-out infinite; }
+    @keyframes ps-hover { 50% { translate: 0 -6px; } }
+    .ps-jar .lid { width: 74%; height: 18px; translate: 0 -10px; rotate: -6deg; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+    .ps-jar .neck { height: 7px; }
+    .ps-jar .glass { height: 150px; border-radius: 20px 20px 26px 26px; display: grid; place-items: center;
+      box-shadow: inset 0 0 30px color-mix(in srgb, var(--c1) 45%, transparent), 0 0 40px color-mix(in srgb, var(--c1) 35%, transparent), 0 14px 26px rgba(0,0,0,.35); }
+    .ps-jar .emoji { font-size: 46px; letter-spacing: 2px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+    .ps-aroma { position: absolute; z-index: 2; left: 50%; bottom: 150px; font-size: 18px; opacity: 0; animation: ps-aroma 3.6s ease-out infinite; }
+    .ps-aroma:nth-child(2) { animation-delay: 1.2s; margin-left: -34px; } .ps-aroma:nth-child(3) { animation-delay: 2.4s; margin-left: 22px; }
+    @keyframes ps-aroma { 0% { opacity: 0; translate: 0 10px; scale: .5; } 20% { opacity: .9; } 100% { opacity: 0; translate: 14px -90px; scale: 1.15; rotate: 25deg; } }
+    .ps-head { text-align: center; margin-top: 10px; }
+    .ps-head .p-name { font-size: 28px; }
+    .ps-tags { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .ps-strain { font-size: 10.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .ps-strain.ind { background: #cdb6ff; color: #24123f; } .ps-strain.sat { background: #ffc58a; color: #3a1c00; } .ps-strain.hyb { background: #9ef3c8; color: #06301c; }
+    .ps-feel { position: relative; margin: 18px 0 0; padding: 14px 16px 14px 40px; border-radius: 18px; font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--text);
+      background: color-mix(in srgb, var(--c1) 10%, var(--card)); border: 1px solid color-mix(in srgb, var(--c1) 30%, transparent); }
+    .ps-feel::before { content: "“"; position: absolute; left: 12px; top: 2px; font-family: Georgia, serif; font-size: 44px; line-height: 1; color: var(--c1); }
+    .ps-sec { margin: 20px 0 9px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--dim); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .ps-sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .ps-notes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ps-notes span { padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--card); border: 1px solid color-mix(in srgb, var(--c1) 35%, var(--line)); }
+    .ps-effect { display: flex; gap: 10px; align-items: center; margin-top: 10px; padding: 11px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .ps-effect i { font-style: normal; font-size: 18px; }
+    .ps-terps { display: grid; gap: 9px; }
+    .ps-terp { display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 8px; align-items: center; font-size: 13px; font-weight: 700; }
+    .ps-terp .bar { grid-column: 2 / 4; height: 7px; border-radius: 4px; background: var(--input); overflow: hidden; }
+    .ps-terp .bar i { display: block; height: 100%; border-radius: inherit; width: var(--w); background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 70%, transparent), var(--tc)); animation: grow .9s cubic-bezier(.2,.9,.3,1) both .25s; }
+    @keyframes grow { from { width: 0; } }
+    .ps-terp b { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .ps-prof { display: grid; grid-template-columns: 128px 1fr; gap: 14px; align-items: center; padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+    .ps-prof .radar { width: 128px; height: 128px; }
+    .ps-prof ul { list-style: none; display: grid; gap: 6px; font-size: 11.5px; }
+    .ps-prof li { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 6px; color: var(--muted); }
+    .ps-prof li s { text-decoration: none; height: 5px; border-radius: 3px; background: var(--input); overflow: hidden; }
+    .ps-prof li s i { display: block; height: 100%; width: var(--w); background: var(--ac); border-radius: inherit; animation: grow .9s cubic-bezier(.2,.9,.3,1) both .35s; }
+    .ps-buy { position: sticky; bottom: calc(-24px - var(--safe)); z-index: 3; margin: 20px -20px calc(-24px - var(--safe)); padding: 12px 20px calc(14px + var(--safe));
+      background: linear-gradient(180deg, color-mix(in srgb, var(--sheet) 88%, transparent), var(--sheet) 30%); border-top: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .ps-buy .tiers { margin-bottom: 10px; }
+    .ps-buy .buy { margin-top: 0; }
+    .ps-size { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 700; }
+    .ps-size b { font-family: var(--fontd); font-size: 20px; color: var(--text); }
+    @media (prefers-reduced-motion: reduce) { .ps-jar, .ps-aroma, .ps-terp .bar i, .ps-prof li s i { animation: none !important; } .ps-aroma { display: none; } }
     .p-name { font-family: var(--fontd); font-size: 24px; font-weight: 800; line-height: 1.15; }
-    .p-type { margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--c1); }
-    .p-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-    .rule { height: 1px; background: var(--line); margin: 16px 0; }
-    .row { display: flex; gap: 12px; margin-bottom: 9px; font-size: 13.5px; }
-    .row .l { min-width: 62px; color: var(--dim); font-size: 12px; font-weight: 700; padding-top: 1px; }
-    .row .v { color: var(--muted); }
-    .row .feel { color: var(--soft); font-weight: 600; }
     .terp-chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .tchip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--input); border: 1px solid var(--line2); }
     .tchip b { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
-    .mini-radar { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: center; margin-top: 12px; padding: 12px; border-radius: 16px; background: var(--input); border: 1px solid var(--line); }
-    .mini-radar .radar { width: 130px; height: 130px; }
-    .mini-radar ul { list-style: none; font-size: 12px; display: grid; gap: 4px; }
-    .mini-radar li { display: flex; justify-content: space-between; color: var(--muted); }
-    .mini-radar li b { font-family: var(--mono); font-size: 11px; color: var(--text); }
-    .opt { margin: 18px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--dim); text-transform: uppercase; }
     .tiers { display: flex; gap: 8px; }
     .tier { flex: 1; padding: 10px 6px; border-radius: 14px; background: var(--input); border: 1.5px solid var(--line2); text-align: center; }
     .tier small { display: block; font-size: 11px; font-weight: 800; color: var(--dim); }
@@ -583,7 +614,6 @@
     const visible = () => DB.products.filter((p) => !p.hidden && catOk(p));
     const available = () => visible().filter((p) => !p.soldOut);
     const first = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')][0].segment; } catch (_) { return [...(e || '🌿')][0]; } };
-    const graphemes = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')].length; } catch (_) { return [...(e || '🌿')].length; } };
     const cssVars = (p) => { const f = I.cardColors(p.flavor, PREVIEW ? I.FESTIVALS.find((f) => f.theme === PREVIEW) : FEST); return `--c1:${f.c1};--c2:${f.c2};--ct:${onColor(f.c1)}`; };
     function toast(msg) {
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -837,32 +867,39 @@
       const p = product(sheet.id);
       const tiers = p.prices || [];
       const tier = tiers[sheet.tier] || tiers[0];
-      const row = (l, v, cls = 'v') => (v ? `<div class="row"><span class="l">${l}</span><span class="${cls}">${esc(v)}</span></div>` : '');
+      const col = I.cardColors(p.flavor, PREVIEW ? I.FESTIVALS.find((f) => f.theme === PREVIEW) : FEST).c1;
       const terps = (p.terpenes || []).filter((t) => TERPENES[t.key]);
+      const notes = String(p.terp || '').split(',').map((x) => x.trim()).filter(Boolean);
+      const bits = (() => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(p.emoji || '🌿')].map((x) => x.segment); } catch (_) { return [p.emoji || '🌿']; } })();
+      const st = /indica/i.test(p.strain || '') && !/sativa/i.test((p.strain || '').split('-')[0]) ? 'ind' : /^sativa/i.test(p.strain || '') ? 'sat' : 'hyb';
       $('productBody').style.cssText = cssVars(p);
       $('productBody').innerHTML = `
         <button class="sheet-x" onclick="closeAll()" aria-label="ปิด">✕</button>
         <div class="handle"></div>
-        <div class="p-top">
-          <div class="p-emoji ${graphemes(p.emoji) > 1 ? 'duo' : ''}">${esc(p.emoji || '🌿')}</div>
-          <div style="min-width:0">
-            <div class="p-name">${esc(p.name)}</div>
-            <div class="p-type">${esc([p.strain, p.lineage].filter(Boolean).join(' · '))}</div>
-            <div class="p-badges">${(p.badges || []).map((b) => badgeHTML(b)).join('')}</div>
-          </div>
+        <div class="ps-hero">
+          ${p.soldOut ? '' : `<span class="ps-aroma">${esc(bits[0])}</span><span class="ps-aroma">✨</span><span class="ps-aroma">${esc(bits[bits.length - 1])}</span>`}
+          <div class="ps-jar"><div class="lid"></div><div class="neck"></div><div class="glass"><div class="emoji">${esc(p.emoji || '🌿')}</div></div></div>
         </div>
-        <div class="rule"></div>
-        ${row('เทอร์ปีน', p.terp)}
-        ${row('เอฟเฟกต์', p.effect)}
-        ${row('ฟีล', p.feel, 'feel')}
-        ${terps.length ? `<div class="opt">เทอร์ปีนหลัก</div><div class="terp-chips">${terps.map((t) => `<span class="tchip">${TERPENES[t.key].emoji} ${TERPENES[t.key].name} <b>${t.level}%</b></span>`).join('')}</div>` : ''}
-        ${I.hasProfile(p) ? `<div class="mini-radar">${I.radarSVG(p.profile, { size: 130, labels: false, stroke: flavor(p.flavor).c1, id: 'pm' })}
-          <ul>${Object.entries(PROFILE_AXES).map(([k, a]) => `<li><span>${a.emoji} ${a.label}</span><b>${'●'.repeat(Number(p.profile[k]) || 0)}${'○'.repeat(5 - (Number(p.profile[k]) || 0))}</b></li>`).join('')}</ul></div>` : ''}
-        <div class="opt">เลือกขนาด</div>
-        <div class="tiers">${tiers.map((t, i) => `<button class="tier ${i === sheet.tier ? 'on' : ''}" onclick="pickTier(${i})" ${p.soldOut ? 'disabled' : ''}><small>${esc(t.label)}</small><b class="num">${fmt(t.price)} ฿</b></button>`).join('')}</div>
-        <div class="buy">
-          <div class="stepper"><button onclick="stepQty(-1)" ${p.soldOut ? 'disabled' : ''}>−</button><span>${sheet.qty}</span><button onclick="stepQty(1)" ${p.soldOut ? 'disabled' : ''}>+</button></div>
-          <button class="btn btn-main" onclick="addFromSheet()" ${p.soldOut ? 'disabled' : ''}>${p.soldOut ? 'สินค้าหมดชั่วคราว' : `ใส่ตะกร้า · ${fmt(tier.price * sheet.qty)} ฿`}</button>
+        <div class="ps-head">
+          <div class="p-name">${esc(p.name)}</div>
+          <div class="ps-tags"><span class="ps-strain ${st}">${esc(p.strain || 'Hybrid')}</span>${p.lineage ? `<span class="badge" style="background:var(--input);color:var(--muted)">${esc(p.lineage)}</span>` : ''}${p.soldOut ? '<span class="badge sold-pill">หมดชั่วคราว</span>' : (p.badges || []).map((b) => badgeHTML(b)).join('')}</div>
+        </div>
+        ${p.feel ? `<div class="ps-feel">${esc(p.feel)}</div>` : ''}
+        ${notes.length ? `<div class="ps-sec">กลิ่น</div><div class="ps-notes">${notes.map((n) => `<span>${esc(n)}</span>`).join('')}</div>` : ''}
+        ${p.effect ? `<div class="ps-effect"><i>✨</i><span>${esc(p.effect)}</span></div>` : ''}
+        ${terps.length ? `<div class="ps-sec">เทอร์ปีนหลัก</div><div class="ps-terps">${terps.map((t) => `
+          <div class="ps-terp" style="--tc:${TERPENES[t.key].color || col}"><span>${TERPENES[t.key].emoji}</span><span>${TERPENES[t.key].name}</span><b>${Number(t.level) || 0}%</b>
+            <div class="bar"><i style="--w:${Math.max(4, Math.min(100, Number(t.level) || 0))}%"></i></div></div>`).join('')}</div>` : ''}
+        ${I.hasProfile(p) ? `<div class="ps-sec">โปรไฟล์กลิ่น</div><div class="ps-prof">${I.radarSVG(p.profile, { size: 128, labels: false, stroke: col, id: 'pm' })}
+          <ul>${Object.entries(PROFILE_AXES).map(([k, a]) => `<li><span>${a.emoji} ${a.label}</span><s><i style="--w:${(Number(p.profile[k]) || 0) * 20}%;--ac:${a.color}"></i></s></li>`).join('')}</ul></div>` : ''}
+        <div class="ps-buy">
+          ${tiers.length > 1
+            ? `<div class="tiers">${tiers.map((t, i) => `<button class="tier ${i === sheet.tier ? 'on' : ''}" onclick="pickTier(${i})" ${p.soldOut ? 'disabled' : ''}><small>${esc(t.label)}</small><b class="num">${fmt(t.price)} ฿</b></button>`).join('')}</div>`
+            : `<div class="ps-size"><span>ขนาด ${esc(tier.label)}</span><b class="num">${fmt(tier.price)} ฿</b></div>`}
+          <div class="buy">
+            <div class="stepper"><button onclick="stepQty(-1)" ${p.soldOut ? 'disabled' : ''}>−</button><span>${sheet.qty}</span><button onclick="stepQty(1)" ${p.soldOut ? 'disabled' : ''}>+</button></div>
+            <button class="btn btn-main" onclick="addFromSheet()" ${p.soldOut ? 'disabled' : ''}>${p.soldOut ? 'สินค้าหมดชั่วคราว' : `ใส่ตะกร้า · ${fmt(tier.price * sheet.qty)} ฿`}</button>
+          </div>
         </div>`;
     }
     function pickTier(i) { sheet.tier = i; selTier[sheet.id] = i; renderProduct(); }
@@ -870,7 +907,7 @@
     function addFromSheet() {
       const p = product(sheet.id);
       addToCart(p.id, p.prices[sheet.tier].label, sheet.qty);
-      FX.toCart(document.querySelector('#productBody .p-emoji'), p.emoji);
+      FX.toCart(document.querySelector('#productBody .ps-jar .glass'), p.emoji);
       closeAll();
       if (view === 'shop') renderShop();
     }
