@@ -54,13 +54,13 @@
     .searchbar input:focus { border-color: var(--accent); }
 
     /* ---------- HERO ---------- */
-    .hero { text-align: center; padding: 30px 16px 6px; }
+    .hero { text-align: center; padding: 18px 16px 0; }
     .brand { font-family: var(--fontd); font-size: var(--brandsize); font-weight: var(--brandw); letter-spacing: var(--brandls); text-transform: var(--brandcase); line-height: 1.05; background: var(--brandgrad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .tagline { margin-top: 10px; font-size: 11px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: var(--muted); }
-    .service { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); font-size: 12.5px; font-weight: 500; max-width: 100%; }
+    .tagline { margin-top: 6px; font-size: 10px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase; color: var(--muted); }
+    .service { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); font-size: 12px; font-weight: 500; max-width: 100%; }
 
     /* ---------- CHIPS ---------- */
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 18px 16px 4px; scrollbar-width: none; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px 4px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip { flex-shrink: 0; white-space: nowrap; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; transition: all .15s; }
     .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on); box-shadow: 0 6px 18px var(--glow); }
@@ -69,7 +69,7 @@
     .filterbar button { color: var(--accent); font-weight: 700; }
 
     /* ---------- SECTION ---------- */
-    .section { margin-top: 26px; }
+    .section { margin-top: 22px; }
     .sec-head { display: flex; align-items: center; gap: 9px; padding: 0 16px; }
     .sec-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .sec-name { font-family: var(--fontd); font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
@@ -82,33 +82,33 @@
 
     /* ---------- SHELF (apothecary jars) ---------- */
     .shelf { position: relative; margin-top: 4px; }
-    .track { display: flex; align-items: flex-end; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 30px calc(50% - 59px) 0; position: relative; z-index: 1; }
+    .track { display: flex; align-items: flex-end; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 22px calc(50% - 46px) 0; position: relative; z-index: 1; }
     .track::-webkit-scrollbar { display: none; }
-    .plank { position: relative; height: 16px; margin: -4px 8px 0; border-radius: 3px 3px 8px 8px; z-index: 2; pointer-events: none;
+    .plank { position: relative; height: 12px; margin: -4px 8px 0; border-radius: 3px 3px 8px 8px; z-index: 2; pointer-events: none;
       background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 55%, #6b4a2b) 0 5px, color-mix(in srgb, var(--accent2) 25%, #3b2614) 5px);
       box-shadow: 0 10px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25); }
-    .jar { flex: none; width: 118px; scroll-snap-align: center; cursor: pointer; animation: jar-in .6s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 60ms); }
+    .jar { flex: none; width: 92px; scroll-snap-align: center; cursor: pointer; animation: jar-in .6s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 60ms); }
     @keyframes jar-in { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
     .jar-wob { transform-origin: 50% 100%; will-change: transform; }
     .jar-focus { transform-origin: 50% 100%; will-change: transform; transition: translate .25s cubic-bezier(.34,1.56,.64,1); }
-    .lid { position: relative; width: 72%; height: 15px; margin: 0 auto; border-radius: 6px 6px 3px 3px; transition: translate .25s cubic-bezier(.34,1.56,.64,1);
+    .lid { position: relative; width: 72%; height: 12px; margin: 0 auto; border-radius: 5px 5px 3px 3px; transition: translate .25s cubic-bezier(.34,1.56,.64,1);
       background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 70%, #fff), var(--c1) 40%, color-mix(in srgb, var(--c1) 60%, #000));
       box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.18); }
     .lid::after { content: ""; position: absolute; left: 6px; right: 6px; top: 4px; height: 1px; background: rgba(255,255,255,.35); }
     .neck { width: 64%; height: 6px; margin: 0 auto; background: color-mix(in srgb, var(--text) 16%, transparent); border-radius: 0 0 3px 3px; }
-    .glass { position: relative; height: 140px; border-radius: 16px 16px 20px 20px; overflow: hidden; text-align: center;
+    .glass { position: relative; height: 112px; border-radius: 14px 14px 18px 18px; overflow: hidden; text-align: center;
       background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.13) 20%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.08) 85%, rgba(255,255,255,.02)),
         radial-gradient(ellipse 70% 40% at 50% 100%, color-mix(in srgb, var(--c1) 28%, transparent), transparent 70%);
       border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 0 18px rgba(255,255,255,.05), 0 8px 16px rgba(0,0,0,.25); }
-    .glass::before { content: ""; position: absolute; top: 10px; left: 10px; width: 7px; height: 70%; border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent); }
-    .jar .emoji { font-size: 30px; line-height: 1; margin-top: 30px; letter-spacing: 2px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
-    .label { position: absolute; left: 8px; right: 8px; bottom: 12px; padding: 6px 4px 5px; border-radius: 6px; background: color-mix(in srgb, var(--card) 88%, var(--c1)); border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); }
-    .label .name { font-family: var(--fontd); font-size: 12px; font-weight: 700; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .label .type { font-size: 8.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--c1); margin-top: 2px; }
-    .jar .ribbon { position: absolute; top: 6px; left: 50%; transform: translateX(-50%) scale(.85); transform-origin: top center; white-space: nowrap; }
+    .glass::before { content: ""; position: absolute; top: 9px; left: 8px; width: 5px; height: 70%; border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent); }
+    .jar .emoji { font-size: 24px; line-height: 1; margin-top: 22px; letter-spacing: 1px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+    .label { position: absolute; left: 6px; right: 6px; bottom: 9px; padding: 5px 3px 4px; border-radius: 6px; background: color-mix(in srgb, var(--card) 88%, var(--c1)); border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); }
+    .label .name { font-family: var(--fontd); font-size: 11px; font-weight: 700; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .label .type { font-size: 7.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--c1); margin-top: 2px; }
+    .jar .ribbon { position: absolute; top: 5px; left: 50%; transform: translateX(-50%) scale(.78); transform-origin: top center; white-space: nowrap; }
     .jar .ribbon .badge { padding: 2px 6px; }
-    .shelf-cap { display: flex; align-items: center; gap: 12px; margin: 14px 16px 0; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); min-height: 58px; }
+    .shelf-cap { display: flex; align-items: center; gap: 12px; margin: 12px 16px 0; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); min-height: 58px; }
     .shelf-cap .t { flex: 1; min-width: 0; }
     .shelf-cap b { display: block; font-family: var(--fontd); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shelf-cap span { font-size: 11.5px; color: var(--muted); }
@@ -580,6 +580,7 @@
         return [p.name, p.strain, p.lineage, p.terp, p.feel, terps].join(' ').toLowerCase().includes(query);
       };
 
+      jarHTML.skip = commonBadges();
       let html = '';
       for (const c of DB.categories.filter((c) => cat === 'all' || c.id === cat)) {
         const items = visible().filter((p) => p.category === c.id && match(p)).sort((a, b) => Number(a.soldOut) - Number(b.soldOut));
@@ -597,8 +598,14 @@
       Shelf.mount($('shopList'));
     }
 
+    // A badge on (almost) every product says nothing — leave it off the jars.
+    const commonBadges = () => {
+      const all = visible(), n = (k) => all.filter((p) => (p.badges || []).includes(k)).length;
+      return new Set(Object.keys(I.BADGES).filter((k) => n(k) >= all.length * 0.6));
+    };
     function jarHTML(p, i) {
-      const b = (p.badges || []).find((x) => I.BADGES[x]);
+      const skip = jarHTML.skip || new Set();
+      const b = (p.badges || []).find((x) => I.BADGES[x] && !skip.has(x));
       return `
         <div class="jar ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="--i:${i};${cssVars(p)}">
           <div class="jar-focus"><div class="jar-wob">
@@ -645,7 +652,7 @@
             if (Math.abs(g.w) > 0.01 || Math.abs(target - g.a) > 0.05) moving = true;
             const n = Math.min(1, Math.abs(d) * 1.6);
             g.wob.style.transform = `rotate(${g.a.toFixed(2)}deg)`;
-            g.focus.style.transform = `scale(${(1.08 - n * 0.16).toFixed(3)})`;
+            g.focus.style.transform = `scale(${(1.1 - n * 0.18).toFixed(3)})`;
             g.focus.style.opacity = (1 - n * 0.3).toFixed(2);
           }
           if (best && best !== t.centre) { t.centre = best; caption(t); }
