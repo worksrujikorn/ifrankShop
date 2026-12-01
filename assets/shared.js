@@ -245,6 +245,19 @@ window.IFRANK = (() => {
   };
   const DEFAULT_THEME = 'candy';
 
+  /* ================= FESTIVALS =================
+     During a festival the shop switches to its theme automatically (Bangkok date),
+     overriding the theme picked in /admin. Dates are MM-DD, inclusive; a range may
+     wrap past New Year. Add a row (and a theme above) for each new festival. */
+  const FESTIVALS = [
+    { theme: 'xmas', label: '🎄 Happy Holidays', from: '12-01', to: '01-07' },
+  ];
+  function festival(now = new Date()) {
+    const md = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' }).slice(5);
+    return FESTIVALS.find((f) => THEMES[f.theme] &&
+      (f.from <= f.to ? md >= f.from && md <= f.to : md >= f.from || md <= f.to)) || null;
+  }
+
   const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@500;700&family=DM+Serif+Display&display=swap';
 
   const themeKey = (k) => (THEMES[k] ? k : DEFAULT_THEME);
@@ -315,7 +328,8 @@ window.IFRANK = (() => {
   }
 
   return {
-    BADGES, FLAVORS, STRAIN_TYPES, EMOJI_SETS, MOODS, TERPENES, PROFILE_AXES, THEMES, DEFAULT_THEME, FONTS_URL,
+    BADGES, FLAVORS, STRAIN_TYPES, EMOJI_SETS, MOODS, TERPENES, PROFILE_AXES, THEMES, DEFAULT_THEME, FESTIVALS, FONTS_URL,
+    festival,
     loadData, fmt, esc, flavor, onColor, badgeHTML, priceSummary, store, thaiDate,
     productMoods, hasProfile, radarSVG,
     themeKey, themeStyle, applyTheme, themePreviewHTML, injectThemePreviewCSS,

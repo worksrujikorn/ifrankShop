@@ -315,11 +315,6 @@
 
     /* ---------- SETTINGS ---------- */
     .set-title { padding: 24px 16px 0; }
-    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .theme-opt { border: 2px solid var(--line); border-radius: 24px; padding: 5px; text-align: left; background: var(--card); }
-    .theme-opt.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
-    .theme-opt .nm { display: flex; align-items: center; gap: 6px; padding: 8px 6px 4px; font-weight: 700; font-size: 12.5px; }
-    .theme-opt .nm span { margin-left: auto; font-size: 10px; font-weight: 800; color: var(--accent); }
     .steps { display: grid; gap: 10px; margin-top: 12px; }
     .stp { display: flex; gap: 12px; align-items: center; }
     .stp i { font-style: normal; width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; background: var(--accent); color: var(--on); font-weight: 800; font-family: var(--fontd); }
@@ -348,7 +343,7 @@
     <header class="topbar">
       <div class="topbar-in">
         <button class="sq" onclick="openDrawer()" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-        <button class="theme-pill" onclick="go('settings')"><i></i><span id="themeName">Candy Pop</span></button>
+        <div class="theme-pill"><i></i><span id="themeName">iFrank</span></div>
         <button class="sq" onclick="toggleSearch()" aria-label="ค้นหา"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
         <button class="sq" onclick="openCart()" aria-label="ตะกร้า"><svg class="i" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cnt hidden" id="topCount">0</span></button>
       </div>
@@ -468,11 +463,13 @@
     /* ================= THEME ================= */
     const urlTheme = new URLSearchParams(location.search).get('theme');
     const PREVIEW = THEMES[urlTheme] ? urlTheme : null;
-    const activeTheme = () => PREVIEW || store.get('ifrank_my_theme', null) || I.themeKey(DB?.settings?.theme || store.get('ifrank_shop_theme', I.DEFAULT_THEME));
+    const FEST = I.festival();
+    store.del('ifrank_my_theme'); // customers no longer pick their own theme
+    const activeTheme = () => PREVIEW || FEST?.theme || I.themeKey(DB?.settings?.theme || store.get('ifrank_shop_theme', I.DEFAULT_THEME));
     function setTheme() {
       const k = I.themeKey(activeTheme());
       I.applyTheme(k);
-      $('themeName').textContent = THEMES[k].name;
+      $('themeName').textContent = (!PREVIEW && FEST?.label) || THEMES[k].name;
     }
     setTheme();
     if (PREVIEW) document.body.insertAdjacentHTML('afterbegin', `<div class="preview-bar">👀 ตัวอย่างธีม ${esc(THEMES[PREVIEW].name)}<a href="/">✕ ปิด</a></div>`);
@@ -958,19 +955,8 @@
     /* ================= SETTINGS ================= */
     function renderSettings() {
       if (!DB) return;
-      I.injectThemePreviewCSS();
-      const mine = store.get('ifrank_my_theme', null);
-      const shop = I.themeKey(DB.settings.theme);
-      const cur = I.themeKey(activeTheme());
       $('view-settings').innerHTML = `
         <div class="set-title"><div class="h2">ตั้งค่า</div></div>
-        <div class="panel">
-          <div class="panel-head"><span class="h3">🎨 ธีมของฉัน</span>${mine ? `<button class="link" onclick="setMyTheme(null)">ใช้ธีมของร้าน</button>` : '<span class="pill pill-mint">ใช้ธีมของร้าน</span>'}</div>
-          <div class="small" style="margin-top:4px">เปลี่ยนธีมได้เฉพาะในเครื่องคุณ ไม่กระทบคนอื่น</div>
-          <div class="theme-grid">${Object.entries(THEMES).map(([k, t]) => `
-            <button class="theme-opt ${k === cur ? 'on' : ''}" onclick="setMyTheme('${k}')">${I.themePreviewHTML(k)}
-              <div class="nm">${esc(t.name)}${k === shop ? '<span>ร้านใช้</span>' : ''}</div></button>`).join('')}</div>
-        </div>
         <div class="panel">
           <span class="h3">📸 วิธีสั่งซื้อ</span>
           <div class="steps">${howTo()}</div>
@@ -981,7 +967,7 @@
         </div>
         <div class="panel">
           <span class="h3">🧹 ข้อมูลในเครื่อง</span>
-          <div class="small" style="margin-top:6px">ตะกร้า ประวัติใบสั่งซื้อ และธีม เก็บไว้ในเครื่องนี้เท่านั้น</div>
+          <div class="small" style="margin-top:6px">ตะกร้าและประวัติใบสั่งซื้อ เก็บไว้ในเครื่องนี้เท่านั้น</div>
           <button class="btn btn-ghost btn-block" style="margin-top:12px" onclick="clearLocal()">ล้างข้อมูลในเครื่อง</button>
         </div>`;
     }
@@ -989,13 +975,9 @@
       return [['เลือกสินค้า', 'เลือกสายพันธุ์และขนาด กด + ใส่ตะกร้า'], ['ยืนยันออเดอร์', 'เปิดตะกร้า ตรวจรายการ แล้วกดยืนยัน'], ['แคปส่งในแชท', 'แคปใบสั่งซื้อ (หรือกดบันทึกรูป) ส่งในแชทที่คุยกับเรา']]
         .map(([b, d], i) => `<div class="stp"><i>${i + 1}</i><div><b>${b}</b>${d}</div></div>`).join('');
     }
-    function setMyTheme(k) {
-      if (k && k !== I.themeKey(DB.settings.theme)) store.set('ifrank_my_theme', k); else store.del('ifrank_my_theme');
-      setTheme(); renderSettings();
-    }
     function clearLocal() {
-      if (!confirm('ล้างตะกร้า ประวัติใบสั่งซื้อ และธีมในเครื่องนี้?')) return;
-      ['ifrank_cart', 'ifrank_orders', 'ifrank_my_theme', 'ifrank_note'].forEach(store.del);
+      if (!confirm('ล้างตะกร้าและประวัติใบสั่งซื้อในเครื่องนี้?')) return;
+      ['ifrank_cart', 'ifrank_orders', 'ifrank_note'].forEach(store.del);
       cart = []; orders = []; currentOrderId = null;
       setTheme(); updateCart(); renderSettings(); toast('ล้างแล้ว ✓');
     }

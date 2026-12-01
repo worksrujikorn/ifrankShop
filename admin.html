@@ -702,6 +702,7 @@
         <div class="panel">
           <h3>🎨 ธีมหน้าร้าน</h3>
           <div class="desc">กดเลือกธีม แล้วกด <b>บันทึก &amp; เผยแพร่</b> — ลูกค้าจะเห็นธีมใหม่ทันที · อยากดูแบบเต็มจอกด “ดูเต็มจอ” (ยังไม่เปลี่ยนจริง)</div>
+          ${IFRANK.festival() ? `<div class="desc" style="margin-top:6px">🎉 ตอนนี้อยู่ช่วงเทศกาล หน้าร้านใช้ธีม <b>${esc(THEMES[IFRANK.festival().theme].name)}</b> อัตโนมัติ ธีมที่เลือกด้านล่างจะกลับมาใช้หลังจบเทศกาล</div>` : ''}
           <div class="theme-grid">
             ${Object.entries(THEMES).map(([k, t]) => `
               <div class="theme-opt ${k === cur ? 'on' : ''}" role="button" tabindex="0" data-act="theme" data-k="${k}" style="cursor:pointer">
