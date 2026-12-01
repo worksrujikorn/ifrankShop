@@ -87,7 +87,7 @@
     /* ---------- SHELF (apothecary jars) ---------- */
     .shelf { position: relative; margin-top: 4px; }
     .track { display: flex; align-items: flex-end; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 22px calc(50% - 46px) 0; position: relative; z-index: 1; }
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 22px 0 0; position: relative; z-index: 1; }
     .track::-webkit-scrollbar { display: none; }
     .plank { position: relative; height: 12px; margin: -4px 8px 0; border-radius: 3px 3px 8px 8px; z-index: 2; pointer-events: none;
       background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 55%, #6b4a2b) 0 5px, color-mix(in srgb, var(--accent2) 25%, #3b2614) 5px);
@@ -525,13 +525,13 @@
     .jar .glass { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
     .jar .emoji { position: relative; z-index: 2; transition: transform .55s cubic-bezier(.34,1.56,.64,1), filter .3s; }
     .jar .label, .jar .ribbon { transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .25s; }
-    .jar.pop .glass { overflow: visible; transform: perspective(380px) rotateX(18deg);
+    .track.inview .jar.pop .glass { overflow: visible; transform: perspective(380px) rotateX(18deg);
       box-shadow: inset 0 0 22px color-mix(in srgb, var(--c1) 40%, transparent), 0 0 26px color-mix(in srgb, var(--c1) 30%, transparent), 0 16px 22px rgba(0,0,0,.45); }
-    .jar.pop .emoji { transform: translateY(-44px) scale(1.55); filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
-    .jar.pop .lid { translate: 14px -20px; rotate: 16deg; }
-    .jar.pop .label { transform: translateY(3px) scale(1.06); }
-    .jar.pop .ribbon { opacity: 0; }
-    .jar.tin.pop .emoji { transform: translateY(-36px) scale(1.6); }
+    .track.inview .jar.pop .emoji { transform: translateY(-44px) scale(1.55); filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+    .track.inview .jar.pop .lid { translate: 14px -20px; rotate: 16deg; }
+    .track.inview .jar.pop .label { transform: translateY(3px) scale(1.06); }
+    .track.inview .jar.pop .ribbon { opacity: 0; }
+    .track.inview .jar.tin.pop .emoji { transform: translateY(-36px) scale(1.6); }
     @media (hover: hover) {
       .jar:hover .glass { overflow: visible; transform: perspective(380px) rotateX(18deg); }
       .jar:hover .emoji { transform: translateY(-44px) scale(1.55); filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
@@ -539,6 +539,9 @@
       .jar:hover .ribbon { opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) { .jar .glass, .jar .emoji, .jar .lid, .jar .label { transition: none; } }
+    /* side spacers so the first and last jar can reach the centre (iOS ignores end padding in flex scrollers) */
+    .track::before, .track::after { content: ""; flex: none; width: calc(50% - 62px); }
+    .track.inview .jar.pop .glass, .track.inview .jar.pop .emoji, .track.inview .jar.pop .lid { transition-delay: .12s; }
 </style>
 </head>
 <body>
@@ -815,10 +818,13 @@
           const t = { el, cap: el.parentNode.querySelector('.shelf-cap'), x: el.scrollLeft, v: 0, centre: null,
             jars: [...el.querySelectorAll('.jar')].map((jar, i) => ({ jar, wob: jar.querySelector('.jar-wob'), focus: jar.querySelector('.jar-focus'), a: 0, w: 0, k: 0.05 + (i % 3) * 0.012 })) };
           el.addEventListener('scroll', kick, { passive: true });
+          seen.observe(el);
           return t;
         });
         kick();
       }
+      // jars stay closed until their shelf is scrolled into view, then the centre one opens
+      const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('inview', e.intersectionRatio >= 0.65)), { threshold: [0, 0.65, 1] });
       function kick() { idleAt = performance.now() + 400; if (!raf) raf = requestAnimationFrame(step); }
       function step(now) {
         raf = 0;
