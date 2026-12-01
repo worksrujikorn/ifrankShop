@@ -519,6 +519,26 @@
     .ps-jar.tin .glass { height: 104px; border-radius: 14px 14px 20px 20px;
       box-shadow: inset 0 0 26px rgba(120,90,255,.35), 0 0 40px color-mix(in srgb, var(--c1) 40%, #5b3cff), 0 14px 26px rgba(0,0,0,.4); }
     .ps-jar.tin .emoji { font-size: 40px; }
+    /* focused jar: the jar tips back and its contents pop up out of the mouth (lid flips aside) */
+    .track { padding-top: 48px; }
+    .jar .lid { transition: translate .45s cubic-bezier(.34,1.56,.64,1), rotate .45s cubic-bezier(.34,1.56,.64,1); }
+    .jar .glass { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.34,1.56,.64,1), box-shadow .3s; }
+    .jar .emoji { position: relative; z-index: 2; transition: transform .55s cubic-bezier(.34,1.56,.64,1), filter .3s; }
+    .jar .label, .jar .ribbon { transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .25s; }
+    .jar.pop .glass { overflow: visible; transform: perspective(380px) rotateX(18deg);
+      box-shadow: inset 0 0 22px color-mix(in srgb, var(--c1) 40%, transparent), 0 0 26px color-mix(in srgb, var(--c1) 30%, transparent), 0 16px 22px rgba(0,0,0,.45); }
+    .jar.pop .emoji { transform: translateY(-44px) scale(1.55); filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+    .jar.pop .lid { translate: 14px -20px; rotate: 16deg; }
+    .jar.pop .label { transform: translateY(3px) scale(1.06); }
+    .jar.pop .ribbon { opacity: 0; }
+    .jar.tin.pop .emoji { transform: translateY(-36px) scale(1.6); }
+    @media (hover: hover) {
+      .jar:hover .glass { overflow: visible; transform: perspective(380px) rotateX(18deg); }
+      .jar:hover .emoji { transform: translateY(-44px) scale(1.55); filter: drop-shadow(0 10px 10px rgba(0,0,0,.55)); }
+      .jar:hover .lid { translate: 14px -20px; rotate: 16deg; }
+      .jar:hover .ribbon { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .jar .glass, .jar .emoji, .jar .lid, .jar .label { transition: none; } }
 </style>
 </head>
 <body>
@@ -820,7 +840,7 @@
             g.focus.style.transform = `scale(${(1.1 - n * 0.18).toFixed(3)})`;
             g.focus.style.opacity = (1 - n * 0.3).toFixed(2);
           }
-          if (best && best !== t.centre) { t.centre = best; caption(t); }
+          if (best && best !== t.centre) { t.centre = best; for (const g of t.jars) g.jar.classList.toggle('pop', g === best); caption(t); }
         }
         if (moving) raf = requestAnimationFrame(step);
       }
