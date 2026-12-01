@@ -344,6 +344,7 @@
     let storage = 'static';
     let tab = 'dashboard';
     let ORDERS = null, ordersErr = '', orderFilter = 'new';
+    let VISITS = null; // { total, today, days:[{date,n}] } from /api/visits
     let filterCat = 'all';
     let search = '';
     let ed = null;            // editor draft
@@ -487,6 +488,7 @@
 
     async function loadOrders(silent) {
       if (storage !== 'kv') { ORDERS = []; return; }
+      fetch('/api/visits', { cache: 'no-store' }).then((r) => r.json()).then((v) => { VISITS = v; if (tab === 'dashboard') render(); }).catch(() => {});
       try {
         const r = await fetch('/api/orders', { headers: { 'x-admin-password': PW }, cache: 'no-store' });
         const j = await r.json().catch(() => ({}));
@@ -553,6 +555,11 @@
           <div class="kpi"><div class="kpi-top">รอยืนยัน<i>🧾</i></div><b>${pending.length} <small>ออเดอร์</small></b><div class="sub ${pending.length ? 'warn' : ''}">รวม ฿${fmt(pending.reduce((a, o) => a + o.total, 0))}</div></div>
           <div class="kpi"><div class="kpi-top">สายพันธุ์พร้อมขาย<i>🌿</i></div><b>${ready.length} <small>/ ${shown.length} ชนิด</small></b><div class="sub ${low.length ? 'warn' : 'ok'}">${low.length ? `⚠️ ${low.length} ชนิดใกล้หมด` : '✓ สต็อกปกติ'}</div></div>
           <div class="kpi"><div class="kpi-top">ออเดอร์วันนี้<i>📈</i></div><b>${todays.length} <small>ออเดอร์</small></b><div class="sub">มูลค่ารวม ฿${fmt(todays.reduce((a, o) => a + o.total, 0))}</div></div>
+          ${VISITS && VISITS.days?.length ? (() => { const d = VISITS.days.slice().reverse(), max = Math.max(1, ...d.map((x) => x.n)); return `
+          <div class="kpi" style="grid-column:1/-1"><div class="kpi-top">ผู้เข้าชมหน้าร้าน<i>👀</i></div>
+            <div style="display:flex;align-items:flex-end;gap:14px"><div><b>${fmt(VISITS.today)} <small>วันนี้</small></b><div class="sub">รวมทั้งหมด ${fmt(VISITS.total)} ครั้ง</div></div>
+              <div style="flex:1;display:flex;align-items:flex-end;gap:3px;height:44px" title="14 วันล่าสุด">${d.map((x) => `<i style="flex:1;border-radius:3px;background:var(--gold2);opacity:${x.date === d[d.length - 1].date ? 1 : .45};height:${Math.max(6, Math.round((x.n / max) * 100))}%" title="${x.date}: ${x.n}"></i>`).join('')}</div></div>
+            <div class="sub" style="margin-top:6px">นับ 1 ครั้งต่อเครื่องต่อวัน · กราฟ 14 วันล่าสุด</div></div>`; })() : ''}
         </div>
 
         <div class="h-row"><h3>คำสั่งด่วน</h3></div>

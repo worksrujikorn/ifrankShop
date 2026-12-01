@@ -138,6 +138,8 @@
     .legal { display: flex; gap: 10px; text-align: left; margin-top: 18px; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); background: color-mix(in srgb, var(--amber) 7%, transparent); font-size: 11.5px; color: var(--muted); }
     .legal b { color: var(--amber); display: block; margin-bottom: 2px; font-size: 12px; }
     .copy { margin-top: 16px; font-size: 11px; color: var(--dim); }
+    .visits { margin-top: 6px; font-size: 10.5px; color: var(--dim); opacity: .8; min-height: 14px; }
+    .visits:empty { display: none; }
 
     /* ---------- "more below" hint ---------- */
     .more-hint { position: fixed; left: 50%; bottom: calc(var(--tabh) + var(--safe) + 14px); z-index: 39; display: flex; align-items: center; gap: 8px;
@@ -149,6 +151,25 @@
     .more-hint svg { width: 16px; height: 16px; color: var(--accent); animation: hint-bob 1.4s ease-in-out infinite; }
     @keyframes hint-bob { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
     @media (prefers-reduced-motion: reduce) { .more-hint svg { animation: none; } }
+
+    /* ---------- tap effects ---------- */
+    .fx { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; font-size: 22px; line-height: 1; will-change: transform, opacity; }
+    .jar.open .lid { animation: lid-off .5s cubic-bezier(.3,.7,.4,1) forwards; }
+    @keyframes lid-off { 40% { translate: 0 -26px; rotate: -18deg; } 100% { translate: 10px -48px; rotate: 32deg; opacity: 0; } }
+    .jar.open .glass { box-shadow: inset 0 0 26px color-mix(in srgb, var(--c1) 55%, transparent), 0 0 28px color-mix(in srgb, var(--c1) 45%, transparent); transition: box-shadow .25s; }
+    #productBody.fresh .p-emoji { animation: emoji-pop .6s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes emoji-pop { from { scale: .3; rotate: -25deg; opacity: 0; } }
+    #productBody.fresh > :not(.sheet-x):not(.handle) { animation: rise .45s cubic-bezier(.2,.9,.3,1) both; }
+    #productBody.fresh > :nth-child(4) { animation-delay: .06s; } #productBody.fresh > :nth-child(5) { animation-delay: .1s; }
+    #productBody.fresh > :nth-child(6) { animation-delay: .14s; } #productBody.fresh > :nth-child(7) { animation-delay: .18s; }
+    #productBody.fresh > :nth-child(8) { animation-delay: .22s; } #productBody.fresh > :nth-child(9) { animation-delay: .26s; }
+    #productBody.fresh > :nth-child(10) { animation-delay: .3s; } #productBody.fresh > :nth-child(n+11) { animation-delay: .34s; }
+    @keyframes rise { from { opacity: 0; translate: 0 14px; } }
+    .sq.catch { animation: catch .45s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes catch { 30% { scale: 1.22; rotate: -8deg; } 60% { scale: .94; rotate: 4deg; } }
+    .sq.catch::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; border: 2px solid var(--accent); animation: ring .6s ease-out forwards; }
+    @keyframes ring { to { inset: -14px; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .jar.open .lid, #productBody.fresh *, #productBody.fresh > *, .sq.catch, .sq.catch::after { animation: none !important; } }
 
     /* ---------- CART BAR + TAB BAR ---------- */
     .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; pointer-events: none; }
@@ -415,6 +436,7 @@
           </div>
           <div class="legal"><span>⚠️</span><div><b>คำเตือนตามกฎหมาย</b>จำหน่ายเฉพาะผู้มีอายุ 20 ปีบริบูรณ์ขึ้นไป · ห้ามจำหน่ายแก่สตรีมีครรภ์และสตรีให้นมบุตร</div></div>
           <div class="copy" id="copyright"></div>
+          <div class="visits" id="visits"></div>
         </footer>
       </section>
 
@@ -520,6 +542,7 @@
     async function init() {
       try { DB = (await I.loadData()).data; }
       catch (e) { $('shopList').innerHTML = '<div class="empty">โหลดเมนูไม่สำเร็จ ลองรีเฟรชอีกครั้งนะคะ</div>'; return; }
+      countVisit();
       const s = DB.settings || {};
       store.set('ifrank_shop_theme', I.themeKey(s.theme));
       setTheme();
@@ -702,6 +725,7 @@
         if (e.target.closest('[data-add]')) {
           if (p.soldOut) return;
           addToCart(p.id, p.prices[selTier[p.id] || 0].label, 1);
+          FX.toCart(e.target.closest('[data-add]'), p.emoji);
           if (jar) { jar.classList.remove('bump'); void jar.offsetWidth; jar.classList.add('bump'); Shelf.nudge(jar, 3); }
           return;
         }
@@ -713,8 +737,10 @@
         const track = jar.parentNode, r = jar.getBoundingClientRect(), box = track.getBoundingClientRect();
         const off = r.left + r.width / 2 - (box.left + box.width / 2);
         if (Math.abs(off) > r.width * 0.6) { track.scrollBy({ left: off, behavior: 'smooth' }); return; }   // bring it to the middle first
-        jar.classList.add('lift'); Shelf.nudge(jar, -2);                                              // lift it off the shelf
-        setTimeout(() => { jar.classList.remove('lift'); openProduct(jar.dataset.id); }, 230);
+        jar.classList.add('lift', 'open'); Shelf.nudge(jar, -2);                                      // lift it, pop the lid
+        FX.aroma(jar.querySelector('.lid'), product(jar.dataset.id)?.emoji);
+        setTimeout(() => { openProduct(jar.dataset.id); }, 380);
+        setTimeout(() => { jar.classList.remove('lift', 'open'); }, 700);
       }
     });
 
@@ -742,12 +768,69 @@
     setTimeout(() => { hintDone = true; queueHint(); }, 6000);   // don't sit on top of the shelf card for long
     function scrollToMore() { hintDone = true; belowFold()[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' }); queueHint(); }
 
+
+    /* ================= VISITS =================
+       One visit per device per Bangkok day; the running total sits quietly in the footer. */
+    async function countVisit() {
+      if (PREVIEW) return;
+      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+      let v = null;
+      try {
+        if (store.get('ifrank_visit_day', '') !== today) {
+          v = await (await fetch('/api/visits', { method: 'POST' })).json();
+          if (v.ok) store.set('ifrank_visit_day', today);
+        }
+        if (!v?.ok) v = await (await fetch('/api/visits', { cache: 'no-store' })).json();
+      } catch (_) { return; }
+      if (v && v.total) $('visits').textContent = `👀 เข้าชมแล้ว ${fmt(v.total)} ครั้ง · วันนี้ ${fmt(v.today)}`;
+    }
+
+
+    /* ================= TAP EFFECTS =================
+       Opening a jar pops its lid and lets the "aroma" (the product's emoji) drift out;
+       adding to the cart flies the emoji into the cart button. */
+    const FX = (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const split = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')].map((x) => x.segment); } catch (_) { return [...(e || '🌿')]; } };
+      const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      function sprite(text, x, y, size) {
+        const el = document.createElement('div'); el.className = 'fx'; el.textContent = text;
+        el.style.fontSize = size + 'px'; el.style.left = x - size / 2 + 'px'; el.style.top = y - size / 2 + 'px';
+        document.body.appendChild(el); return el;
+      }
+      function aroma(fromEl, emoji) {                 // a puff of emoji rising out of the jar
+        if (calm || !fromEl) return;
+        const [x, y] = centre(fromEl), bits = split(emoji).concat(['✨', '✨']);
+        for (let i = 0; i < 9; i++) {
+          const el = sprite(bits[i % bits.length], x, y, 14 + Math.random() * 12);
+          const dx = (Math.random() - .5) * 140, dy = -70 - Math.random() * 90, r = (Math.random() - .5) * 120;
+          el.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { opacity: 1, offset: .2 },
+            { transform: `translate(${dx}px,${dy}px) rotate(${r}deg) scale(1.1)`, opacity: 0 }],
+            { duration: 700 + Math.random() * 400, delay: i * 25, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }).onfinish = () => el.remove();
+        }
+      }
+      function toCart(fromEl, emoji) {                // emoji arcs into the cart button, which catches it
+        const cartBtn = $('topCount').parentNode;
+        const done = () => { cartBtn.classList.remove('catch'); void cartBtn.offsetWidth; cartBtn.classList.add('catch'); navigator.vibrate?.(12); };
+        if (calm || !fromEl) return done();
+        const [x0, y0] = centre(fromEl), [x1, y1] = centre(cartBtn), dx = x1 - x0, dy = y1 - y0;
+        const el = sprite(split(emoji)[0], x0, y0, 30);
+        el.animate([{ transform: 'translate(0,0) scale(1)' },
+          { transform: `translate(${dx * .45}px,${Math.min(dy, 0) - 90}px) scale(1.25) rotate(-20deg)`, offset: .45 },
+          { transform: `translate(${dx}px,${dy}px) scale(.35) rotate(20deg)`, opacity: .6 }],
+          { duration: 620, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' }).onfinish = () => { el.remove(); done(); };
+      }
+      return { aroma, toCart };
+    })();
+
     function clearTerp() { terpFilter = null; renderShop(); }
 
     /* ================= PRODUCT SHEET ================= */
     function openProduct(id) {
       sheet = { id, tier: selTier[id] || 0, qty: 1 };
       renderProduct();
+      $('productBody').classList.add('fresh');
+      setTimeout(() => $('productBody').classList.remove('fresh'), 900);
       open('productSheet');
     }
     function renderProduct() {
@@ -787,6 +870,7 @@
     function addFromSheet() {
       const p = product(sheet.id);
       addToCart(p.id, p.prices[sheet.tier].label, sheet.qty);
+      FX.toCart(document.querySelector('#productBody .p-emoji'), p.emoji);
       closeAll();
       if (view === 'shop') renderShop();
     }
