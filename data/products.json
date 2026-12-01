@@ -13,25 +13,28 @@
   },
   "categories": [
     {
-      "id": "homegrow",
-      "name": "Homegrow",
-      "icon": "🌿",
-      "subtitle": "ปลูกเอง ใส่ใจเอง — จากมือเรา ถึงมือคุณ · 80 ฿/g",
-      "color": "#01f5a0"
-    },
-    {
       "id": "premium",
       "name": "Premium Select",
       "icon": "💎",
       "subtitle": "Flavors Hunt · Hand trimmed · Top shelf",
-      "color": "#ff4799"
+      "color": "#ff4799",
+      "eyebrow": "⭐ Top Shelf · คัดเกรดพิเศษ"
     },
     {
       "id": "resin",
       "name": "Sticky Runtz",
       "icon": "🍬",
       "subtitle": "Live Resin Concentrate · เหนียวหนึบ หอมฟุ้งทุกหยด",
-      "color": "#ffb95f"
+      "color": "#ffb95f",
+      "eyebrow": "🔥 Concentrate · เข้มข้นพิเศษ"
+    },
+    {
+      "id": "homegrow",
+      "name": "Homegrow",
+      "icon": "🌿",
+      "subtitle": "ปลูกเอง ใส่ใจเอง — จากมือเรา ถึงมือคุณ · 80 ฿/g",
+      "color": "#01f5a0",
+      "eyebrow": "💸 สายคุ้ม · ราคาเบา ๆ"
     }
   ],
   "products": [

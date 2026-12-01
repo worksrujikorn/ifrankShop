@@ -77,6 +77,7 @@
     .sec-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .sec-name { font-family: var(--fontd); font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
     .sec-count { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--dim); white-space: nowrap; }
+    .sec-eyebrow { padding: 0 16px 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent2); }
     .sec-sub { padding: 2px 16px 0 34px; font-size: 12px; color: var(--dim); }
 
     /* ---------- BADGES ---------- */
@@ -426,6 +427,60 @@
     .skel-shelf .skeleton { flex: none; width: 112px; height: 180px; }
     .skeleton { height: 280px; border-radius: var(--radius); background: linear-gradient(90deg, var(--card), var(--card2), var(--card)); background-size: 200% 100%; animation: sk 1.2s infinite; }
     @keyframes sk { to { background-position: -200% 0; } }
+
+    /* ================= LIQUID GLASS =================
+       iOS-style glass layer on top of the theme colours: translucent surfaces that blur
+       what's behind them, a bright rim along the top edge, and a floating tab bar. */
+    :root {
+      --glass: color-mix(in srgb, var(--card) 40%, transparent);
+      --glass-hi: color-mix(in srgb, var(--card) 58%, transparent);
+      --glass-sheet: color-mix(in srgb, var(--sheet) 66%, transparent);
+      --glass-edge: rgba(255,255,255,.16);
+      --glass-rim: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.05), inset 1px 0 0 rgba(255,255,255,.07), inset -1px 0 0 rgba(255,255,255,.04);
+      --glass-blur: blur(22px) saturate(180%);
+    }
+    .topbar { background: color-mix(in srgb, var(--bg) 40%, transparent); border-bottom: 1px solid var(--glass-edge); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+    .sq, .theme-pill, .service, .shelf-cap, .stepper, .tier, .sheet-x, .ps-feel, .ps-effect, .ps-prof, .ps-notes span, .chip:not(.on), .panel {
+      background: var(--glass); border-color: var(--glass-edge); box-shadow: var(--glass-rim);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); }
+    .sq { border-radius: 50%; }
+    .shelf-cap { border-radius: 22px; box-shadow: var(--glass-rim), 0 10px 30px rgba(0,0,0,.25); }
+    .ps-feel { background: color-mix(in srgb, var(--c1) 12%, var(--glass)); border-color: color-mix(in srgb, var(--c1) 35%, var(--glass-edge)); }
+    .tier.on { background: color-mix(in srgb, var(--c1) 20%, var(--glass)); border-color: var(--c1); }
+    /* glossy accent buttons */
+    .btn-main, .shelf-cap .plus, .cartbar .go, .chip.on {
+      background-image: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 55%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,0,0,.12), 0 8px 22px var(--glow); }
+    .shelf-cap .plus { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px color-mix(in srgb, var(--c1) 40%, transparent); }
+    /* glass jar labels */
+    .label { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.24);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 8px rgba(0,0,0,.18); border-radius: 9px; }
+    .label .name { text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+    .label .type { color: color-mix(in srgb, var(--c1) 75%, #fff); text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+    /* sheets float as glass panes */
+    .overlay { background: rgba(0,0,0,.32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .sheet { background: var(--glass-sheet); border-color: var(--glass-edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 -20px 50px rgba(0,0,0,.35);
+      backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); }
+    #productBody { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--c1) 24%, transparent), transparent 60%), var(--glass-sheet); }
+    .ps-buy { background: color-mix(in srgb, var(--sheet) 97%, transparent); border-top-color: var(--glass-edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); }
+    /* floating capsule tab bar with a glass lens on the active tab */
+    .dock { padding: 0 12px calc(8px + var(--safe)); }
+    .tabbar { max-width: 528px; margin: 0 auto; border-radius: 32px; padding: 0 6px; border: 1px solid var(--glass-edge);
+      background: color-mix(in srgb, var(--bg) 38%, transparent); box-shadow: var(--glass-rim), 0 12px 34px rgba(0,0,0,.4);
+      backdrop-filter: blur(24px) saturate(190%); -webkit-backdrop-filter: blur(24px) saturate(190%); }
+    .tab.on::before { top: 7px; bottom: 7px; left: 6px; right: 6px; width: auto; height: auto; border-radius: 24px; z-index: -1;
+      background: color-mix(in srgb, var(--accent) 16%, rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+    .tab { isolation: isolate; }
+    .cartbar { background: var(--glass-hi); border-color: color-mix(in srgb, var(--accent) 60%, var(--glass-edge)); box-shadow: var(--glass-rim), 0 10px 30px rgba(0,0,0,.35);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-radius: 26px; }
+    .more-hint { background: var(--glass-hi); border-color: var(--glass-edge); box-shadow: var(--glass-rim), 0 10px 26px rgba(0,0,0,.4);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); bottom: calc(var(--tabh) + var(--safe) + 22px); }
+    /* jar zoom: the tapped jar flies from the shelf into the sheet */
+    .jar.fx-zoom { position: fixed; z-index: 95; margin: 0; animation: none; pointer-events: none; transform-origin: 0 0; scroll-snap-align: none; }
+    .overlay.zoom .sheet { animation: sheet-fade .32s ease both; }
+    @keyframes sheet-fade { from { opacity: 0; } }
+    .ps-jar.landing { opacity: 0; }
+    .overlay.zoom #productBody.fresh > .ps-hero, .overlay.zoom #productBody.fresh .ps-jar .glass { animation: none; }
   </style>
 </head>
 <body>
@@ -658,6 +713,7 @@
         const avail = items.filter((p) => !p.soldOut).length;
         html += `
           <section class="section" id="sec-${esc(c.id)}">
+            ${c.eyebrow ? `<div class="sec-eyebrow">${esc(c.eyebrow)}</div>` : ''}
             <div class="sec-head"><i class="sec-dot" style="background:${esc(c.color || 'var(--accent)')};box-shadow:0 0 10px ${esc(c.color || 'var(--accent)')}"></i>
               <span class="sec-name">${esc(c.icon)} ${esc(c.name)}</span><span class="sec-count">${avail}/${items.length} พร้อมขาย</span></div>
             ${c.subtitle ? `<div class="sec-sub">${esc(c.subtitle)}</div>` : ''}
@@ -767,10 +823,7 @@
         const track = jar.parentNode, r = jar.getBoundingClientRect(), box = track.getBoundingClientRect();
         const off = r.left + r.width / 2 - (box.left + box.width / 2);
         if (Math.abs(off) > r.width * 0.6) { track.scrollBy({ left: off, behavior: 'smooth' }); return; }   // bring it to the middle first
-        jar.classList.add('lift', 'open'); Shelf.nudge(jar, -2);                                      // lift it, pop the lid
-        FX.aroma(jar.querySelector('.lid'), product(jar.dataset.id)?.emoji);
-        setTimeout(() => { openProduct(jar.dataset.id); }, 380);
-        setTimeout(() => { jar.classList.remove('lift', 'open'); }, 700);
+        FX.zoomOpen(jar);                                                                             // fly it into the sheet
       }
     });
 
@@ -788,7 +841,10 @@
       const rest = hintDone || view !== 'shop' || totals().count ? [] : belowFold();
       if (rest.length) {
         const icons = rest.map((sec) => DB.categories.find((c) => 'sec-' + c.id === sec.id)?.icon || '').join(' ');
-        el.innerHTML = `เลื่อนลงดูอีก ${rest.length} หมวด <span>${esc(icons)}</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`;
+        const from = (sec) => Math.min(...visible().filter((p) => 'sec-' + p.category === sec.id).flatMap((p) => (p.prices || []).map((t) => t.price)));
+        const below = Math.min(...rest.map(from)), seen = Math.min(...[...document.querySelectorAll('#shopList .section')].filter((x) => !rest.includes(x)).map(from));
+        const cheaper = isFinite(below) && below < seen ? ` · เริ่ม ${fmt(below)}฿` : '';
+        el.innerHTML = `เลื่อนลงดูอีก ${rest.length} หมวด${cheaper} <span>${esc(icons)}</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`;
       }
       el.classList.toggle('show', rest.length > 0);
     }
@@ -850,15 +906,46 @@
           { transform: `translate(${dx}px,${dy}px) scale(.35) rotate(20deg)`, opacity: .6 }],
           { duration: 620, easing: 'cubic-bezier(.45,0,.4,1)', fill: 'forwards' }).onfinish = () => { el.remove(); done(); };
       }
-      return { aroma, toCart };
+      function zoomOpen(jar) {                          // shared-element zoom from the shelf into the sheet
+        const id = jar.dataset.id, emoji = product(id)?.emoji;
+        const src = jar.querySelector('.jar-wob');
+        if (calm || !src) return openProduct(id);
+        const r0 = src.getBoundingClientRect();
+        const fly = document.createElement('div');
+        fly.className = 'jar fx-zoom'; fly.setAttribute('style', jar.getAttribute('style') || '');
+        Object.assign(fly.style, { left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', height: r0.height + 'px' });
+        const body = src.cloneNode(true); body.style.transform = ''; fly.appendChild(body);
+        document.body.appendChild(fly);
+        jar.style.visibility = 'hidden';
+        openProduct(id, true);
+        const target = document.querySelector('#productBody .ps-jar');
+        let cleaned = false;
+        const finish = () => {
+          if (cleaned) return; cleaned = true;
+          fly.remove(); jar.style.visibility = '';
+          if (target) { target.classList.remove('landing'); aroma(target.querySelector('.lid'), emoji); }
+        };
+        if (!target) return finish();
+        const r1 = target.getBoundingClientRect();
+        const sx = r1.width / r0.width, sy = r1.height / r0.height;
+        fly.animate([{ transform: 'translate(0,0) scale(1,1)' },
+          { transform: `translate(${(r1.left - r0.left) * .5}px,${(r1.top - r0.top) * .5 - 40}px) scale(${(1 + sx) / 2},${(1 + sy) / 2}) rotate(-4deg)`, offset: .5 },
+          { transform: `translate(${r1.left - r0.left}px,${r1.top - r0.top}px) scale(${sx},${sy})` }],
+          { duration: 520, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' }).onfinish = finish;
+        body.querySelector('.label')?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' });
+        setTimeout(finish, 900);                        // never leave the flying jar behind
+      }
+      return { aroma, toCart, zoomOpen };
     })();
 
     function clearTerp() { terpFilter = null; renderShop(); }
 
     /* ================= PRODUCT SHEET ================= */
-    function openProduct(id) {
+    function openProduct(id, zoom = false) {
       sheet = { id, tier: selTier[id] || 0, qty: 1 };
       renderProduct();
+      $('productSheet').classList.toggle('zoom', zoom);
+      if (zoom) $('productBody').querySelector('.ps-jar')?.classList.add('landing');
       $('productBody').classList.add('fresh');
       setTimeout(() => $('productBody').classList.remove('fresh'), 900);
       open('productSheet');
