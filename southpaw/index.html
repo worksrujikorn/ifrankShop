@@ -518,6 +518,16 @@ body.has-dock .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .fd-add .fd-chip{font-size:12px;padding:5px 9px}
 .fd-links{display:flex;gap:14px;margin-top:6px}
 .fd-links button{border:0;background:none;padding:2px 0;font:inherit;font-size:12.5px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.fd-links button.fd-save{color:var(--green);font-weight:700;text-decoration:none;font-size:14px}
+.fd-form{display:grid;gap:8px;margin-top:10px;padding:10px;border-radius:14px;background:var(--bg)}
+.fd-form input,.fd-form select{width:100%;min-width:0;padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.fd-form input:focus,.fd-form select:focus{outline:none;border-color:var(--fire2)}
+.fd-q{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.fd-q button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-family:var(--mono);font-size:13px;cursor:pointer}
+.fd-q button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.fd-nums{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fd-nums label{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.fd-form .fd-bud{margin:0}
 /* ---------- APPLE WATCH (health sync) ---------- */
 .hl-panel{margin-top:4px}
 .hl-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -2030,6 +2040,82 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     ['🥗 สลัดผักถ้วย',60,2,[0,0,1,0,0]],['🥒 แตงกวา / แครอท',25,1,[0,0,1,0,0]],['🥬 ผัดผักบุ้ง/คะน้า',90,2,[0,0,1,0,1]],['🎋 ผัดหน่อไม้วุ้นเส้นหมูสับ 1 ถ้วย',280,14,[0,1,1,0,1]],['🥚 ไข่ต้ม 1 ฟอง',75,7,[0,0,0,0,.5]],['🥛 นมจืด 1 กล่อง',130,8,[0,0,0,0,1]]];
   var FD_GROUPS = [['🍗','โปรตีน'],['🍚','ข้าว-แป้ง'],['🥦','ผัก'],['🍉','ผลไม้'],['🥑','ไขมัน']];
   var FD_TARGET = {train:{kcal:2000,g:[120,6,3,3,5]}, rest:{kcal:1800,g:[120,4.5,3,3,5]}};
+  // Eating something off the list: pick a category, or type a name and the category is guessed from its
+  // keywords (or the exact values reused when it matches a menu already known). The portion scales it and
+  // kcal/protein can be typed over. [label, kcal, protein g, groups, keywords] per 1 portion, checked in order.
+  var FD_CAT = [
+    ['🍛 ข้าวราด / ข้าวผัด / กะเพรา',600,25,[0,1.5,.5,0,2],'ข้าวผัด|กะเพรา|กระเพรา|ข้าวราด|ข้าวมัน|ข้าวขาหมู|ข้าวหมูแดง|ข้าวหมกร|ข้าวคลุก|ข้าวไข่|ข้าวไก่|ข้าวหมู|ข้าวกุ้ง|ข้าวปลา|ข้าวเนื้อ|ข้าวหน้า|ข้าวแกง|ราดข้าว|โจ๊ก'],
+    ['🍜 ก๋วยเตี๋ยวน้ำ / บะหมี่น้ำ',400,20,[0,1.5,.5,0,1],'ก๋วยเตี๋ยว|ก๋วยจั๊บ|บะหมี่|เย็นตาโฟ|ต้มยำน้ำข้น|ราเมง|ราเม็ง|อุด้ง|เฝอ|ข้าวซอย|ขนมจีน'],
+    ['🍝 ผัดไทย / ผัดซีอิ๊ว / เส้นผัด',650,20,[0,2,.5,0,3],'ผัดไทย|ผัดซีอิ๊ว|ผัดขี้เมา|มาม่าผัด|สปาเก็ตตี้|พาสต้า|หอยทอด|ผัดหมี่'],
+    ['🔥 หมูกระทะ / ชาบู / บุฟเฟต์',1100,55,[0,1.5,1.5,0,5],'หมูกระทะ|ชาบู|บุฟเฟ่ต์|บุฟเฟต์|ปิ้งย่างเกาหลี|จิ้มจุ่ม|ยากินิกุ'],
+    ['🍔 เบอร์เกอร์ / พิซซ่า / ฟาสต์ฟู้ด',650,25,[0,2,.3,0,4],'เบอร์เกอร์|พิซซ่า|ฮอทดอก|kfc|แมค|mcdonald|ซับเวย์|subway'],
+    ['🧋 เครื่องดื่มหวาน',250,3,[0,1,0,0,1],'ชานม|ชาเย็น|ชาไทย|ชาเขียว|โกโก้|ไข่มุก|น้ำอัดลม|โค้ก|เป๊ปซี่|กาแฟเย็น|คาปูชิโน่|มอคค่า|น้ำหวาน|ปั่น|สมูทตี้|นมเย็น|ชมพู'],
+    ['🍺 เบียร์ / แอลกอฮอล์',160,1,[0,.5,0,0,0],'เบียร์|ไวน์|เหล้า|ค็อกเทล|โซจู|สาเก|วิสกี้|ไฮบอล'],
+    ['🍰 ขนมหวาน / ไอศกรีม',350,5,[0,1,0,0,2],'ข้าวเหนียวมะม่วง|เค้ก|ไอติม|ไอศกรีม|บิงซู|บัวลอย|ทองหยิบ|ฝอยทอง|ขนมหวาน|ช็อกโกแลต|พุดดิ้ง|โรตี|วาฟเฟิล|บราวนี่'],
+    ['🥐 ขนมปัง / เบเกอรี่',300,7,[0,1.5,0,0,2],'ขนมปัง|ครัวซองต์|โดนัท|แซนด์วิช|ปาท่องโก๋|เบเกอรี่|พาย|ซาลาเปา|ติ่มซำ|ขนมจีบ'],
+    ['🍗 ของทอด',450,20,[0,.5,0,0,3],'ทอด|นักเก็ต|เฟรนช์ฟราย|เฟรนฟราย|ชุบแป้ง|เทมปุระ|คาราอาเกะ|ไก่ป๊อป'],
+    ['🍲 แกงกะทิ (ไม่รวมข้าว)',350,15,[0,0,.5,0,3],'แกงเขียว|แกงเผ็ด|มัสมั่น|พะแนง|แกงกะทิ|ต้มข่า|แกงแดง|แกงกะหรี่'],
+    ['🥣 ต้ม / แกงจืด / ต้มยำ (ไม่รวมข้าว)',200,18,[0,0,1,0,1],'ต้มยำ|แกงจืด|ต้มจืด|เกาเหลา|สุกี้|ต้มแซ่บ|ซุป|แกงส้ม|แกงป่า|ไข่ตุ๋น'],
+    ['🥗 ส้มตำ / ยำ / ลาบ / สลัด',180,10,[0,0,1.5,0,.5],'ส้มตำ|ตำ|ยำ|ลาบ|น้ำตก|สลัด|พล่า'],
+    ['🍢 ปิ้งย่าง / อกไก่ / สเต๊ก',280,30,[0,0,0,0,1],'ไก่ย่าง|หมูย่าง|คอหมูย่าง|เนื้อย่าง|ปลาย่าง|กุ้งย่าง|ปิ้ง|อกไก่|สเต๊ก|บาร์บีคิว|หมูสะเต๊ะ|ไก่อบ|ปลานึ่ง|ปลาเผา|ไส้กรอก|ลูกชิ้น|แซลมอน|ซูชิ'],
+    ['🥚 ไข่ / นม / เวย์โปรตีน',130,12,[0,0,0,0,.5],'ไข่|นม|โยเกิร์ต|เวย์|โปรตีน|ชีส|เต้าหู้|น้ำเต้าหู้'],
+    ['🍿 ขนมกรุบกรอบ',200,3,[0,1,0,0,2],'มันฝรั่ง|เลย์|ขนมถุง|ป๊อปคอร์น|ข้าวเกรียบ|ถั่ว|คุกกี้|บิสกิต|แครกเกอร์'],
+    ['🍉 ผลไม้',70,1,[0,0,0,1,0],'กล้วย|แตงโม|ส้ม|มะม่วง|ฝรั่ง|แอปเปิล|แอปเปิ้ล|มะละกอ|สับปะรด|องุ่น|สาลี่|ทุเรียน|ลำไย|มังคุด|เงาะ|แก้วมังกร|ผลไม้|ลิ้นจี่|ชมพู่'],
+    ['🥦 ผัก',40,2,[0,0,1,0,0],'ผัก|คะน้า|บรอกโคลี|บร็อคโคลี่|แตงกวา|แครอท|กะหล่ำ|ผักบุ้ง|ถั่วฝักยาว'],
+    ['🍚 ข้าวเปล่า / ข้าวเหนียว',230,4,[0,1.5,0,0,0],'ข้าวเปล่า|ข้าวสวย|ข้าวเหนียว|ข้าวกล้อง|ข้าวไรซ์'],
+    ['❓ อื่นๆ (ใส่ตัวเลขเอง)',300,10,[0,1,0,0,1],'']];
+  var fdF = null; // the open "ate something else" form: {mid, name, cat, q, k, p, g, typed}
+  function fdKnown(){ // every menu name the app knows: the lists plus anything typed in before, newest wins
+    var out = {}, add = function(o){ if(o && o[0]) out[o[0]] = o; };
+    Object.keys(FD_POOL).forEach(function(k){ FD_POOL[k].forEach(add); }); FD_EXTRA.forEach(add);
+    Object.keys(FD).sort().forEach(function(id){ var v = FD[id] || {};
+      Object.keys(v.m||{}).forEach(function(k){ var mm = fdMeal(v.m[k]); if(mm) add(mm.o); }); (v.x||[]).forEach(add); });
+    return out;
+  }
+  function fdGuess(name){
+    var s = name.toLowerCase().replace(/\s+/g, '');
+    if(!s) return -1;
+    for(var i=0;i<FD_CAT.length;i++){ if(FD_CAT[i][4].split('|').some(function(w){ return w && s.indexOf(w) >= 0; })) return i; }
+    return /^ข้าว/.test(s) ? 0 : -1;
+  }
+  function fdCalc(){
+    var base = fdKnown()[fdF.name.trim()] || FD_CAT[fdF.cat];
+    fdF.g = base[3].map(function(x){ return Math.round(x*fdF.q*10)/10; });
+    if(!fdF.typed){ fdF.k = Math.round(base[1]*fdF.q/5)*5; fdF.p = Math.round(base[2]*fdF.q); }
+  }
+  function fdQLabel(q){ return q === .5 ? '½' : String(q); }
+  function fdHint(){
+    var known = fdKnown()[fdF.name.trim()], gs = FD_GROUPS.map(function(G,i){ return i && fdF.g[i] ? G[0]+' '+fdF.g[i] : ''; }).filter(Boolean).join(' · ');
+    return (fdF.typed ? '✍️ ใช้ตัวเลขที่พิมพ์เอง' : known ? '✓ ใช้ค่าของเมนูที่รู้จัก' : 'ประมาณจากหมวด '+esc(FD_CAT[fdF.cat][0]))+(gs ? ' · '+gs+' ส่วน' : '');
+  }
+  function fdFormHtml(){
+    var names = Object.keys(fdKnown()).sort();
+    return '<div class="fd-form">'+
+      '<input data-fd-in="name" list="fdNames" maxlength="60" autocomplete="off" placeholder="พิมพ์ชื่อ เช่น ข้าวขาหมู, ชาเย็น" value="'+esc(fdF.name)+'" aria-label="ชื่ออาหาร">'+
+      '<datalist id="fdNames">'+names.map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist>'+
+      '<select data-fd-in="cat" aria-label="หมวดอาหาร">'+FD_CAT.map(function(c,i){ return '<option value="'+i+'"'+(i===fdF.cat?' selected':'')+'>'+esc(c[0])+'</option>'; }).join('')+'</select>'+
+      '<div class="fd-q"><span>ปริมาณ</span>'+[.5,1,1.5,2].map(function(q){ return '<button type="button" data-fd-q="'+q+'" class="'+(q===fdF.q?'on':'')+'">'+fdQLabel(q)+'</button>'; }).join('')+'<span>ที่</span></div>'+
+      '<div class="fd-nums"><label><input data-fd-in="k" type="number" inputmode="numeric" min="0" max="3000" value="'+fdF.k+'" aria-label="kcal"> kcal</label>'+
+      '<label><input data-fd-in="p" type="number" inputmode="numeric" min="0" max="300" value="'+fdF.p+'" aria-label="โปรตีน กรัม"> g โปรตีน</label></div>'+
+      '<p class="fd-bud" id="fdHint">'+fdHint()+'</p>'+
+      '<div class="fd-links"><button type="button" class="fd-save" data-fd-ok="1">✓ บันทึก'+(fdF.mid === 'x' ? 'เพิ่ม' : 'เป็นมื้อนี้')+'</button><button type="button" data-fd-cancel="1">ยกเลิก</button></div></div>';
+  }
+  function fdFormRefresh(){ // update the open form in place, so typing keeps its focus
+    var box = $('fdPanel'), f = function(n){ return box.querySelector('[data-fd-in="'+n+'"]'); };
+    if(!f('name')) return;
+    f('cat').value = String(fdF.cat);
+    if(document.activeElement !== f('k')) f('k').value = fdF.k;
+    if(document.activeElement !== f('p')) f('p').value = fdF.p;
+    $('fdHint').innerHTML = fdHint();
+  }
+  document.addEventListener('input', function(e){
+    var t = e.target; if(!fdF || !t.dataset || !t.dataset.fdIn || !t.closest('#fdPanel')) return;
+    var f = t.dataset.fdIn;
+    if(f === 'name'){ fdF.name = t.value; var g = fdGuess(t.value); if(g >= 0) fdF.cat = g; fdCalc(); }
+    else if(f === 'cat'){ fdF.cat = +t.value; fdF.typed = false; fdCalc(); }
+    else { fdF.typed = true; fdF[f] = Math.max(0, Math.round(+t.value || 0)); }
+    fdFormRefresh();
+  });
   var FD = lsJSON(FD_KEY, {}), fdSyncT = null, fdPushing = false;
   function fdDate(){ return weekIdOf(dateOfDay(MON, sel)); }
   function fdDow(id){ return parseWeek(id).getDay(); }
@@ -2061,6 +2147,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   }
   function renderFood(){
     var box = $('fdPanel'); if(!box) return;
+    if(typing() && box.contains(document.activeElement)) return;
     var id = fdDate(), v = fdDay(id), type = fdType(id), T = FD_TARGET[type], tt = fdTotals(id), B = fdBudgets(id), d0 = parseWeek(id);
     var r = function(n){ return Math.round(n*10)/10; };
     var h = '<div class="panel-h"><h3>🍽️ กินอะไรวันนี้<small>'+(id===weekIdOf(new Date()) ? 'วันนี้' : HL_DAY[d0.getDay()])+' '+d0.getDate()+'/'+(d0.getMonth()+1)+'</small></h3>'+
@@ -2089,12 +2176,14 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       if(mm){ s += '<div class="fd-chips fd-add">'+FD_ADD.map(function(a,j){ var n = (mm.a||[]).filter(function(q){ return q===j; }).length;
           return '<button type="button" class="fd-chip'+(n?' on':'')+'" data-fd-add="'+M.id+'" data-j="'+j+'">'+a[0]+(n>1?' ×'+n:'')+' <small>'+(a[1]>0?'+':'')+a[1]+'</small></button>'; }).join('')+'</div>'; }
       s += '<div class="fd-links">'+(mm && (mm.a||[]).length ? '<button type="button" data-fd-clr="'+M.id+'">ล้างของพิเศษ</button>' : '')+
-        '<button type="button" data-fd-skip="'+M.id+'">'+(skip?'↩︎ ยกเลิกข้าม':mm?'↩︎ ยกเลิก':'ไม่ได้กินมื้อนี้')+'</button></div></div>';
+        '<button type="button" data-fd-skip="'+M.id+'">'+(skip?'↩︎ ยกเลิกข้าม':mm?'↩︎ ยกเลิก':'ไม่ได้กินมื้อนี้')+'</button>'+
+        '<button type="button" data-fd-form="'+M.id+'">✏️ กินอย่างอื่น</button></div>'+(fdF && fdF.mid === M.id ? fdFormHtml() : '')+'</div>';
       return s;
     }).join('');
     h += '<div class="fd-meal"><div class="fd-mh"><b>🍉 เพิ่มผัก ผลไม้ ของจุบจิบ</b></div><p class="fd-bud">กดได้ทุกเวลา จะหักโควต้าให้อัตโนมัติ</p><div class="fd-chips">'+
       FD_EXTRA.map(function(f,i){ return '<button type="button" class="fd-chip" data-fd-x="'+i+'">'+f[0]+'</button>'; }).join('')+'</div>'+
-      (v.x.length ? '<div class="fd-chips fd-got"><small>เพิ่มแล้ว:</small>'+v.x.map(function(f,j){ return '<button type="button" class="fd-chip on" data-fd-rm="'+j+'">'+esc(f[0])+' ✕</button>'; }).join('')+'</div>' : '')+'</div>';
+      (v.x.length ? '<div class="fd-chips fd-got"><small>เพิ่มแล้ว:</small>'+v.x.map(function(f,j){ return '<button type="button" class="fd-chip on" data-fd-rm="'+j+'">'+esc(f[0])+' ✕</button>'; }).join('')+'</div>' : '')+
+      '<div class="fd-links"><button type="button" data-fd-form="x">✏️ พิมพ์เพิ่มเอง</button></div>'+(fdF && fdF.mid === 'x' ? fdFormHtml() : '')+'</div>';
     box.innerHTML = h;
   }
   function fdSave(id, field){
@@ -2136,7 +2225,21 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('#fdPanel button'); if(!b) return;
     var id = fdDate(), v = fdDay(id), d = b.dataset;
-    if(d.fdType) fdAct(function(){ v.type = d.fdType; fdSave(id, 'type'); });
+    if(d.fdForm){
+      fdF = fdF && fdF.mid === d.fdForm ? null : {mid:d.fdForm, name:'', cat:0, q:1, typed:false}; if(fdF) fdCalc(); renderFood();
+      var nm = fdF && $('fdPanel').querySelector('[data-fd-in="name"]'); if(nm) nm.focus();
+    }
+    else if(d.fdQ){ var q = +d.fdQ; if(fdF.typed){ fdF.k = Math.round(fdF.k*q/fdF.q); fdF.p = Math.round(fdF.p*q/fdF.q); } fdF.q = q; fdCalc(); renderFood(); }
+    else if(d.fdCancel){ fdF = null; renderFood(); }
+    else if(d.fdOk) fdAct(function(){
+      if(!fdF) return;
+      var F = fdF, name = (F.name.trim() || FD_CAT[F.cat][0].replace(/^\S+\s+/, '')) + (F.q !== 1 ? ' ×'+fdQLabel(F.q) : '');
+      var item = [name.slice(0,80), Math.round(+F.k||0), Math.round(+F.p||0), F.g.slice()];
+      fdF = null;
+      if(F.mid === 'x'){ v.x = v.x.concat([item]); fdSave(id, 'x'); }
+      else { v.m[F.mid] = {o:item, a:[]}; fdSave(id, 'm:'+F.mid); }
+    });
+    else if(d.fdType) fdAct(function(){ v.type = d.fdType; fdSave(id, 'type'); });
     else if(d.fdM) fdAct(function(){
       var cur = fdMeal(v.m[d.fdM]);
       if(cur && cur.o[0] === d.fdName) v.m[d.fdM] = 0;
