@@ -1,9 +1,4 @@
 {
   "name": "ifrank-shop",
-  "private": true,
-  "dependencies": {
-    "@vercel/functions": "3.10.1",
-    "mongodb": "7.7.0",
-    "web-push": "3.6.7"
-  }
+  "private": true
 }

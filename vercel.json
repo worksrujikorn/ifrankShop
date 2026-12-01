@@ -1,7 +1,9 @@
 {
   "cleanUrls": true,
-  "crons": [
-    { "path": "/api/southpaw-remind", "schedule": "0 23 * * *" }
+  "redirects": [
+    { "source": "/southpaw", "destination": "https://southpaw.ifrank.club/", "permanent": true },
+    { "source": "/southpaw/:path*", "destination": "https://southpaw.ifrank.club/:path*", "permanent": true },
+    { "source": "/api/southpaw:rest(.*)", "destination": "https://southpaw.ifrank.club/api/southpaw:rest", "permanent": true }
   ],
   "headers": [
     {
