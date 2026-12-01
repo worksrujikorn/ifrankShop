@@ -76,28 +76,51 @@
     .sec-count { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--dim); white-space: nowrap; }
     .sec-sub { padding: 2px 16px 0 34px; font-size: 12px; color: var(--dim); }
 
-    /* ---------- PRODUCT CARD ---------- */
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 16px 0; }
-    .card { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 12px 14px; transition: transform .15s, border-color .2s; cursor: pointer; }
-    .card:active { transform: scale(.98); }
-    .card-top { width: 100%; min-height: 22px; display: flex; justify-content: center; gap: 4px; }
-    .card-top.two { justify-content: space-between; }
+    /* ---------- BADGES ---------- */
     .badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; letter-spacing: .2px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; line-height: 1.3; }
-    .card .emoji { font-size: 38px; line-height: 1; margin: 16px 0 12px; letter-spacing: 4px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
-    .card .name { font-family: var(--fontd); font-size: 16.5px; font-weight: 700; line-height: 1.2; letter-spacing: -.2px; }
-    .card .type { margin-top: 4px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--c1); }
-    .sizes { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
-    .size { min-width: 32px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; color: var(--dim); background: var(--input); border: 1px solid var(--line); }
-    .size.on { background: var(--c1); color: var(--ct); border-color: var(--c1); }
-    .card .price { margin-top: 8px; font-family: var(--fontd); font-size: 19px; font-weight: 800; }
-    .card .price small { font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 2px; }
-    .add { margin-top: 10px; width: 100%; height: 40px; border-radius: 12px; background: var(--c1); color: var(--ct); font-weight: 800; font-size: 13px; white-space: nowrap; box-shadow: 0 6px 16px color-mix(in srgb, var(--c1) 30%, transparent); transition: transform .1s; }
-    .add:active { transform: scale(.95); }
-    .card.sold { cursor: default; }
-    .card.sold .emoji, .card.sold .name, .card.sold .type, .card.sold .sizes, .card.sold .price { opacity: .3; filter: grayscale(1); }
-    .card.sold .add { background: var(--btnoff); color: var(--dim); box-shadow: none; cursor: not-allowed; }
     .sold-pill { background: var(--line2); color: var(--muted); }
-    @media (min-width: 560px) { .grid { gap: 14px; } }
+
+    /* ---------- SHELF (apothecary jars) ---------- */
+    .shelf { position: relative; margin-top: 4px; }
+    .track { display: flex; align-items: flex-end; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 30px calc(50% - 59px) 0; position: relative; z-index: 1; }
+    .track::-webkit-scrollbar { display: none; }
+    .plank { position: relative; height: 16px; margin: -4px 8px 0; border-radius: 3px 3px 8px 8px; z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 55%, #6b4a2b) 0 5px, color-mix(in srgb, var(--accent2) 25%, #3b2614) 5px);
+      box-shadow: 0 10px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25); }
+    .jar { flex: none; width: 118px; scroll-snap-align: center; cursor: pointer; animation: jar-in .6s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 60ms); }
+    @keyframes jar-in { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+    .jar-wob { transform-origin: 50% 100%; will-change: transform; }
+    .jar-focus { transform-origin: 50% 100%; will-change: transform; transition: translate .25s cubic-bezier(.34,1.56,.64,1); }
+    .lid { position: relative; width: 72%; height: 15px; margin: 0 auto; border-radius: 6px 6px 3px 3px; transition: translate .25s cubic-bezier(.34,1.56,.64,1);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 70%, #fff), var(--c1) 40%, color-mix(in srgb, var(--c1) 60%, #000));
+      box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.18); }
+    .lid::after { content: ""; position: absolute; left: 6px; right: 6px; top: 4px; height: 1px; background: rgba(255,255,255,.35); }
+    .neck { width: 64%; height: 6px; margin: 0 auto; background: color-mix(in srgb, var(--text) 16%, transparent); border-radius: 0 0 3px 3px; }
+    .glass { position: relative; height: 140px; border-radius: 16px 16px 20px 20px; overflow: hidden; text-align: center;
+      background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.13) 20%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.08) 85%, rgba(255,255,255,.02)),
+        radial-gradient(ellipse 70% 40% at 50% 100%, color-mix(in srgb, var(--c1) 28%, transparent), transparent 70%);
+      border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 0 18px rgba(255,255,255,.05), 0 8px 16px rgba(0,0,0,.25); }
+    .glass::before { content: ""; position: absolute; top: 10px; left: 10px; width: 7px; height: 70%; border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent); }
+    .jar .emoji { font-size: 30px; line-height: 1; margin-top: 30px; letter-spacing: 2px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+    .label { position: absolute; left: 8px; right: 8px; bottom: 12px; padding: 6px 4px 5px; border-radius: 6px; background: color-mix(in srgb, var(--card) 88%, var(--c1)); border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); }
+    .label .name { font-family: var(--fontd); font-size: 12px; font-weight: 700; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .label .type { font-size: 8.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--c1); margin-top: 2px; }
+    .jar .ribbon { position: absolute; top: 6px; left: 50%; transform: translateX(-50%) scale(.85); transform-origin: top center; white-space: nowrap; }
+    .jar .ribbon .badge { padding: 2px 6px; }
+    .shelf-cap { display: flex; align-items: center; gap: 12px; margin: 14px 16px 0; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); min-height: 58px; }
+    .shelf-cap .t { flex: 1; min-width: 0; }
+    .shelf-cap b { display: block; font-family: var(--fontd); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shelf-cap span { font-size: 11.5px; color: var(--muted); }
+    .shelf-cap .price { font-family: var(--fontd); font-weight: 800; font-size: 17px; white-space: nowrap; }
+    .shelf-cap .plus { width: 38px; height: 38px; border-radius: 12px; background: var(--c1); color: var(--ct); font-size: 20px; font-weight: 800; flex: none; box-shadow: 0 6px 14px color-mix(in srgb, var(--c1) 35%, transparent); }
+    .shelf-cap .plus:disabled { background: var(--btnoff); color: var(--dim); box-shadow: none; }
+    .jar.lift .jar-focus { translate: 0 -18px; }
+    .jar.lift .lid { translate: 0 -8px; }
+    .jar.bump .glass { animation: jar-bump .45s ease; }
+    @keyframes jar-bump { 30% { scale: 1.06; } 60% { scale: .97; } }
+    .jar.sold .glass, .jar.sold .lid { filter: grayscale(1); opacity: .45; }
+    @media (prefers-reduced-motion: reduce) { .jar { animation: none; } }
 
     .empty { text-align: center; color: var(--dim); padding: 50px 24px; font-size: 13px; }
 
@@ -332,6 +355,8 @@
     .toast.show { transform: translate(-50%, 0); }
     .preview-bar { background: #000; color: #fff; text-align: center; font-size: 12px; padding: 7px; }
     .preview-bar a { color: var(--accent); font-weight: 800; margin-left: 8px; }
+    .skel-shelf { display: flex; justify-content: center; gap: 10px; padding: 44px 16px 0; overflow: hidden; }
+    .skel-shelf .skeleton { flex: none; width: 112px; height: 180px; }
     .skeleton { height: 280px; border-radius: var(--radius); background: linear-gradient(90deg, var(--card), var(--card2), var(--card)); background-size: 200% 100%; animation: sk 1.2s infinite; }
     @keyframes sk { to { background-position: -200% 0; } }
   </style>
@@ -363,7 +388,7 @@
         <div class="chips" id="catChips"></div>
         <div id="filterbar"></div>
         <div id="shopList">
-          <div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+          <div class="skel-shelf"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
         </div>
         <footer class="footer">
           <div class="footer-brand"><span id="footName">iFrank</span><span>Official Web</span></div>
@@ -464,7 +489,7 @@
     const urlTheme = new URLSearchParams(location.search).get('theme');
     const PREVIEW = THEMES[urlTheme] ? urlTheme : null;
     const FEST = I.festival();
-    store.del('ifrank_my_theme'); // customers no longer pick their own theme
+    store.del('ifrank_my_theme'); store.del('ifrank_layout'); // no longer used
     const activeTheme = () => PREVIEW || FEST?.theme || I.themeKey(DB?.settings?.theme || store.get('ifrank_shop_theme', I.DEFAULT_THEME));
     function setTheme() {
       const k = I.themeKey(activeTheme());
@@ -519,7 +544,7 @@
     const available = () => visible().filter((p) => !p.soldOut);
     const first = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')][0].segment; } catch (_) { return [...(e || '🌿')][0]; } };
     const graphemes = (e) => { try { return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(e || '🌿')].length; } catch (_) { return [...(e || '🌿')].length; } };
-    const cssVars = (p) => { const f = flavor(p.flavor); return `--c1:${f.c1};--c2:${f.c2};--ct:${onColor(f.c1)}`; };
+    const cssVars = (p) => { const f = I.cardColors(p.flavor, PREVIEW ? I.FESTIVALS.find((f) => f.theme === PREVIEW) : FEST); return `--c1:${f.c1};--c2:${f.c2};--ct:${onColor(f.c1)}`; };
     function toast(msg) {
       const t = $('toast'); t.textContent = msg; t.classList.add('show');
       clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
@@ -565,37 +590,107 @@
             <div class="sec-head"><i class="sec-dot" style="background:${esc(c.color || 'var(--accent)')};box-shadow:0 0 10px ${esc(c.color || 'var(--accent)')}"></i>
               <span class="sec-name">${esc(c.icon)} ${esc(c.name)}</span><span class="sec-count">${avail}/${items.length} พร้อมขาย</span></div>
             ${c.subtitle ? `<div class="sec-sub">${esc(c.subtitle)}</div>` : ''}
-            <div class="grid">${items.map(cardHTML).join('')}</div>
+            <div class="shelf"><div class="track">${items.map(jarHTML).join('')}</div><div class="plank"></div><div class="shelf-cap"></div></div>
           </section>`;
       }
       $('shopList').innerHTML = html || `<div class="empty">ไม่พบสินค้าที่ตรงกับการค้นหา 🔍</div>`;
+      Shelf.mount($('shopList'));
     }
 
-    function cardHTML(p) {
-      const tiers = p.prices || [];
-      const ti = Math.min(selTier[p.id] || 0, tiers.length - 1);
-      const tier = tiers[ti] || { price: 0, label: '' };
-      const badges = p.soldOut ? ['<span class="badge sold-pill">หมดชั่วคราว</span>'] : (p.badges || []).slice(0, 2).map((b) => badgeHTML(b));
+    function jarHTML(p, i) {
+      const b = (p.badges || []).find((x) => I.BADGES[x]);
       return `
-        <article class="card ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="${cssVars(p)}">
-          <div class="card-top ${badges.length === 2 ? 'two' : ''}">${badges.join('')}</div>
-          <div class="emoji">${esc(p.emoji || '🌿')}</div>
-          <h3 class="name">${esc(p.name)}</h3>
-          <div class="type">${esc(p.strain || '')}</div>
-          <div class="sizes">${tiers.map((t, i) => `<button class="size ${i === ti ? 'on' : ''}" data-size="${i}" ${p.soldOut ? 'disabled' : ''}>${esc(t.label)}</button>`).join('')}</div>
-          <div class="price num">${tiers.length > 1 && p.soldOut ? 'เริ่ม ' : ''}${fmt(p.soldOut ? Math.min(...tiers.map((x) => x.price)) : tier.price)}<small>฿</small></div>
-          <button class="add" data-add ${p.soldOut ? 'disabled' : ''}>${p.soldOut ? '🔒 สินค้าหมด' : '+ ใส่ตะกร้า'}</button>
-        </article>`;
+        <div class="jar ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="--i:${i};${cssVars(p)}">
+          <div class="jar-focus"><div class="jar-wob">
+            <div class="lid"></div><div class="neck"></div>
+            <div class="glass">
+              ${p.soldOut ? '<span class="ribbon"><span class="badge sold-pill">หมด</span></span>' : b ? `<span class="ribbon">${badgeHTML(b)}</span>` : ''}
+              <div class="emoji">${esc(p.emoji || '🌿')}</div>
+              <div class="label"><div class="name">${esc(p.name)}</div><div class="type">${esc(p.strain || '')}</div></div>
+            </div>
+          </div></div>
+        </div>`;
     }
+
+    /* Jar-shelf motion: jars wobble on their base (damped spring driven by swipe
+       speed) and the jar nearest the centre steps forward; the card under the
+       shelf shows that jar with a quick add button. */
+    const Shelf = (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let tracks = [], raf = 0, idleAt = 0;
+      function mount(root) {
+        tracks = [...root.querySelectorAll('.track')].map((el) => {
+          const t = { el, cap: el.parentNode.querySelector('.shelf-cap'), x: el.scrollLeft, v: 0, centre: null,
+            jars: [...el.querySelectorAll('.jar')].map((jar, i) => ({ jar, wob: jar.querySelector('.jar-wob'), focus: jar.querySelector('.jar-focus'), a: 0, w: 0, k: 0.05 + (i % 3) * 0.012 })) };
+          el.addEventListener('scroll', kick, { passive: true });
+          return t;
+        });
+        kick();
+      }
+      function kick() { idleAt = performance.now() + 400; if (!raf) raf = requestAnimationFrame(step); }
+      function step(now) {
+        raf = 0;
+        let moving = now < idleAt;
+        for (const t of tracks) {
+          if (!t.el.isConnected) continue;
+          const x = t.el.scrollLeft, dx = x - t.x; t.x = x;
+          t.v += (dx - t.v) * 0.3;
+          const box = t.el.getBoundingClientRect(), mid = box.left + box.width / 2;
+          let best = null, bestD = 1e9;
+          for (const g of t.jars) {
+            const r = g.jar.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / (box.width / 2);
+            if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = g; }
+            const target = calm ? 0 : Math.max(-9, Math.min(9, -t.v * 0.6));   // tips against the swipe
+            g.w = (g.w + (target - g.a) * g.k) * 0.86; g.a += g.w;
+            if (Math.abs(g.w) > 0.01 || Math.abs(target - g.a) > 0.05) moving = true;
+            const n = Math.min(1, Math.abs(d) * 1.6);
+            g.wob.style.transform = `rotate(${g.a.toFixed(2)}deg)`;
+            g.focus.style.transform = `scale(${(1.08 - n * 0.16).toFixed(3)})`;
+            g.focus.style.opacity = (1 - n * 0.3).toFixed(2);
+          }
+          if (best && best !== t.centre) { t.centre = best; caption(t); }
+        }
+        if (moving) raf = requestAnimationFrame(step);
+      }
+      function caption(t) {
+        const p = product(t.centre.jar.dataset.id);
+        if (!p || !t.cap) return;
+        const from = Math.min(...(p.prices || []).map((x) => x.price));
+        t.cap.style.cssText = cssVars(p);
+        t.cap.dataset.id = p.id;
+        t.cap.innerHTML = `<div class="t"><b>${esc(p.name)}</b><span>${esc([p.strain, (p.terp || '').split(',')[0]].filter(Boolean).join(' · '))}</span></div>
+          <div class="price num">${(p.prices || []).length > 1 ? '<small style="font-size:11px;color:var(--muted)">เริ่ม </small>' : ''}${fmt(from)}<small style="font-size:11px;color:var(--muted)">฿</small></div>
+          <button class="plus" data-add ${p.soldOut ? 'disabled' : ''} aria-label="ใส่ตะกร้า">${p.soldOut ? '🔒' : '+'}</button>`;
+      }
+      function nudge(jar, amount) {
+        for (const t of tracks) for (const g of t.jars) if (g.jar === jar) g.w += amount;
+        kick();
+      }
+      addEventListener('resize', kick);
+      return { mount, nudge, kick };
+    })();
 
     $('shopList').addEventListener('click', (e) => {
-      const card = e.target.closest('.card');
-      if (!card) return;
-      const p = product(card.dataset.id);
-      const size = e.target.closest('[data-size]');
-      if (size) { if (p.soldOut) return; selTier[p.id] = Number(size.dataset.size); card.outerHTML = cardHTML(p); return; }
-      if (e.target.closest('[data-add]')) { if (!p.soldOut) addToCart(p.id, p.prices[selTier[p.id] || 0].label, 1); return; }
-      openProduct(p.id);
+      const cap = e.target.closest('.shelf-cap');
+      if (cap && cap.dataset.id) {
+        const p = product(cap.dataset.id), jar = cap.parentNode.querySelector(`.jar[data-id="${CSS.escape(p.id)}"]`);
+        if (e.target.closest('[data-add]')) {
+          if (p.soldOut) return;
+          addToCart(p.id, p.prices[selTier[p.id] || 0].label, 1);
+          if (jar) { jar.classList.remove('bump'); void jar.offsetWidth; jar.classList.add('bump'); Shelf.nudge(jar, 3); }
+          return;
+        }
+        openProduct(p.id);
+        return;
+      }
+      const jar = e.target.closest('.jar');
+      if (jar) {
+        const track = jar.parentNode, r = jar.getBoundingClientRect(), box = track.getBoundingClientRect();
+        const off = r.left + r.width / 2 - (box.left + box.width / 2);
+        if (Math.abs(off) > r.width * 0.6) { track.scrollBy({ left: off, behavior: 'smooth' }); return; }   // bring it to the middle first
+        jar.classList.add('lift'); Shelf.nudge(jar, -2);                                              // lift it off the shelf
+        setTimeout(() => { jar.classList.remove('lift'); openProduct(jar.dataset.id); }, 230);
+      }
     });
 
     function clearTerp() { terpFilter = null; renderShop(); }

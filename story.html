@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#11111a" />
+  <title>iFrank — Story Maker</title>
+  <script src="/assets/shared.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bgfx), var(--bg); background-attachment: fixed; color: var(--text); font-family: 'Plus Jakarta Sans', 'Anuphan', system-ui, sans-serif; min-height: 100vh; padding: 20px 16px 120px; }
+    h1 { font-family: var(--fontd); font-size: 24px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .opts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .opts button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); color: var(--muted); font: inherit; font-size: 13px; font-weight: 700; }
+    .opts button.on { background: var(--accent); color: var(--on); border-color: var(--accent); }
+    .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+    .pages figure { text-align: center; }
+    .pages canvas { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line2); box-shadow: 0 10px 24px rgba(0,0,0,.35); display: block; }
+    .pages figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .pages figcaption button { color: var(--accent); font: inherit; font-weight: 700; background: none; border: 0; text-decoration: underline; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--barbg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .bar button { width: 100%; height: 50px; border-radius: 14px; border: 0; background: var(--accent); color: var(--on); font: inherit; font-weight: 800; font-size: 15px; box-shadow: 0 8px 20px var(--glow); }
+    .hint { margin-top: 14px; font-size: 12px; color: var(--dim); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>📸 สตอรี่เมนู</h1>
+  <div class="sub" id="sub">กำลังโหลดเมนู…</div>
+  <div class="opts" id="opts"></div>
+  <div class="pages" id="pages"></div>
+  <div class="hint">รูปขนาด 1080×1920 (9:16) ไม่มีราคา ดึงจากเมนูล่าสุดและธีมเทศกาลอัตโนมัติ · ลงสตอรี่ทีละรูปตามลำดับ · อย่าซูมรูปใน Story editor จะได้ชัดที่สุด</div>
+  <div class="bar"><button id="saveAll">💾 บันทึกรูปทั้งหมด</button></div>
+
+<script>
+  const I = window.IFRANK;
+  const W = 1080, H = 1920, PAD = 64;
+  let DB = null, density = 'roomy';
+  const DENSITY = { roomy: { cardH: 176, label: 'ตัวใหญ่ อ่านง่าย' }, compact: { cardH: 146, label: 'รวมน้อยหน้า' } };
+
+  const fest = I.festival();
+  const themeKey = new URLSearchParams(location.search).get('theme') || fest?.theme;
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
+
+  (async () => {
+    DB = (await I.loadData()).data;
+    I.applyTheme(I.themeKey(themeKey || DB.settings.theme));
+    document.querySelector('meta[name="theme-color"]').content = css('bg');
+    await Promise.all(['800 60px Outfit', '700 40px Outfit', '600 30px "Plus Jakarta Sans"', '600 30px Anuphan'].map((f) => document.fonts.load(f, 'iFrank Menu ทักแชท')));
+    renderOpts();
+    draw();
+  })().catch((e) => { document.getElementById('sub').textContent = 'โหลดไม่สำเร็จ: ' + e.message; });
+
+  // Google fonts for canvas text
+  const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = I.FONTS_URL; document.head.appendChild(link);
+
+  function renderOpts() {
+    document.getElementById('opts').innerHTML = Object.entries(DENSITY)
+      .map(([k, d]) => `<button class="${k === density ? 'on' : ''}" data-k="${k}">${d.label}</button>`).join('');
+    document.getElementById('opts').onclick = (e) => { const b = e.target.closest('button'); if (b) { density = b.dataset.k; renderOpts(); draw(); } };
+  }
+
+  /* ---------- layout: pack category blocks into 9:16 pages ---------- */
+  const TOP = 470, BOTTOM = 220, HEAD = 92, GAP = 18, BLOCK_GAP = 26;
+  const blockH = (n) => HEAD + Math.ceil(n / 2) * (DENSITY[density].cardH + GAP) - GAP + BLOCK_GAP;
+  function paginate() {
+    // Whole categories go on the same page; a category is only split when it can't fit a page by itself.
+    const room = H - TOP - BOTTOM, perRow = DENSITY[density].cardH + GAP;
+    const maxItems = Math.max(2, Math.floor((room - HEAD - BLOCK_GAP + GAP) / perRow) * 2);
+    const pages = [[]]; let used = 0;
+    const visible = DB.products.filter((p) => !p.hidden && !p.soldOut);
+    for (const c of DB.categories) {
+      const all = visible.filter((p) => p.category === c.id);
+      for (let i = 0; i < all.length; i += maxItems) {
+        const items = all.slice(i, i + maxItems), h = blockH(items.length);
+        if (used + h > room && used > 0) { pages.push([]); used = 0; }
+        pages[pages.length - 1].push({ c, items, cont: i > 0 });
+        used += h;
+      }
+    }
+    return pages.filter((p) => p.length);
+  }
+
+  /* ---------- drawing ---------- */
+  function rr(x, y, w, h, r) { const c = new Path2D(); c.roundRect(x, y, w, h, r); return c; }
+  function fit(ctx, text, max) { let t = text; while (ctx.measureText(t).width > max && t.length > 1) t = t.slice(0, -1); return t === text ? t : t.trimEnd() + '…'; }
+  function notes(p) {
+    const w = String(p.terp || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1)).slice(0, 3);
+    return w;
+  }
+  const STRAIN = (s) => /^indica/i.test(s) || /-indica$/i.test(s) ? ['#cdb6ff', '#24123f'] : /^sativa/i.test(s) || /-sativa$/i.test(s) ? ['#ffc58a', '#3a1c00'] : ['#9ef3c8', '#06301c'];
+
+  function drawPage(cv, blocks, n, total) {
+    const ctx = cv.getContext('2d');
+    const T = { bg: css('bg'), card: css('card'), line: css('line2'), accent: css('accent'), accent2: css('accent2'), text: css('text'), muted: css('muted'), on: css('on') };
+    ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(W / 2, -80, 0, W / 2, -80, 900);
+    g.addColorStop(0, T.accent + '55'); g.addColorStop(1, T.accent + '00'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(0, H, 0, 0, H, 900);
+    g.addColorStop(0, T.accent2 + '30'); g.addColorStop(1, T.accent2 + '00'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // sparse sparkles (big enough to survive compression, few enough not to add noise)
+    ctx.fillStyle = 'rgba(255,255,255,.22)';
+    for (let i = 0; i < 46; i++) { const x = (i * 271) % W, y = (i * 467) % H; ctx.beginPath(); ctx.arc(x, y, 2.4 + (i % 3), 0, 7); ctx.fill(); }
+
+    // header
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = T.accent2; ctx.font = '700 30px "Plus Jakarta Sans", Anuphan, system-ui, -apple-system, sans-serif';
+    ctx.fillText(fest?.label || (DB.settings.tagline || '').toUpperCase(), W / 2, 150);
+    const bg = ctx.createLinearGradient(0, 180, 0, 330); bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, T.accent2);
+    ctx.fillStyle = bg; ctx.font = '800 150px Outfit, system-ui, -apple-system, sans-serif'; ctx.fillText(DB.settings.shopName || 'iFrank', W / 2, 320);
+    ctx.fillStyle = T.text; ctx.font = '700 36px Outfit, system-ui, -apple-system, sans-serif';
+    const title = total > 1 ? `LATEST MENU · ${n}/${total}` : 'LATEST MENU';
+    ctx.save(); ctx.letterSpacing = '10px'; ctx.fillText(title, W / 2 + 5, 395); ctx.restore();
+    ctx.strokeStyle = T.accent2; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(PAD + 40, 382); ctx.lineTo(PAD + 150, 382); ctx.moveTo(W - PAD - 150, 382); ctx.lineTo(W - PAD - 40, 382); ctx.stroke();
+
+    // blocks
+    const { cardH } = DENSITY[density], CW = (W - PAD * 2 - GAP) / 2;
+    const used = blocks.reduce((h, b) => h + blockH(b.items.length), 0) - BLOCK_GAP;
+    let y = TOP + Math.max(0, (H - TOP - BOTTOM - used) / 2);
+    for (const b of blocks) {
+      const cc = b.c.color || T.accent;
+      ctx.textAlign = 'left'; ctx.fillStyle = T.text; ctx.font = '800 48px Outfit, Anuphan, system-ui, -apple-system, sans-serif';
+      const head = `${b.c.icon || ''} ${b.c.name}${b.cont ? ' (ต่อ)' : ''}`;
+      ctx.fillText(head, PAD, y + 52);
+      const hw = ctx.measureText(head).width;
+      ctx.fillStyle = cc; ctx.fillRect(PAD + hw + 24, y + 36, W - PAD * 2 - hw - 24, 4);
+      y += 92;
+      b.items.forEach((p, i) => {
+        const x = PAD + (i % 2) * (CW + GAP), yy = y + Math.floor(i / 2) * (cardH + GAP);
+        const col = I.cardColors(p.flavor, fest).c1;
+        ctx.fillStyle = T.card; ctx.fill(rr(x, yy, CW, cardH, 30));
+        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 2; ctx.stroke(rr(x, yy, CW, cardH, 30));
+        ctx.save(); ctx.clip(rr(x, yy, CW, cardH, 30)); ctx.fillStyle = col; ctx.fillRect(x, yy, 10, cardH); ctx.restore();
+        const big = cardH > 160;
+        ctx.textAlign = 'center'; ctx.font = `${big ? 62 : 52}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+        ctx.fillText(p.emoji || '🌿', x + 78, yy + cardH / 2 + (big ? 22 : 18));
+        const tx = x + 150, tw = CW - 150 - 22;
+        ctx.textAlign = 'left'; ctx.fillStyle = T.text;
+        let fs = big ? 40 : 36;
+        do { ctx.font = `800 ${fs}px Outfit, Anuphan, system-ui, -apple-system, sans-serif`; } while (ctx.measureText(p.name).width > tw && --fs > 26);
+        ctx.fillText(fit(ctx, p.name, tw), tx, yy + (big ? 62 : 52));
+        const [chipBg, chipFg] = STRAIN(p.strain || '');
+        ctx.font = `800 ${big ? 24 : 22}px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif`;
+        const st = (p.strain || 'Hybrid').toUpperCase(), sw = ctx.measureText(st).width + 30;
+        ctx.fillStyle = chipBg; ctx.fill(rr(tx, yy + (big ? 80 : 66), sw, big ? 38 : 34, 19));
+        ctx.fillStyle = chipFg; ctx.fillText(st, tx + 15, yy + (big ? 107 : 90));
+        ctx.fillStyle = T.muted; ctx.font = `600 ${big ? 27 : 25}px "Plus Jakarta Sans", Anuphan, system-ui, -apple-system, sans-serif`;
+        const w = notes(p);
+        while (w.length > 1 && ctx.measureText(w.join(' · ')).width > tw) w.pop();
+        ctx.fillText(fit(ctx, w.join(' · '), tw), tx, yy + (big ? 152 : 128));
+      });
+      y += Math.ceil(b.items.length / 2) * (cardH + GAP) - GAP + BLOCK_GAP;
+    }
+
+    // footer
+    ctx.textAlign = 'center';
+    const cta = '💬 DM us to order';
+    ctx.font = '800 40px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif'; const cw = ctx.measureText(cta).width + 100;
+    ctx.fillStyle = T.accent; ctx.fill(rr((W - cw) / 2, H - 190, cw, 90, 45));
+    ctx.fillStyle = T.on; ctx.fillText(cta, W / 2, H - 131);
+    ctx.fillStyle = T.muted; ctx.font = '700 26px "Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
+    ctx.save(); ctx.letterSpacing = '6px'; ctx.fillText('20+ ONLY', W / 2 + 3, H - 52); ctx.restore();
+  }
+
+  let canvases = [];
+  function draw() {
+    const pages = paginate();
+    canvases = pages.map((blocks, i) => { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; drawPage(cv, blocks, i + 1, pages.length); return cv; });
+    const count = pages.reduce((n, b) => n + b.reduce((m, x) => m + x.items.length, 0), 0);
+    document.getElementById('sub').textContent = `${count} สายพันธุ์ · ${pages.length} รูป${fest ? ' · ธีม ' + I.THEMES[fest.theme].name : ''}`;
+    const box = document.getElementById('pages'); box.innerHTML = '';
+    canvases.forEach((cv, i) => {
+      const f = document.createElement('figure'); f.appendChild(cv);
+      const cap = document.createElement('figcaption'); cap.innerHTML = `รูปที่ ${i + 1} · <button>บันทึก</button>`;
+      cap.querySelector('button').onclick = () => save([cv], i);
+      f.appendChild(cap); box.appendChild(f);
+    });
+  }
+
+  async function save(list, start = 0) {
+    const files = await Promise.all(list.map(async (cv, i) => {
+      const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+      return new File([blob], `ifrank-menu-${start + i + 1}.png`, { type: 'image/png' });
+    }));
+    if (navigator.canShare?.({ files })) {
+      try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    files.forEach((f) => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); });
+  }
+  document.getElementById('saveAll').onclick = () => save(canvases);
+</script>
+</body>
+</html>

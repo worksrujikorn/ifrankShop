@@ -219,9 +219,9 @@
     .h-row h3 { font-family: var(--disp); font-size: 17px; font-weight: 700; }
     .h-row .r { margin-left: auto; font-size: 10.5px; font-weight: 800; letter-spacing: 1px; color: var(--dim); }
     .npill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #fff; }
-    .fast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .fast button { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; }
-    .fast button i { font-style: normal; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; }
+    .fast { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .fast button, .fast a { color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; }
+    .fast button i, .fast a i { font-style: normal; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 18px; }
     .ochips { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; scrollbar-width: none; }
     .ochip { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line2); color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
     .ochip.on { background: var(--gold); border-color: var(--gold); color: #fff; }
@@ -561,6 +561,7 @@
           <button data-act="goto" data-t="products"><i style="background:#063d2a">📦</i>สต็อก</button>
           <button data-act="focusann"><i style="background:#3a2a12">📢</i>ประกาศ</button>
           <button data-act="goto" data-t="settings"><i style="background:#2b1840">🎨</i>ธีม</button>
+          <a href="/story" target="_blank" rel="noopener"><i style="background:#3a1220">📸</i>สตอรี่</a>
         </div>
 
         <div class="h-row"><h3>คิวออเดอร์</h3>${pending.length ? `<span class="npill">${pending.length} ใหม่</span>` : ''}<button class="r" data-act="orefresh">↻ รีเฟรช</button></div>
