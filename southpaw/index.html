@@ -836,7 +836,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       <span><i class="c-cardio"></i>วิ่ง</span><span><i class="c-rest"></i>พัก / ไม่บังคับ</span>
     </div>
     <section id="view" class="wrap" style="gap:14px"></section>
-    <section class="panel hl-panel" id="hlPanel" aria-label="ข้อมูลสุขภาพจาก Apple Watch"></section>
+    <section class="panel hl-panel" id="hlPanel" hidden aria-label="ข้อมูลสุขภาพจาก Apple Watch"></section>
     <div class="quick" aria-label="จับเวลาพัก">
       <span>จับเวลาพักเร็ว:</span>
       <button type="button" data-rest="45">0:45</button>
@@ -1374,7 +1374,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
          '<div class="chips"><span class="chip mono">'+esc(slot.time||'')+'</span><button type="button" class="go-btn" data-wo-start="'+day.d+'|'+sn+'">▶ เริ่ม</button></div></div>';
     h += '<div class="slot-body">';
     var aw = watchFor(day, sn);
-    if(aw) h += '<div class="watch">⌚ บันทึกจาก Apple Watch · '+esc(fmtW(aw))+'</div>';
+    if(aw && SHOW_HEALTH) h += '<div class="watch">⌚ บันทึกจาก Apple Watch · '+esc(fmtW(aw))+'</div>';
     if(slot.note) h += '<p class="slot-note">'+esc(slot.note)+'</p>';
     slot.groups.forEach(function(g){
       if(g.part) h += '<p class="part">'+esc(partOf(slot, g))+'</p>';
@@ -1576,6 +1576,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   }
 
   /* ---------- PANES ---------- */
+  var SHOW_HEALTH = false; // Apple Watch panel parked until the iPhone Shortcut is set up; flip to true to bring it back
   var PANES = ['food','day','week','cal','stats'];
   var pane = 'food'; // eating is the daily habit, so the app always opens on it
   function animIn(el, dir){
@@ -1679,7 +1680,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       sw('push','เปิดการแจ้งเตือนในเครื่องนี้')+
       (SET.push ? '<button type="button" class="btn block" data-push-test>ส่งแจ้งเตือนทดสอบตอนนี้</button>' : '')+
       '<p class="msg" id="pushMsg">'+esc(pushMsg)+'</p></div>';
-    h += '<div class="sec"><h4>⌚ Apple Watch</h4><p class="hint" style="margin-bottom:8px">iPhone ส่งข้อมูลสุขภาพมาให้ทุกคืนผ่าน Shortcut (ดูวิธีตั้งใน SETUP-HEALTH.md) · นำเข้าข้อมูลย้อนหลังจากไฟล์ <b>health-digest.json</b> ได้ที่นี่ ครั้งเดียวพอ</p>'+
+    if(SHOW_HEALTH) h += '<div class="sec"><h4>⌚ Apple Watch</h4><p class="hint" style="margin-bottom:8px">iPhone ส่งข้อมูลสุขภาพมาให้ทุกคืนผ่าน Shortcut (ดูวิธีตั้งใน SETUP-HEALTH.md) · นำเข้าข้อมูลย้อนหลังจากไฟล์ <b>health-digest.json</b> ได้ที่นี่ ครั้งเดียวพอ</p>'+
       '<label class="filebtn" for="hlImport">📥 นำเข้าไฟล์ .json</label><input id="hlImport" type="file" accept=".json,application/json" hidden>'+
       '<p class="msg" id="hlMsg">'+esc(hlMsg)+'</p></div>';
     h += '<div class="sec"><h4>📝 ตารางซ้อม</h4><p class="hint" style="margin-bottom:8px">แก้ชื่อท่า น้ำหนัก จำนวนเซต เวลาพัก ได้เอง ทุกเครื่องที่ซิงก์จะเห็นตารางเดียวกัน</p>'+
@@ -2211,7 +2212,8 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     return '<div class="hl-goal"><div class="hl-goal-t"><span>'+label+'</span><b>'+hlNum(val)+'<small> / '+goal.toLocaleString('en-US')+' '+unit+'</small></b></div>'+
       '<div class="hl-track"><i style="width:'+pct.toFixed(0)+'%"'+(pct>=100?' class="full"':'')+'></i></div></div>'; }
   function renderHealth(){
-    var box = $('hlPanel'); if(!box || !HL) return;
+    var box = $('hlPanel'); if(!box) return;
+    box.hidden = !SHOW_HEALTH; if(!SHOW_HEALTH || !HL) return;
     var todayId = weekIdOf(new Date()), yId = weekIdOf(addDays(new Date(),-1));
     var ids = Object.keys(HL.days||{}).filter(function(d){ return d<=todayId; }).sort();
     var head = '<div class="panel-h"><h3>⌚ Apple Watch<small>'+(HL.updatedAt ? 'อัปเดต '+hlAgo(HL.updatedAt) : 'ยังไม่มีข้อมูล')+'</small></h3></div>';
