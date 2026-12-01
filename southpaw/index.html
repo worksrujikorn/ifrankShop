@@ -274,7 +274,7 @@ textarea[readonly],input[readonly]{opacity:.65;cursor:pointer}
 }
 
 /* ---------- VIEW SWITCHER ---------- */
-.seg{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:15;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:18px;
+.seg{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:15;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;border-radius:18px;
   background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(20,25,37,.4)}
 .seg button{border:0;background:transparent;border-radius:14px;padding:7px 2px;cursor:pointer;color:var(--muted);font-weight:600;font-size:12.5px;
   display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2;transition:background .2s,color .2s}
@@ -597,6 +597,68 @@ body.has-dock .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .hl-v{grid-column:2;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
+
+/* ---------- PHONE: bottom nav, bigger targets ---------- */
+.fd-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--surface);margin:-14px -14px 0;padding:14px 14px 6px;border-radius:22px 22px 0 0}
+.fd-meal{scroll-margin-top:150px}
+.fd-mh{width:100%;border:0;background:none;padding:2px 0;cursor:pointer;color:inherit;font:inherit;text-align:left;display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center}
+.fd-mh .fd-st{grid-column:1/-1;grid-row:2;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-mh .fd-st.ok{color:var(--green);font-weight:600}
+.fd-mh .chev{font-size:14px;color:var(--muted);transition:transform .2s}
+.fd-mh[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fd-body{padding-top:8px}
+.fd-opt{min-height:48px;align-items:center;padding:11px 12px}
+.fd-chip{padding:8px 12px}
+.fd-links{flex-wrap:wrap;gap:8px;margin-top:10px}
+.fd-links button{text-decoration:none;background:var(--bg);border-radius:999px;padding:8px 13px;min-height:36px;font-size:13px;font-weight:600}
+.fd-links button.fd-save{background:var(--green);color:#fff}
+.dot{width:40px;height:40px;font-size:13px}
+.restbtn{padding:8px 14px;font-size:13px}
+@media (max-width:720px){
+  .seg{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,1fr);gap:2px;border-radius:22px 22px 0 0;
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+    box-shadow:0 -1px 0 var(--line),0 -12px 30px -18px rgba(20,25,37,.5)}
+  .seg button{min-height:52px;font-size:11.5px;gap:3px}
+  .seg button b{font-size:20px}
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .dock{bottom:calc(64px + env(safe-area-inset-bottom,0px));padding-bottom:12px;border-radius:18px 18px 0 0}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  body.has-dock .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  .legend{gap:6px 10px;font-size:11.5px}
+}
+
+body:not([data-pane="day"]) .today-box{display:none} /* other panes get a short hero */
+body:not([data-pane="day"]) .hero{padding-bottom:16px}
+
+/* ---------- CHRISTMAS (html[data-season="xmas"], Dec 1 – Jan 6 or forced in settings) ---------- */
+.snow,.hero > .lights{display:none}
+:root[data-season="xmas"]{--pink:#D62839; --fire1:#C1121F; --fire2:#E63946; --sun:#F4C542; --volt:#F4C542; --volt-ink:#2A1A00;
+  --bg:#F7F4EF; --glow1:#FFD9DC; --glow2:#D3EFDF; --glow3:#FFF0C7; --flake:rgba(150,175,195,.55)}
+@media (prefers-color-scheme: dark){:root[data-season="xmas"]:not([data-theme="light"]){
+  --bg:#0A1410; --surface:#11201A; --line:#1F3329; --grey-soft:#18291F; --glow1:#3A0F14; --glow2:#0D3321; --glow3:#33290B; --flake:rgba(255,255,255,.5)}}
+:root[data-season="xmas"][data-theme="dark"]{
+  --bg:#0A1410; --surface:#11201A; --line:#1F3329; --grey-soft:#18291F; --glow1:#3A0F14; --glow2:#0D3321; --glow3:#33290B; --flake:rgba(255,255,255,.5)}
+[data-season="xmas"] .snow{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,var(--flake) 1.6px,transparent 2.4px),radial-gradient(circle,var(--flake) 1px,transparent 1.8px);
+  background-size:90px 90px,54px 54px;background-position:0 0,27px 13px;animation:snowfall 22s linear infinite}
+[data-season="xmas"] .hero{background:linear-gradient(145deg,#C1121F 0%,#8E0E24 50%,#0F5C3A 100%);box-shadow:0 14px 34px -14px rgba(140,15,35,.65)}
+[data-season="xmas"] .hero::before{background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.5px,transparent 2.2px),radial-gradient(circle,rgba(255,255,255,.5) 1px,transparent 1.6px);
+  background-size:46px 46px,28px 28px;background-position:0 0,13px 7px;animation:snowhero 12s linear infinite}
+[data-season="xmas"] .hero::after{background:radial-gradient(circle,rgba(244,197,66,.45),transparent 68%)}
+[data-season="xmas"] .hero > .lights{display:block;position:absolute;left:0;right:0;top:0;height:20px;pointer-events:none;
+  background:radial-gradient(circle at 50% 65%,#FF4D5E 3.5px,transparent 4.5px) 0 0/64px 20px repeat-x,
+    radial-gradient(circle at 50% 65%,#FFD54A 3.5px,transparent 4.5px) 16px 0/64px 20px repeat-x,
+    radial-gradient(circle at 50% 65%,#3DDC84 3.5px,transparent 4.5px) 32px 0/64px 20px repeat-x,
+    radial-gradient(circle at 50% 65%,#5EB1FF 3.5px,transparent 4.5px) 48px 0/64px 20px repeat-x,
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 7px/100% 1px no-repeat;
+  filter:drop-shadow(0 0 4px rgba(255,230,150,.8));animation:twinkle 1.6s ease-in-out infinite alternate}
+[data-season="xmas"] .hero-top{padding-top:8px}
+[data-season="xmas"] .seg button[aria-selected="true"]{background:linear-gradient(110deg,#0F7A43,#1FA35B);box-shadow:0 6px 14px -6px rgba(16,120,70,.7)}
+[data-season="xmas"] .foot{color:#0F7A43}
+@keyframes snowfall{to{background-position:90px 900px,-54px 540px}}
+@keyframes snowhero{to{background-position:46px 460px,-28px 280px}}
+@keyframes twinkle{from{opacity:.65}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){[data-season="xmas"] .snow,[data-season="xmas"] .hero::before,[data-season="xmas"] .hero > .lights{animation:none}}
 </style>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -604,11 +666,13 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div class="snow" aria-hidden="true"></div>
 <div class="wrap">
   <header class="hero">
+    <i class="lights" aria-hidden="true"></i>
     <div class="hero-top">
       <div>
-        <span class="kicker">SOUTHPAW · FIGHT CAMP</span>
+        <span class="kicker" id="kicker">SOUTHPAW · FIGHT CAMP</span>
         <h1>ตารางซ้อม Southpaw</h1>
       </div>
       <div class="ring" id="ring" aria-label="ความคืบหน้าสัปดาห์นี้">
@@ -632,7 +696,8 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   </header>
 
   <nav class="seg" role="tablist" aria-label="มุมมอง" id="seg">
-    <button type="button" role="tab" data-pane="day"><b>📋</b>รายวัน</button>
+    <button type="button" role="tab" data-pane="day"><b>🥊</b>ซ้อม</button>
+    <button type="button" role="tab" data-pane="food"><b>🍽️</b>กิน</button>
     <button type="button" role="tab" data-pane="week"><b>🗓️</b>สัปดาห์</button>
     <button type="button" role="tab" data-pane="cal"><b>📆</b>ปฏิทิน</button>
     <button type="button" role="tab" data-pane="stats"><b>📈</b>สถิติ</button>
@@ -645,7 +710,6 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       <span><i class="c-cardio"></i>วิ่ง</span><span><i class="c-rest"></i>พัก / ไม่บังคับ</span>
     </div>
     <section id="view" class="wrap" style="gap:14px"></section>
-    <section class="panel fd-panel" id="fdPanel" aria-label="บันทึกการกิน"></section>
     <section class="panel hl-panel" id="hlPanel" aria-label="ข้อมูลสุขภาพจาก Apple Watch"></section>
     <div class="quick" aria-label="จับเวลาพัก">
       <span>จับเวลาพักเร็ว:</span>
@@ -661,6 +725,10 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       </div>
       <p class="hint">ไม่มีที่ชั่งก็ข้ามได้ ไม่นับเป็นการพลาด</p>
     </details>
+  </section>
+  <section class="pane" id="pane-food" hidden>
+    <nav class="tabs" role="tablist" aria-label="เลือกวัน" id="fdTabs"></nav>
+    <section class="panel fd-panel" id="fdPanel" aria-label="บันทึกการกิน"></section>
   </section>
   <section class="pane" id="pane-week" hidden></section>
   <section class="pane" id="pane-cal" hidden></section>
@@ -701,7 +769,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     </dl></div>
   </details>
 
-  <p class="foot">ซ้อมหนักวันนี้ ชกง่ายบนเวที 🥊</p>
+  <p class="foot" id="foot">ซ้อมหนักวันนี้ ชกง่ายบนเวที 🥊</p>
 </div>
 
 <div class="sheet-ov" id="sheetOv" hidden>
@@ -814,12 +882,19 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 
   /* ---------- DEVICE SETTINGS (per device, not synced) ---------- */
   var SKEY = 'southpaw-settings';
-  var SET = Object.assign({autoRest:true, sound:true, vibrate:true, keepAwake:false, theme:'auto', push:false}, lsJSON(SKEY, {}));
+  var SET = Object.assign({autoRest:true, sound:true, vibrate:true, keepAwake:false, theme:'auto', xmas:'auto', push:false}, lsJSON(SKEY, {}));
   function saveSet(){ lsSet(SKEY, JSON.stringify(SET)); }
   function applyTheme(){
     var r = document.documentElement;
     if(SET.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', SET.theme);
+    var xm = isXmas();
+    if(xm) r.setAttribute('data-season', 'xmas'); else r.removeAttribute('data-season');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', xm ? '#B3122E' : '#FF5A2A');
+    $('kicker').textContent = xm ? '🎄 SOUTHPAW · XMAS CAMP' : 'SOUTHPAW · FIGHT CAMP';
+    $('foot').textContent = xm ? 'Merry Christmas 🎄 ซ้อมให้สุด ฉลองให้เต็มที่ 🥊' : 'ซ้อมหนักวันนี้ ชกง่ายบนเวที 🥊';
   }
+  // Christmas look: on by itself from Dec 1 to Jan 6, or forced on/off in settings
+  function isXmas(){ var n = new Date(), m = n.getMonth(); return SET.xmas === 'on' || (SET.xmas !== 'off' && (m === 11 || (m === 0 && n.getDate() <= 6))); }
   applyTheme();
 
   /* ---------- PROGRAM (synced; editable in the app) ----------
@@ -1159,8 +1234,8 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 
   /* ---------- RENDER: DAY ---------- */
   function mainType(day){ return day.rest ? 'rest' : ((day.pm && day.pm.type!=='opt') ? day.pm.type : day.am.type); }
-  function renderTabs(){
-    $('tabs').innerHTML = DAY_ORDER.map(function(d){
+  function renderTabs(){ // the day picker shows on both the training and the food pane
+    $('tabs').innerHTML = $('fdTabs').innerHTML = DAY_ORDER.map(function(d){
       var day = DAYS[d];
       return '<button type="button" role="tab" class="tab tt-'+mainType(day)+(d===today?' is-today':'')+(isDone(day)?' done':'')+'" aria-selected="'+(d===sel)+'" data-day="'+d+'">'+
         '<b>'+day.s+'</b><span class="pips">'+(day.pips||[]).map(function(p){return '<i class="c-'+p+'"></i>';}).join('')+'</span></button>';
@@ -1373,17 +1448,20 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   }
 
   /* ---------- PANES ---------- */
-  var PANES = ['day','week','cal','stats'];
+  var PANES = ['day','food','week','cal','stats'];
   var pane = lsGet('southpaw-pane'); if(PANES.indexOf(pane) < 0) pane = 'day';
   function renderPane(){
     PANES.forEach(function(p){ $('pane-'+p).hidden = p !== pane; });
+    document.body.setAttribute('data-pane', pane);
     document.querySelectorAll('#seg button').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.pane === pane)); });
-    if(pane === 'day'){ renderTabs(); renderView(); renderFood(); renderHealth(); }
+    if(pane === 'day'){ renderTabs(); renderView(); renderHealth(); }
+    else if(pane === 'food'){ renderTabs(); renderFood(); }
     else if(pane === 'week') renderWeek();
     else if(pane === 'cal') renderCal();
     else renderStats();
   }
   function setPane(p){
+    if(p !== pane) window.scrollTo(0, 0);
     pane = p; lsSet('southpaw-pane', p); renderPane(); applyLock();
     if(p !== 'day' && !histLoaded) loadHistory().then(function(){ if(pane === p) renderPane(); });
   }
@@ -1458,6 +1536,8 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       sw('keepAwake','เปิดจอค้างตลอดตอนเปิดแอป','ปกติจอจะค้างเองเฉพาะตอนจับเวลาและโหมดซ้อม')+'</div>';
     h += '<div class="sec"><h4>🎨 หน้าตา</h4><div class="pills">'+
       [['auto','ตามเครื่อง'],['light','☀️ สว่าง'],['dark','🌙 มืด']].map(function(t){ return '<button type="button" class="pill" data-theme-set="'+t[0]+'" aria-pressed="'+(SET.theme===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div></div>';
+    h += '<div class="sec"><h4>🎄 ธีมคริสต์มาส</h4><div class="pills">'+
+      [['auto','อัตโนมัติ (1 ธ.ค.–6 ม.ค.)'],['on','เปิด'],['off','ปิด']].map(function(t){ return '<button type="button" class="pill" data-xmas-set="'+t[0]+'" aria-pressed="'+(SET.xmas===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div></div>';
     h += '<div class="sec"><h4>🔔 เตือนให้ไปซ้อม</h4>'+
       '<p class="hint" style="margin-bottom:6px">ส่งแผนของวันนั้นทุกเช้าประมาณ 6 โมง (±1 ชม.) · บน iPhone ต้องเพิ่มแอปไว้ที่หน้าจอโฮมก่อน แล้วเปิดจากไอคอน</p>'+
       sw('push','เปิดการแจ้งเตือนในเครื่องนี้')+
@@ -1804,6 +1884,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     if(b.dataset.date){ openSheet('date', b.dataset.date); return; }
     if(b.dataset.goday !== undefined){ sel = +b.dataset.goday; closeSheet(); setPane('day'); return; }
     if(b.dataset.themeSet){ SET.theme = b.dataset.themeSet; saveSet(); applyTheme(); refreshSheet(); return; }
+    if(b.dataset.xmasSet){ SET.xmas = b.dataset.xmasSet; saveSet(); applyTheme(); refreshSheet(); return; }
     if(b.dataset.edit !== undefined){ if(!guard(openEditor)) return; openEditor(); return; }
     if(b.dataset.edDay !== undefined){ edDay = +b.dataset.edDay; refreshSheet(); $('sheetBody').parentNode.scrollTop = 0; return; }
     if(b.dataset.edact){ edAction(b); return; }
@@ -2145,16 +2226,25 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     open.forEach(function(M){ b[M.id] = {k:Math.round(rk*M.share/sh/10)*10, p:Math.round(rp*M.share/sh)}; });
     return b;
   }
+  // Which meal is unfolded: the one the user opened on this day, else the first meal still to log.
+  var fdExp = null; // {id, mid}; mid '' = all folded
+  function fdOpenId(id, meals){
+    if(fdF) return fdF.mid;
+    if(fdExp && fdExp.id === id) return fdExp.mid;
+    var v = fdDay(id), next = meals.filter(function(M){ return fdOpen(v, M.id); })[0];
+    return next ? next.id : '';
+  }
+  function fdKcal(mm){ return mm.o[1] + (mm.a||[]).reduce(function(a,j){ return a + (FD_ADD[j] ? FD_ADD[j][1] : 0); }, 0); }
   function renderFood(){
     var box = $('fdPanel'); if(!box) return;
     if(typing() && box.contains(document.activeElement)) return;
     var id = fdDate(), v = fdDay(id), type = fdType(id), T = FD_TARGET[type], tt = fdTotals(id), B = fdBudgets(id), d0 = parseWeek(id);
     var r = function(n){ return Math.round(n*10)/10; };
-    var h = '<div class="panel-h"><h3>🍽️ กินอะไรวันนี้<small>'+(id===weekIdOf(new Date()) ? 'วันนี้' : HL_DAY[d0.getDay()])+' '+d0.getDate()+'/'+(d0.getMonth()+1)+'</small></h3>'+
+    var h = '<div class="fd-top"><div class="panel-h"><h3>🍽️ กินอะไรวันนี้<small>'+(id===weekIdOf(new Date()) ? 'วันนี้' : HL_DAY[d0.getDay()])+' '+d0.getDate()+'/'+(d0.getMonth()+1)+'</small></h3>'+
       '<div class="fd-type">'+[['train','🥊 ซ้อม'],['rest','😴 พัก']].map(function(x){ return '<button type="button" data-fd-type="'+x[0]+'" class="'+(type===x[0]?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</div></div>';
     var pk = Math.min(100, tt.kcal/T.kcal*100), pp = Math.min(100, tt.p/T.g[0]*100);
     h += hlGoal('🔥 พลังงาน · เหลือ '+Math.max(0,T.kcal-tt.kcal).toLocaleString('en-US'), tt.kcal, T.kcal, 'kcal').replace('<i ', tt.kcal>T.kcal ? '<i data-over ' : '<i ');
-    h += hlGoal('💪 โปรตีน · เหลือ '+Math.max(0,T.g[0]-tt.p), tt.p, T.g[0], 'g');
+    h += hlGoal('💪 โปรตีน · เหลือ '+Math.max(0,T.g[0]-tt.p), tt.p, T.g[0], 'g')+'</div>';
     h += '<div class="fd-groups">'+FD_GROUPS.map(function(G,i){ var x = r(tt.g[i]), tg = T.g[i], cls = i===4 ? (x>tg?' over':'') : (x>=tg?' done':'');
       return '<div class="fd-g'+cls+'"><span>'+G[0]+'</span><b>'+x+'/'+tg+'</b><small>'+G[1]+'</small></div>'; }).join('')+'</div>';
     var need = T.g[0]-tt.p, veg = r(T.g[2]-tt.g[2]), fr = r(T.g[3]-tt.g[3]), tip = '';
@@ -2163,10 +2253,14 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     else if(veg >= 1 && tt.kcal > T.kcal*.4) tip = 'ผักยังขาด '+veg+' ส่วน → 🥗 สลัดถ้วย / แตงกวา / ผัดผักบุ้ง';
     else if(fr >= 1) tip = 'ผลไม้ยังขาด '+fr+' ส่วน → แตงโม 1 ถ้วยได้เลย 🍉';
     if(tip) h += '<div class="fd-tip">💡 '+tip+'</div>';
-    h += fdMeals(id).map(function(M){
-      var raw = v.m[M.id], mm = fdMeal(raw), skip = raw === 'skip', b = B[M.id];
-      var s = '<div class="fd-meal'+(skip?' skipped':mm?' done':'')+'"><div class="fd-mh"><b>'+M.name+(mm?' ✅':skip?' ⏭️':'')+'</b><small>'+M.t+'</small></div>'+
-        '<p class="fd-bud">'+(b ? 'โควต้ามื้อนี้ ~'+b.k+' kcal · โปรตีน ~'+b.p+' g' : skip ? 'ข้ามแล้ว · โควต้าไหลไปมื้อถัดไป' : 'กินแล้ว')+'</p><div class="fd-opts">';
+    var meals = fdMeals(id), open = fdOpenId(id, meals);
+    h += meals.map(function(M){
+      var raw = v.m[M.id], mm = fdMeal(raw), skip = raw === 'skip', b = B[M.id], ex = open === M.id;
+      var st = mm ? '<span class="fd-st ok">✅ '+esc(mm.o[0])+' · '+fdKcal(mm)+' kcal</span>' : skip ? '<span class="fd-st">⏭️ ข้ามแล้ว · โควต้าไหลไปมื้อถัดไป</span>'
+        : b ? '<span class="fd-st">โควต้า ~'+b.k+' kcal · โปรตีน ~'+b.p+' g</span>' : '';
+      var s = '<div class="fd-meal'+(skip?' skipped':mm?' done':'')+'" id="fdm-'+M.id+'"><button type="button" class="fd-mh" data-fd-open="'+M.id+'" aria-expanded="'+ex+'"><b>'+M.name+'</b><small>'+M.t+'</small><span class="chev">⌄</span>'+st+'</button>';
+      if(!ex) return s+'</div>';
+      s += '<div class="fd-body"><div class="fd-opts">';
       var list = M.opts.slice();
       if(mm && !list.some(function(x){ return x.o[0] === mm.o[0]; })) list.unshift({o:mm.o}); // a pick saved from another weekday's list
       s += list.map(function(x){ var o = x.o, on = mm && mm.o[0] === o[0], best = b && o[2] >= b.p*.75 && o[1] <= b.k*1.15, over = b && o[1] > b.k*1.3 && o[1]-b.k > 150;
@@ -2177,13 +2271,17 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
           return '<button type="button" class="fd-chip'+(n?' on':'')+'" data-fd-add="'+M.id+'" data-j="'+j+'">'+a[0]+(n>1?' ×'+n:'')+' <small>'+(a[1]>0?'+':'')+a[1]+'</small></button>'; }).join('')+'</div>'; }
       s += '<div class="fd-links">'+(mm && (mm.a||[]).length ? '<button type="button" data-fd-clr="'+M.id+'">ล้างของพิเศษ</button>' : '')+
         '<button type="button" data-fd-skip="'+M.id+'">'+(skip?'↩︎ ยกเลิกข้าม':mm?'↩︎ ยกเลิก':'ไม่ได้กินมื้อนี้')+'</button>'+
-        '<button type="button" data-fd-form="'+M.id+'">✏️ กินอย่างอื่น</button></div>'+(fdF && fdF.mid === M.id ? fdFormHtml() : '')+'</div>';
+        '<button type="button" data-fd-form="'+M.id+'">✏️ กินอย่างอื่น</button></div>'+(fdF && fdF.mid === M.id ? fdFormHtml() : '')+'</div></div>';
       return s;
     }).join('');
-    h += '<div class="fd-meal"><div class="fd-mh"><b>🍉 เพิ่มผัก ผลไม้ ของจุบจิบ</b></div><p class="fd-bud">กดได้ทุกเวลา จะหักโควต้าให้อัตโนมัติ</p><div class="fd-chips">'+
+    var xo = open === 'x';
+    h += '<div class="fd-meal" id="fdm-x"><button type="button" class="fd-mh" data-fd-open="x" aria-expanded="'+xo+'"><b>🍉 ผัก ผลไม้ ของจุบจิบ</b><small></small><span class="chev">⌄</span>'+
+      '<span class="fd-st'+(v.x.length?' ok':'')+'">'+(v.x.length ? '✅ เพิ่มแล้ว '+v.x.length+' อย่าง · '+v.x.reduce(function(a,f){ return a+f[1]; }, 0)+' kcal' : 'กดได้ทุกเวลา จะหักโควต้าให้อัตโนมัติ')+'</span></button>';
+    if(xo) h += '<div class="fd-body"><div class="fd-chips">'+
       FD_EXTRA.map(function(f,i){ return '<button type="button" class="fd-chip" data-fd-x="'+i+'">'+f[0]+'</button>'; }).join('')+'</div>'+
       (v.x.length ? '<div class="fd-chips fd-got"><small>เพิ่มแล้ว:</small>'+v.x.map(function(f,j){ return '<button type="button" class="fd-chip on" data-fd-rm="'+j+'">'+esc(f[0])+' ✕</button>'; }).join('')+'</div>' : '')+
       '<div class="fd-links"><button type="button" data-fd-form="x">✏️ พิมพ์เพิ่มเอง</button></div>'+(fdF && fdF.mid === 'x' ? fdFormHtml() : '')+'</div>';
+    h += '</div>';
     box.innerHTML = h;
   }
   function fdSave(id, field){
@@ -2217,7 +2315,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     fetch(API+'?doc=food&from='+from+'&to='+to).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if(!j || !j.days) return;
       Object.keys(j.days).forEach(function(id){ FD[id] = fdMerge(FD[id], j.days[id]); });
-      lsSet(FD_KEY, JSON.stringify(FD)); if(pane === 'day') renderFood();
+      lsSet(FD_KEY, JSON.stringify(FD)); if(pane === 'food') renderFood();
       if(Object.keys(lsJSON(FD_DIRTY, {})).length && canWrite()) fdPush();
     }).catch(function(){});
   }
@@ -2225,6 +2323,12 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('#fdPanel button'); if(!b) return;
     var id = fdDate(), v = fdDay(id), d = b.dataset;
+    if(d.fdOpen){
+      var was = fdOpenId(id, fdMeals(id)); fdF = null;
+      fdExp = {id:id, mid: was === d.fdOpen ? '' : d.fdOpen}; renderFood();
+      var el = $('fdm-'+d.fdOpen); if(el && fdExp.mid) el.scrollIntoView({block:'nearest', behavior:'smooth'});
+      return;
+    }
     if(d.fdForm){
       fdF = fdF && fdF.mid === d.fdForm ? null : {mid:d.fdForm, name:'', cat:0, q:1, typed:false}; if(fdF) fdCalc(); renderFood();
       var nm = fdF && $('fdPanel').querySelector('[data-fd-in="name"]'); if(nm) nm.focus();
@@ -2235,20 +2339,20 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       if(!fdF) return;
       var F = fdF, name = (F.name.trim() || FD_CAT[F.cat][0].replace(/^\S+\s+/, '')) + (F.q !== 1 ? ' ×'+fdQLabel(F.q) : '');
       var item = [name.slice(0,80), Math.round(+F.k||0), Math.round(+F.p||0), F.g.slice()];
-      fdF = null;
+      fdF = null; fdExp = F.mid === 'x' ? {id:id, mid:'x'} : null;
       if(F.mid === 'x'){ v.x = v.x.concat([item]); fdSave(id, 'x'); }
       else { v.m[F.mid] = {o:item, a:[]}; fdSave(id, 'm:'+F.mid); }
     });
     else if(d.fdType) fdAct(function(){ v.type = d.fdType; fdSave(id, 'type'); });
     else if(d.fdM) fdAct(function(){
       var cur = fdMeal(v.m[d.fdM]);
-      if(cur && cur.o[0] === d.fdName) v.m[d.fdM] = 0;
-      else { var M = fdMeals(id).filter(function(x){ return x.id === d.fdM; })[0], hit = M && M.opts.filter(function(x){ return x.o[0] === d.fdName; })[0];
+      if(cur && cur.o[0] === d.fdName){ v.m[d.fdM] = 0; fdExp = {id:id, mid:d.fdM}; }
+      else { fdExp = null; var M = fdMeals(id).filter(function(x){ return x.id === d.fdM; })[0], hit = M && M.opts.filter(function(x){ return x.o[0] === d.fdName; })[0];
         if(!hit) return; v.m[d.fdM] = {o:hit.o, a:[]}; }
       fdSave(id, 'm:'+d.fdM); });
     else if(d.fdAdd) fdAct(function(){ var mm = fdMeal(v.m[d.fdAdd]); if(!mm) return; mm.a = (mm.a||[]).concat(+d.j); fdSave(id, 'm:'+d.fdAdd); });
     else if(d.fdClr) fdAct(function(){ var mm = fdMeal(v.m[d.fdClr]); if(!mm) return; mm.a = []; fdSave(id, 'm:'+d.fdClr); });
-    else if(d.fdSkip) fdAct(function(){ v.m[d.fdSkip] = fdOpen(v, d.fdSkip) ? 'skip' : 0; fdSave(id, 'm:'+d.fdSkip); });
+    else if(d.fdSkip) fdAct(function(){ var sk = fdOpen(v, d.fdSkip); v.m[d.fdSkip] = sk ? 'skip' : 0; fdExp = sk ? null : {id:id, mid:d.fdSkip}; fdSave(id, 'm:'+d.fdSkip); });
     else if(d.fdX) fdAct(function(){ v.x = v.x.concat([FD_EXTRA[+d.fdX]]); fdSave(id, 'x'); });
     else if(d.fdRm) fdAct(function(){ v.x = v.x.filter(function(_, j){ return j !== +d.fdRm; }); fdSave(id, 'x'); });
   });
