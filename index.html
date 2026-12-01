@@ -64,12 +64,15 @@
     .chips::-webkit-scrollbar { display: none; }
     .chip { flex-shrink: 0; white-space: nowrap; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; transition: all .15s; }
     .chip.on { background: var(--accent); border-color: var(--accent); color: var(--on); box-shadow: 0 6px 18px var(--glow); }
+    .cat-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; padding: 14px 16px 0; font-size: 12.5px; color: var(--muted); }
+    .cat-index a { color: inherit; text-decoration: none; white-space: nowrap; }
+    .cat-index i { font-style: normal; color: var(--dim); }
     .filterbar { margin: 12px 16px 0; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-size: 13px; }
     .filterbar span { flex: 1; }
     .filterbar button { color: var(--accent); font-weight: 700; }
 
     /* ---------- SECTION ---------- */
-    .section { margin-top: 22px; }
+    .section { margin-top: 22px; scroll-margin-top: 84px; }
     .sec-head { display: flex; align-items: center; gap: 9px; padding: 0 16px; }
     .sec-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
     .sec-name { font-family: var(--fontd); font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
@@ -385,7 +388,7 @@
           <div class="tagline" id="tagline">Artisanal botanical &amp; terpenes</div>
           <div id="service"></div>
         </div>
-        <div class="chips" id="catChips"></div>
+        <nav class="cat-index" id="catIndex"></nav>
         <div id="filterbar"></div>
         <div id="shopList">
           <div class="skel-shelf"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
@@ -475,7 +478,6 @@
     /* ================= STATE ================= */
     let DB = null;
     let view = 'shop';
-    let cat = 'all';
     let query = '';
     let terpFilter = null;                 // terpene key from the Lab
     let mood = 'all';
@@ -566,9 +568,9 @@
     function renderShop() {
       if (!DB) return;
       const cats = DB.categories.filter((c) => visible().some((p) => p.category === c.id));
-      $('catChips').innerHTML = [`<button class="chip ${cat === 'all' ? 'on' : ''}" data-cat="all">✨ ทั้งหมด</button>`]
-        .concat(cats.map((c) => `<button class="chip ${cat === c.id ? 'on' : ''}" data-cat="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</button>`)).join('');
-      $('catChips').onclick = (e) => { const b = e.target.closest('.chip'); if (b) { cat = b.dataset.cat; renderShop(); } };
+      // Just a list of what's on the shelves; tapping a name scrolls to it (no filtering).
+      $('catIndex').innerHTML = cats.map((c) => `<a href="#sec-${esc(c.id)}" data-sec="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</a>`).join('<i>·</i>');
+      $('catIndex').onclick = (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); $('sec-' + a.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
 
       const t = terpFilter && TERPENES[terpFilter];
       $('filterbar').innerHTML = t ? `<div class="filterbar">${t.emoji}<span>เฉพาะสายพันธุ์ที่มี <b>${t.name}</b></span><button onclick="clearTerp()">✕ ล้าง</button></div>` : '';
@@ -582,12 +584,12 @@
 
       jarHTML.skip = commonBadges();
       let html = '';
-      for (const c of DB.categories.filter((c) => cat === 'all' || c.id === cat)) {
+      for (const c of DB.categories) {
         const items = visible().filter((p) => p.category === c.id && match(p)).sort((a, b) => Number(a.soldOut) - Number(b.soldOut));
         if (!items.length) continue;
         const avail = items.filter((p) => !p.soldOut).length;
         html += `
-          <section class="section">
+          <section class="section" id="sec-${esc(c.id)}">
             <div class="sec-head"><i class="sec-dot" style="background:${esc(c.color || 'var(--accent)')};box-shadow:0 0 10px ${esc(c.color || 'var(--accent)')}"></i>
               <span class="sec-name">${esc(c.icon)} ${esc(c.name)}</span><span class="sec-count">${avail}/${items.length} พร้อมขาย</span></div>
             ${c.subtitle ? `<div class="sec-sub">${esc(c.subtitle)}</div>` : ''}
@@ -1052,7 +1054,7 @@
         <div style="margin:14px 16px 0"><button class="btn btn-main btn-block" onclick="go('shop')">🏪 ไปเลือกสายพันธุ์ที่หน้าร้าน</button></div>`;
     }
     function setMood(k) { mood = k; renderLab(); }
-    function pickTerp(key) { terpFilter = key; cat = 'all'; go('shop'); }
+    function pickTerp(key) { terpFilter = key; go('shop'); }
 
     /* ================= SETTINGS ================= */
     function renderSettings() {
