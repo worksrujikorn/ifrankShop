@@ -9,11 +9,11 @@
 // data/products.json otherwise. While nothing has been saved from /admin, a git push is enough;
 // once something has, `push` is what makes file edits show up.
 //
-// Env: IFRANK_URL (default https://ifrank-shop.vercel.app), IFRANK_ADMIN_PASSWORD (else asked for).
+// Env: IFRANK_URL (default https://www.ifrank.club), IFRANK_ADMIN_PASSWORD (else asked for).
 import { readFile, writeFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 
-const BASE = (process.env.IFRANK_URL || 'https://ifrank-shop.vercel.app').replace(/\/$/, '');
+const BASE = (process.env.IFRANK_URL || 'https://www.ifrank.club').replace(/\/$/, '');
 const FILE = new URL('../data/products.json', import.meta.url);
 
 async function live() {

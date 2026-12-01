@@ -3,9 +3,10 @@
 เว็บร้าน iFrank ออกแบบให้ใช้บนมือถือเป็นหลัก ทำด้วย HTML/CSS/JS ล้วน และรันบน Vercel
 หน้าตาอ้างอิงจากงานออกแบบใน Stitch ใช้ธีม **Candy Pop**
 
-- หน้าร้าน: `https://ifrank.shop` (เป็นลิงก์ส่วนตัว ตั้งค่า noindex ไว้ทั้งเว็บ)
-- หลังบ้าน: `https://ifrank.shop/admin`
-- ตัวอย่างธีม: `https://ifrank.shop/themes`
+- หน้าร้าน: `https://www.ifrank.club` (เป็นลิงก์ส่วนตัว ตั้งค่า noindex ไว้ทั้งเว็บ · `ifrank-shop.vercel.app` ก็เข้าได้)
+- หลังบ้าน: `https://www.ifrank.club/admin`
+- สร้างสตอรี่เมนู 9:16: `https://www.ifrank.club/story`
+- ตัวอย่างธีม: `https://www.ifrank.club/themes`
 
 ---
 
