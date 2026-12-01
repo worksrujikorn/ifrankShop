@@ -498,7 +498,28 @@
     .ps-buy { bottom: 0; margin: 20px -20px 0; }
     .sheet.dragging { transition: none !important; }
     .sheet.snap { transition: transform .3s cubic-bezier(.2,.9,.3,1.05); }
-  </style>
+      /* resin: short black UV-glass dab container with a ribbed screw cap, not a jar */
+    .tin .lid { width: 100%; height: 22px; border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 40%, rgba(0,0,0,.35)),
+        repeating-linear-gradient(90deg, #1b1a20 0 3px, #2a2930 3px 5px), #17161b;
+      box-shadow: 0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 color-mix(in srgb, var(--c1) 55%, transparent); }
+    .tin .lid::after { left: 8px; right: 8px; top: 3px; background: rgba(255,255,255,.4); }
+    .tin .neck { width: 90%; height: 4px; background: #0d0c10; }
+    .tin .glass { height: 88px; border-radius: 10px 10px 14px 14px; border-color: rgba(190,160,255,.22);
+      background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.16) 16%, rgba(255,255,255,.02) 34%, rgba(0,0,0,0) 80%, rgba(255,255,255,.07)),
+        radial-gradient(ellipse 80% 55% at 50% 105%, color-mix(in srgb, var(--c1) 40%, #5b3cff), transparent 72%),
+        linear-gradient(180deg, #1c1a26, #0b0a10);
+      box-shadow: inset 0 0 16px rgba(120,90,255,.25), 0 8px 16px rgba(0,0,0,.35); }
+    .tin .glass::before { top: 7px; height: 60%; width: 4px; }
+    .jar.tin .emoji { font-size: 19px; margin-top: 11px; }
+    .jar.tin .label { bottom: 6px; }
+    .ps-jar.tin { width: 150px; }
+    .ps-jar.tin .lid { width: 100%; height: 30px; translate: 0 -12px; rotate: -8deg; }
+    .ps-jar.tin .neck { height: 5px; }
+    .ps-jar.tin .glass { height: 104px; border-radius: 14px 14px 20px 20px;
+      box-shadow: inset 0 0 26px rgba(120,90,255,.35), 0 0 40px color-mix(in srgb, var(--c1) 40%, #5b3cff), 0 14px 26px rgba(0,0,0,.4); }
+    .ps-jar.tin .emoji { font-size: 40px; }
+</style>
 </head>
 <body>
   <div class="app">
@@ -751,7 +772,7 @@
       const skip = jarHTML.skip || new Set();
       const b = (p.badges || []).find((x) => I.BADGES[x] && !skip.has(x));
       return `
-        <div class="jar ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="--i:${i};${cssVars(p)}">
+        <div class="jar ${p.category === 'resin' ? 'tin' : ''} ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="--i:${i};${cssVars(p)}">
           <div class="jar-focus"><div class="jar-wob">
             <div class="lid"></div><div class="neck"></div>
             <div class="glass">
@@ -929,7 +950,7 @@
         if (calm || !src) return openProduct(id);
         const r0 = src.getBoundingClientRect();
         const fly = document.createElement('div');
-        fly.className = 'jar fx-zoom'; fly.setAttribute('style', jar.getAttribute('style') || '');
+        fly.className = 'jar fx-zoom' + (jar.classList.contains('tin') ? ' tin' : ''); fly.setAttribute('style', jar.getAttribute('style') || '');
         Object.assign(fly.style, { left: r0.left + 'px', top: r0.top + 'px', width: r0.width + 'px', height: r0.height + 'px' });
         const body = src.cloneNode(true); body.style.transform = ''; fly.appendChild(body);
         document.body.appendChild(fly);
@@ -981,7 +1002,7 @@
         <button class="sheet-x" onclick="closeAll()" aria-label="ปิด">✕</button>
         <div class="ps-hero" onclick="if (!event.target.closest('.ps-jar')) closeAll()">
           ${p.soldOut ? '' : `<span class="ps-aroma">${esc(bits[0])}</span><span class="ps-aroma">✨</span><span class="ps-aroma">${esc(bits[bits.length - 1])}</span>`}
-          <div class="ps-jar"><div class="lid"></div><div class="neck"></div><div class="glass"><div class="emoji">${esc(p.emoji || '🌿')}</div></div></div>
+          <div class="ps-jar ${p.category === 'resin' ? 'tin' : ''}"><div class="lid"></div><div class="neck"></div><div class="glass"><div class="emoji">${esc(p.emoji || '🌿')}</div></div></div>
         </div>
         <div class="ps-card"><div class="handle"></div>
         <div class="ps-head">
