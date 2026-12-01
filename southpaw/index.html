@@ -647,13 +647,84 @@ body.has-dock .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .kicker{white-space:nowrap}
 @media (max-width:520px){.kicker,.h1-long{display:none}.hero h1{margin-top:0;font-size:22px}}
 
+/* ---------- FOOD FORM: tap, don't type ---------- */
+.fd-form{gap:12px;padding:12px}
+.fd-lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:-4px}
+.fd-favs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.fd-favs::-webkit-scrollbar{display:none}
+.fd-favs button{flex:none;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.fd-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fd-cats button,.fd-plates button{border:2px solid transparent;background:var(--surface);color:var(--ink);border-radius:14px;cursor:pointer;font:inherit;
+  transition:transform .15s,border-color .15s,background-color .15s}
+.fd-cats button{padding:8px 2px 6px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:11px;line-height:1.2;min-height:66px;text-align:center}
+.fd-cats button b{font-size:25px;line-height:1.1;font-weight:400}
+.fd-plates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fd-plates button{height:70px;display:grid;justify-items:center;align-content:end;gap:4px;padding-bottom:7px;font-family:var(--mono);font-size:13px;font-weight:700}
+.fd-plates button i{font-style:normal;line-height:1;display:block;transition:transform .2s}
+.fd-cats button.on,.fd-plates button.on,.fd-favs button.on{border-color:var(--fire2);background:color-mix(in srgb,var(--fire2) 13%,var(--surface))}
+.fd-cats button.on b,.fd-plates button.on i{animation:pop .35s ease}
+.fd-prev{background:var(--surface);border-radius:16px;padding:12px;display:grid;gap:7px}
+.fd-prev-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.fd-prev-top b{font-family:var(--display);font-style:italic;font-weight:900;font-size:24px;font-variant-numeric:tabular-nums}
+.fd-prev-top span{font-size:13px;font-weight:600}
+.fd-prev-bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.fd-prev-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--fire2));transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.fd-prev-bar i + i{background:var(--sun);animation:blink 1.4s ease-in-out infinite}
+.fd-prev-bar.over i + i{background:var(--red)}
+.fd-prev small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.fd-prev small em{font-style:normal;font-weight:700;color:var(--ink)}
+.fd-prev.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:14px}
+.fd-more{justify-self:start;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 2px}
+.fd-form .fd-links{margin-top:0}
+.fd-form .fd-save{flex:1;min-height:46px;font-size:15px}
+.fd-form .fd-save:disabled{opacity:.45}
+@media (max-width:360px){.fd-cats{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- kg / reps steppers ---------- */
+.stp{display:grid;grid-template-columns:30px 1fr 30px;gap:3px;align-items:center}
+.stp input{grid-column:2;grid-row:1;text-align:center;padding:10px 4px;min-width:0}
+.stp .stp-b:first-child{grid-column:1}
+.stp .stp-b:nth-of-type(2){grid-column:3}
+.stp span{position:static;transform:none;grid-column:2;grid-row:2;text-align:center;margin-top:-2px;font-size:11px}
+.stp-b{grid-row:1;border:0;border-radius:10px;height:42px;background:var(--grey-soft,var(--line));color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.stp-b:active{background:var(--fire2);color:#fff}
+
+/* ---------- ADVENT: 12 days of Christmas ---------- */
+.advent{border-radius:20px;padding:14px;color:#fff;background:linear-gradient(140deg,#0F5C3A,#0B3D2A 60%,#7A0E1E);box-shadow:0 12px 28px -14px rgba(10,60,40,.7);position:relative;overflow:hidden}
+.advent::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.6px);background-size:22px 22px;animation:snowhero 14s linear infinite}
+.advent > *{position:relative}
+.adv-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.adv-h h3{font-family:var(--display);font-style:italic;font-weight:900;font-size:18px}
+.adv-h small{font-size:12px;opacity:.85}
+.adv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.adv-b{aspect-ratio:1;border:0;border-radius:12px;display:grid;place-items:center;font:inherit;cursor:default;position:relative;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-family:var(--mono);font-size:13px;font-weight:700}
+.adv-b.ready{cursor:pointer;background:linear-gradient(145deg,#E11D2E,#9B0E1F);color:#fff;font-size:22px;box-shadow:0 0 0 2px #FFD24A,0 0 16px rgba(255,210,74,.7);animation:wiggle 1.8s ease-in-out infinite}
+.adv-b.open{background:rgba(255,255,255,.92);font-size:22px}
+.adv-b.open::after{content:attr(data-n);position:absolute;right:3px;bottom:1px;font-size:9px;color:#0B3D2A;font-family:var(--mono)}
+.adv-hint{margin-top:9px;font-size:12.5px;opacity:.9}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-9deg) scale(1.06)}85%{transform:rotate(9deg) scale(1.06)}92%{transform:rotate(-4deg)}}
+.seg button[data-gift]::after{content:"🎁";position:absolute;top:1px;right:calc(50% - 26px);font-size:13px;animation:wiggle 1.8s ease-in-out infinite}
+.adv-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(6,30,20,.72);animation:fade .2s;cursor:pointer}
+.adv-card{width:min(340px,100%);border-radius:26px;padding:26px 22px 22px;text-align:center;color:#fff;
+  background:linear-gradient(150deg,#C1121F,#8E0E24 55%,#0F5C3A);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:giftin .55s cubic-bezier(.2,1.4,.4,1)}
+.adv-card .big{font-size:76px;line-height:1;display:block;animation:giftspin .8s cubic-bezier(.2,1.2,.4,1)}
+.adv-card small{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;opacity:.85;letter-spacing:.1em}
+.adv-card h3{font-family:var(--display);font-style:italic;font-weight:900;font-size:26px;margin-top:4px}
+.adv-card p{margin-top:8px;font-size:15px;line-height:1.5}
+.adv-card button{margin-top:16px;border:0;border-radius:999px;padding:11px 22px;background:#FFD24A;color:#3A2600;font:inherit;font-weight:800;cursor:pointer}
+@keyframes giftin{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+@keyframes giftspin{from{transform:scale(.2) rotate(-200deg)}}
+@media (prefers-reduced-motion: reduce){.advent::before,.adv-b.ready,.seg button[data-gift]::after,.adv-card,.adv-card .big{animation:none}}
+
 /* ---------- MOTION ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
 @keyframes slidein{from{opacity:0;transform:translateX(calc(var(--dir,1) * 28px))}}
 @keyframes unfold{from{opacity:0;transform:translateY(-6px)}}
 .pane{animation:none}
 .pane.enter{animation:slidein .32s cubic-bezier(.2,.8,.2,1)}
-.pane.enter .slot,.pane.enter .panel,.pane.enter .card,.pane.enter .fd-meal,.pane.enter .fd-top,.pane.enter .wk-row,.pane.enter .hrow{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+.pane.enter .advent,.pane.enter .slot,.pane.enter .panel,.pane.enter .card,.pane.enter .fd-meal,.pane.enter .fd-top,.pane.enter .wk-row,.pane.enter .hrow{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
 .pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(2){animation-delay:.05s}
 .pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(3){animation-delay:.1s}
 .pane.enter :is(.slot,.panel,.card,.fd-meal,.wk-row):nth-child(4){animation-delay:.15s}
@@ -750,14 +821,15 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   </header>
 
   <nav class="seg" role="tablist" aria-label="มุมมอง" id="seg">
-    <button type="button" role="tab" data-pane="day"><b>🥊</b>ซ้อม</button>
     <button type="button" role="tab" data-pane="food"><b>🍽️</b>กิน</button>
+    <button type="button" role="tab" data-pane="day"><b>🥊</b>ซ้อม</button>
     <button type="button" role="tab" data-pane="week"><b>🗓️</b>สัปดาห์</button>
     <button type="button" role="tab" data-pane="cal"><b>📆</b>ปฏิทิน</button>
     <button type="button" role="tab" data-pane="stats"><b>📈</b>สถิติ</button>
   </nav>
 
   <section class="pane" id="pane-day">
+    <section class="advent" id="advent" hidden aria-label="ปฏิทิน 12 วันคริสต์มาส"></section>
     <nav class="tabs" role="tablist" aria-label="เลือกวัน" id="tabs"></nav>
     <div class="legend">
       <span><i class="c-rope"></i>เชือก</span><span><i class="c-str"></i>เวท</span><span><i class="c-box"></i>มวย</span>
@@ -1353,6 +1425,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
            '<textarea id="note-'+day.d+'" data-guard data-note="'+day.d+'" rows="2" placeholder="เช่น เชือก 1500 รอบ ไม่หยุด · รู้สึกเหนื่อยกว่าปกติ">'+esc(data.notes[day.d]||'')+'</textarea></div>';
     }
     $('view').innerHTML = h;
+    renderAdvent();
   }
   function slotSummary(slot){ return slot ? esc(slot.title)+(slot.opt?' (ไม่บังคับ)':'') : '—'; }
   function nextSlotToday(){
@@ -1363,6 +1436,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     return null;
   }
   function renderHero(){
+    renderAdvent();
     var n = DAYS.filter(function(d){ return isDone(d); }).length, total = trainDays();
     $('ringNum').textContent = n+'/'+total;
     $('ringVal').setAttribute('stroke-dashoffset', (263.9*(1-Math.min(1,n/total))).toFixed(1));
@@ -1502,8 +1576,8 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   }
 
   /* ---------- PANES ---------- */
-  var PANES = ['day','food','week','cal','stats'];
-  var pane = lsGet('southpaw-pane'); if(PANES.indexOf(pane) < 0) pane = 'day';
+  var PANES = ['food','day','week','cal','stats'];
+  var pane = 'food'; // eating is the daily habit, so the app always opens on it
   function animIn(el, dir){
     if(!el) return;
     el.style.setProperty('--dir', dir || 1);
@@ -1547,8 +1621,9 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   function howtoUrl(name){ return 'https://www.youtube.com/results?search_query='+encodeURIComponent(name.replace(/\s*\d+(?:[–-]\d+)?\s*kg/gi,'').trim()+' วิธีทำ ท่าที่ถูกต้อง'); }
   function setInputs(k, prevV){
     var v = data.log[k] || {}, p = prevV || {};
-    return '<div class="fld"><input data-guard data-log="'+k+'" data-f="kg" type="text" inputmode="decimal" placeholder="'+esc(p.kg||'kg')+'" value="'+esc(v.kg||'')+'" aria-label="น้ำหนัก kg"><span>kg</span></div>'+
-           '<div class="fld"><input data-guard data-log="'+k+'" data-f="reps" type="text" inputmode="numeric" placeholder="'+esc(p.reps||'ครั้ง')+'" value="'+esc(v.reps||'')+'" aria-label="จำนวนครั้ง"><span>ครั้ง</span></div>';
+    var b = function(f, d, lbl){ return '<button type="button" class="stp-b" data-stp="'+k+'|'+f+'|'+d+'" aria-label="'+lbl+'">'+(d < 0 ? '−' : '+')+'</button>'; };
+    return '<div class="fld stp">'+b('kg',-1,'ลดน้ำหนัก')+'<input data-guard data-log="'+k+'" data-f="kg" type="text" inputmode="decimal" placeholder="'+esc(p.kg||'–')+'" value="'+esc(v.kg||'')+'" aria-label="น้ำหนัก kg">'+b('kg',1,'เพิ่มน้ำหนัก')+'<span>kg</span></div>'+
+           '<div class="fld stp">'+b('reps',-1,'ลดจำนวนครั้ง')+'<input data-guard data-log="'+k+'" data-f="reps" type="text" inputmode="numeric" placeholder="'+esc(p.reps||'–')+'" value="'+esc(v.reps||'')+'" aria-label="จำนวนครั้ง">'+b('reps',1,'เพิ่มจำนวนครั้ง')+'<span>ครั้ง</span></div>';
   }
   function sheetExercise(ref){
     var x = itemByRef(ref); if(!x){ closeSheet(); return null; }
@@ -1755,7 +1830,63 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     });
     if(!was && isDone(info.day)) celebrate();
   }
-  function celebrate(){ confetti(); chime('win'); buzz([60,40,60,40,120]); }
+  function celebrate(){ confetti(); chime('win'); buzz([60,40,60,40,120]);
+    if(isXmas()) setTimeout(function(){ renderAdvent(); if(advState().ready) showToast('🎁 ได้กล่องของขวัญใหม่! ไปเปิดที่แท็บซ้อม'); }, 1600); }
+
+  /* ---------- ADVENT: 12 days of Christmas — every finished training day (Dec 1 – Jan 6) opens a box ---------- */
+  var ADV_KEY = 'southpaw-advent';
+  var ADVENT = [
+    ['🥊','ยกแรกของเดือน','เริ่มแล้ว! คนที่มาซ้อมวันแรก คือคนที่ไปถึงเส้นชัย'],
+    ['⛄','มนุษย์หิมะไม่หวั่น','อากาศเย็นแค่ไหนก็ยังมา 💪'],
+    ['🔔','ระฆังดัง ยกต่อไป','โบนัส: Shadow เบาๆ 1 ยก ตอนดูทีวีคืนนี้'],
+    ['🦌','ขาแรงแบบเรนเดียร์','โบนัส: กระโดดเชือกเพิ่ม 2 นาที พรุ่งนี้'],
+    ['🍪','คุกกี้รางวัล','วันนี้กินของหวานได้ 1 ชิ้น ไม่ต้องรู้สึกผิด 😉'],
+    ['⭐','ครึ่งทางแล้ว','6 วัน! ผ่านมาครึ่งปฏิทินแล้ว'],
+    ['🧤','นวมทอง','หมัดซ้ายตรงกว่าเดิมแน่นอน ซ้อมต่อไป'],
+    ['🎄','ต้นคริสต์มาสแข็งแรง','โบนัส: แพลงก์ 1 นาที ก่อนนอน'],
+    ['🕯️','ไฟไม่มอด','วินัยแบบนี้แหละที่ชนะ'],
+    ['🎅','ซานต้าเห็นนะ','อยู่ในลิสต์เด็กดีแน่นอน'],
+    ['❄️','หนาวแต่ไม่หยุด','อีกกล่องเดียว!'],
+    ['🏆','แชมป์คริสต์มาส','ครบ 12 วัน! ปีนี้คือปีของคุณ 🥊🎄']];
+  function advState(){
+    var now = startOfToday(), y = now.getMonth() === 0 ? now.getFullYear()-1 : now.getFullYear();
+    var d = new Date(y, 11, 1), end = new Date(y+1, 0, 6), weeks = allWeeks(), first = firstWeek(weeks), n = 0;
+    for(; d <= end && d <= now; d = addDays(d, 1)) if(dayStatus(d, weeks, first) === 'done') n++;
+    var opened = lsJSON(ADV_KEY, {}), seen = (opened[y] || []).length;
+    n = Math.min(12, n);
+    return {y:y, earned:n, opened:Math.min(seen, n), ready:Math.max(0, n - seen)};
+  }
+  function renderAdvent(){
+    if(!ADVENT) return; // called from renderHero before this block has run on first load
+    var el = $('advent'), xm = isXmas(), segB = document.querySelector('#seg [data-pane="day"]');
+    if(!xm){ el.hidden = true; if(segB) segB.removeAttribute('data-gift'); return; }
+    var a = advState();
+    if(segB){ if(a.ready) segB.setAttribute('data-gift', ''); else segB.removeAttribute('data-gift'); }
+    var h = '<div class="adv-h"><h3>🎁 12 วันคริสต์มาส</h3><small>เปิดแล้ว '+a.opened+'/12</small></div><div class="adv-grid">';
+    for(var i=0;i<12;i++){
+      if(i < a.opened) h += '<button type="button" class="adv-b open" data-n="'+(i+1)+'" data-adv-see="'+i+'" aria-label="กล่อง '+(i+1)+' '+ADVENT[i][1]+'">'+ADVENT[i][0]+'</button>';
+      else if(i === a.opened && a.ready) h += '<button type="button" class="adv-b ready" data-adv="'+i+'" aria-label="เปิดกล่องที่ '+(i+1)+'">🎁</button>';
+      else h += '<span class="adv-b">'+(i+1)+'</span>';
+    }
+    h += '</div><p class="adv-hint">'+(a.ready ? '👆 แตะกล่องที่ส่องแสงเพื่อเปิด!' : a.earned >= 12 ? '🏆 ครบแล้ว! สุดยอดมาก' : 'ซ้อมครบ 1 วัน = ได้เปิด 1 กล่อง · 1 ธ.ค. – 6 ม.ค.')+'</p>';
+    el.innerHTML = h; el.hidden = false;
+  }
+  function advReveal(i, fresh){
+    var r = ADVENT[i], ov = document.createElement('div'); ov.className = 'adv-pop';
+    ov.innerHTML = '<div class="adv-card" role="dialog" aria-label="ของขวัญ"><span class="big">'+r[0]+'</span><small>กล่องที่ '+(i+1)+' / 12</small><h3>'+r[1]+'</h3><p>'+r[2]+'</p><button type="button">'+(fresh ? 'เย้! 🎉' : 'ปิด')+'</button></div>';
+    ov.addEventListener('click', function(){ ov.remove(); });
+    document.body.appendChild(ov);
+    if(fresh){ confetti(); chime('win'); buzz([40,30,80]); }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#advent button'); if(!b) return;
+    if(b.dataset.advSee !== undefined){ advReveal(+b.dataset.advSee, false); return; }
+    if(b.dataset.adv === undefined) return;
+    var a = advState(); if(!a.ready) return;
+    var opened = lsJSON(ADV_KEY, {}), list = (opened[a.y] || []).slice(0, a.opened);
+    list.push(Date.now()); opened[a.y] = list; lsSet(ADV_KEY, JSON.stringify(opened));
+    advReveal(a.opened, true); renderAdvent();
+  });
 
   /* ---------- TOAST ---------- */
   var toastT = null, toastUndo = null;
@@ -1999,6 +2130,17 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
   });
 
   /* ---------- CONFETTI ---------- */
+  // − / + next to kg and reps: start from what's typed, else last week's number, so one tap repeats it
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-stp]'); if(!b) return;
+    if(!unlocked()){ askPin(); return; }
+    var a = b.dataset.stp.split('|'), inp = b.parentNode.querySelector('input'); if(!inp) return;
+    var cur = parseFloat(inp.value), ph = parseFloat(inp.placeholder);
+    var nv = isNaN(cur) ? (isNaN(ph) ? (+a[2] > 0 ? 1 : 0) : ph) : cur + (+a[2]);
+    nv = Math.max(0, Math.round(nv*2)/2);
+    inp.value = String(nv); inp.dispatchEvent(new Event('input', {bubbles:true}));
+    buzz(12);
+  });
   function confetti(){
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var cols=['#FF2A6D','#FF7A00','#FFC400','#1F62F0','#10A458','#7A4DFF'];
@@ -2220,8 +2362,22 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     for(var i=0;i<FD_CAT.length;i++){ if(FD_CAT[i][4].split('|').some(function(w){ return w && s.indexOf(w) >= 0; })) return i; }
     return /^ข้าว/.test(s) ? 0 : -1;
   }
+  function fdCatShort(c){ return c[0].replace(/^\S+\s+/, '').split(/\s*\/\s*/)[0].replace(/\s*\(.*\)/, ''); }
+  function fdBuiltin(){ var o = {}; Object.keys(FD_POOL).forEach(function(k){ FD_POOL[k].forEach(function(x){ o[x[0]] = 1; }); }); FD_EXTRA.forEach(function(x){ o[x[0]] = 1; }); return o; }
+  function fdFavs(){ // things typed in before, newest first, as one-tap chips (portion suffix stripped, values back to 1 portion)
+    var bi = fdBuiltin(), out = [], seen = {};
+    Object.keys(FD).sort().reverse().forEach(function(id){ var v = FD[id] || {}, items = [];
+      Object.keys(v.m||{}).forEach(function(k){ var mm = fdMeal(v.m[k]); if(mm) items.push(mm.o); }); (v.x||[]).forEach(function(o){ items.push(o); });
+      items.forEach(function(o){
+        if(!o || !o[0] || bi[o[0]]) return;
+        var m = /\s×(½|[\d.]+)$/.exec(o[0]), q = m ? (m[1] === '½' ? .5 : +m[1]) : 1, nm = m ? o[0].slice(0, m.index) : o[0];
+        if(seen[nm] || out.length >= 10) return; seen[nm] = 1;
+        out.push([nm, Math.round(o[1]/q), Math.round(o[2]/q)]);
+      }); });
+    return out;
+  }
   function fdCalc(){
-    var base = fdKnown()[fdF.name.trim()] || FD_CAT[fdF.cat];
+    var base = (!fdF.catPick && fdKnown()[fdF.name.trim()]) || FD_CAT[fdF.cat];
     fdF.g = base[3].map(function(x){ return Math.round(x*fdF.q*10)/10; });
     if(!fdF.typed){ fdF.k = Math.round(base[1]*fdF.q/5)*5; fdF.p = Math.round(base[2]*fdF.q); }
   }
@@ -2230,31 +2386,52 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     var known = fdKnown()[fdF.name.trim()], gs = FD_GROUPS.map(function(G,i){ return i && fdF.g[i] ? G[0]+' '+fdF.g[i] : ''; }).filter(Boolean).join(' · ');
     return (fdF.typed ? '✍️ ใช้ตัวเลขที่พิมพ์เอง' : known ? '✓ ใช้ค่าของเมนูที่รู้จัก' : 'ประมาณจากหมวด '+esc(FD_CAT[fdF.cat][0]))+(gs ? ' · '+gs+' ส่วน' : '');
   }
+  function fdReady(){ return fdF.picked || !!fdF.name.trim() || fdF.typed; }
+  function fdPrevHtml(){ // what today looks like after saving this
+    if(!fdReady()) return '<div class="fd-prev empty" id="fdPrev">👆 แตะหมวดอาหาร หรือเมนูที่กินบ่อย</div>';
+    var id = fdDate(), v = fdDay(id), T = FD_TARGET[fdType(id)], tt = fdTotals(id), cur = fdF.mid !== 'x' && fdMeal(v.m[fdF.mid]);
+    var bk = tt.kcal - (cur ? cur.o[1] : 0), bp = tt.p - (cur ? cur.o[2] : 0), ak = bk + (+fdF.k||0), ap = bp + (+fdF.p||0);
+    var w1 = Math.min(100, bk/T.kcal*100), w2 = Math.max(0, Math.min(100, ak/T.kcal*100) - w1), left = T.kcal - ak;
+    var lbl = FD_CAT[fdF.cat][0].split(' ')[0]+' '+esc(fdF.name.trim() || fdCatShort(FD_CAT[fdF.cat]))+(fdF.q !== 1 ? ' ×'+fdQLabel(fdF.q) : '');
+    return '<div class="fd-prev" id="fdPrev"><div class="fd-prev-top"><b>+'+(+fdF.k||0)+' kcal</b><span>💪 '+(+fdF.p||0)+' g โปรตีน</span></div>'+
+      '<div class="fd-prev-bar'+(left < 0 ? ' over' : '')+'"><i style="width:'+w1.toFixed(1)+'%"></i><i style="width:'+w2.toFixed(1)+'%"></i></div>'+
+      '<small>'+lbl+'<br>หลังบันทึก <em>'+ak.toLocaleString('en-US')+' / '+T.kcal.toLocaleString('en-US')+' kcal</em> · '+(left >= 0 ? 'เหลือ '+left.toLocaleString('en-US') : '⚠️ เกิน '+(-left).toLocaleString('en-US'))+
+      ' · โปรตีน <em>'+ap+' / '+T.g[0]+' g</em></small></div>';
+  }
   function fdFormHtml(){
-    var names = Object.keys(fdKnown()).sort();
+    var favs = fdFavs(), names = Object.keys(fdKnown()).sort();
+    var plate = {'.5':14, '1':21, '1.5':27, '2':33};
     return '<div class="fd-form">'+
-      '<input data-fd-in="name" list="fdNames" maxlength="60" autocomplete="off" placeholder="พิมพ์ชื่อ เช่น ข้าวขาหมู, ชาเย็น" value="'+esc(fdF.name)+'" aria-label="ชื่ออาหาร">'+
-      '<datalist id="fdNames">'+names.map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist>'+
-      '<select data-fd-in="cat" aria-label="หมวดอาหาร">'+FD_CAT.map(function(c,i){ return '<option value="'+i+'"'+(i===fdF.cat?' selected':'')+'>'+esc(c[0])+'</option>'; }).join('')+'</select>'+
-      '<div class="fd-q"><span>ปริมาณ</span>'+[.5,1,1.5,2].map(function(q){ return '<button type="button" data-fd-q="'+q+'" class="'+(q===fdF.q?'on':'')+'">'+fdQLabel(q)+'</button>'; }).join('')+'<span>ที่</span></div>'+
-      '<div class="fd-nums"><label><input data-fd-in="k" type="number" inputmode="numeric" min="0" max="3000" value="'+fdF.k+'" aria-label="kcal"> kcal</label>'+
-      '<label><input data-fd-in="p" type="number" inputmode="numeric" min="0" max="300" value="'+fdF.p+'" aria-label="โปรตีน กรัม"> g โปรตีน</label></div>'+
-      '<p class="fd-bud" id="fdHint">'+fdHint()+'</p>'+
-      '<div class="fd-links"><button type="button" class="fd-save" data-fd-ok="1">✓ บันทึก'+(fdF.mid === 'x' ? 'เพิ่ม' : 'เป็นมื้อนี้')+'</button><button type="button" data-fd-cancel="1">ยกเลิก</button></div></div>';
+      (favs.length ? '<div class="fd-lbl">⚡ กินบ่อย</div><div class="fd-favs">'+favs.map(function(f){
+        return '<button type="button" data-fd-fav="'+esc(f[0])+'" data-k="'+f[1]+'" data-p="'+f[2]+'" class="'+(fdF.name === f[0] ? 'on' : '')+'">'+esc(f[0])+'</button>'; }).join('')+'</div>' : '')+
+      '<div class="fd-lbl">1 · กินอะไร</div><div class="fd-cats">'+FD_CAT.map(function(c,i){
+        return '<button type="button" data-fd-cat="'+i+'" class="'+(fdF.picked && i === fdF.cat ? 'on' : '')+'" aria-label="'+esc(c[0])+'"><b>'+c[0].split(' ')[0]+'</b>'+esc(fdCatShort(c))+'</button>'; }).join('')+'</div>'+
+      '<div class="fd-lbl">2 · ขนาด</div><div class="fd-plates">'+[.5,1,1.5,2].map(function(q){
+        return '<button type="button" data-fd-q="'+q+'" class="'+(q === fdF.q ? 'on' : '')+'"><i style="font-size:'+plate[String(q)]+'px">🍽️</i>'+fdQLabel(q)+' ที่</button>'; }).join('')+'</div>'+
+      fdPrevHtml()+
+      '<button type="button" class="fd-more" data-fd-more="1">'+(fdF.more ? '▴ ซ่อนช่องพิมพ์' : '✏️ ตั้งชื่อเมนู / แก้ตัวเลขเอง')+'</button>'+
+      (fdF.more ? '<input data-fd-in="name" list="fdNames" maxlength="60" autocomplete="off" placeholder="ชื่อเมนู เช่น ข้าวขาหมู (ไม่ใส่ก็ได้)" value="'+esc(fdF.name)+'" aria-label="ชื่ออาหาร">'+
+        '<datalist id="fdNames">'+names.map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist>'+
+        '<div class="fd-nums"><label><input data-fd-in="k" type="number" inputmode="numeric" min="0" max="3000" value="'+fdF.k+'" aria-label="kcal"> kcal</label>'+
+        '<label><input data-fd-in="p" type="number" inputmode="numeric" min="0" max="300" value="'+fdF.p+'" aria-label="โปรตีน กรัม"> g โปรตีน</label></div>'+
+        '<p class="fd-bud" id="fdHint">'+fdHint()+'</p>' : '')+
+      '<div class="fd-links"><button type="button" class="fd-save" data-fd-ok="1"'+(fdReady() ? '' : ' disabled')+'>✓ บันทึก'+(fdF.mid === 'x' ? 'เพิ่ม' : 'เป็นมื้อนี้')+'</button><button type="button" data-fd-cancel="1">ยกเลิก</button></div></div>';
   }
   function fdFormRefresh(){ // update the open form in place, so typing keeps its focus
     var box = $('fdPanel'), f = function(n){ return box.querySelector('[data-fd-in="'+n+'"]'); };
     if(!f('name')) return;
-    f('cat').value = String(fdF.cat);
+    box.querySelectorAll('[data-fd-cat]').forEach(function(b){ b.classList.toggle('on', fdF.picked && +b.dataset.fdCat === fdF.cat); });
+    box.querySelectorAll('[data-fd-fav]').forEach(function(b){ b.classList.toggle('on', b.dataset.fdFav === fdF.name); });
     if(document.activeElement !== f('k')) f('k').value = fdF.k;
     if(document.activeElement !== f('p')) f('p').value = fdF.p;
     $('fdHint').innerHTML = fdHint();
+    var pv = $('fdPrev'); if(pv) pv.outerHTML = fdPrevHtml();
+    var ok = box.querySelector('[data-fd-ok]'); if(ok) ok.disabled = !fdReady();
   }
   document.addEventListener('input', function(e){
     var t = e.target; if(!fdF || !t.dataset || !t.dataset.fdIn || !t.closest('#fdPanel')) return;
     var f = t.dataset.fdIn;
-    if(f === 'name'){ fdF.name = t.value; var g = fdGuess(t.value); if(g >= 0) fdF.cat = g; fdCalc(); }
-    else if(f === 'cat'){ fdF.cat = +t.value; fdF.typed = false; fdCalc(); }
+    if(f === 'name'){ fdF.name = t.value; fdF.catPick = false; var g = fdGuess(t.value); if(g >= 0){ fdF.cat = g; fdF.picked = true; } fdCalc(); }
     else { fdF.typed = true; fdF[f] = Math.max(0, Math.round(+t.value || 0)); }
     fdFormRefresh();
   });
@@ -2393,13 +2570,16 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       return;
     }
     if(d.fdForm){
-      fdF = fdF && fdF.mid === d.fdForm ? null : {mid:d.fdForm, name:'', cat:0, q:1, typed:false}; if(fdF) fdCalc(); renderFood();
-      var nm = fdF && $('fdPanel').querySelector('[data-fd-in="name"]'); if(nm) nm.focus();
+      fdF = fdF && fdF.mid === d.fdForm ? null : {mid:d.fdForm, name:'', cat:FD_CAT.length-1, q:1, typed:false, picked:false, catPick:false, more:false}; if(fdF) fdCalc(); renderFood();
     }
-    else if(d.fdQ){ var q = +d.fdQ; if(fdF.typed){ fdF.k = Math.round(fdF.k*q/fdF.q); fdF.p = Math.round(fdF.p*q/fdF.q); } fdF.q = q; fdCalc(); renderFood(); }
+    else if(d.fdCat){ fdF.cat = +d.fdCat; fdF.picked = true; fdF.catPick = true; fdF.typed = false; if(fdF.name && fdKnown()[fdF.name.trim()]) fdF.name = ''; fdCalc(); renderFood(); buzz(10); }
+    else if(d.fdFav){ var q0 = fdF.q; fdF.name = d.fdFav; fdF.catPick = false; var gg = fdGuess(d.fdFav); fdF.cat = gg >= 0 ? gg : FD_CAT.length-1; fdF.picked = true;
+      fdF.typed = true; fdF.k = Math.round(+d.k*q0); fdF.p = Math.round(+d.p*q0); fdCalc(); renderFood(); buzz(10); }
+    else if(d.fdMore){ fdF.more = !fdF.more; renderFood(); var nm = fdF.more && $('fdPanel').querySelector('[data-fd-in="name"]'); if(nm) nm.focus(); }
+    else if(d.fdQ){ buzz(10); var q = +d.fdQ; if(fdF.typed){ fdF.k = Math.round(fdF.k*q/fdF.q); fdF.p = Math.round(fdF.p*q/fdF.q); } fdF.q = q; fdCalc(); renderFood(); }
     else if(d.fdCancel){ fdF = null; renderFood(); }
     else if(d.fdOk) fdAct(function(){
-      if(!fdF) return;
+      if(!fdF || !fdReady()) return;
       var F = fdF, name = (F.name.trim() || FD_CAT[F.cat][0].replace(/^\S+\s+/, '')) + (F.q !== 1 ? ' ×'+fdQLabel(F.q) : '');
       var item = [name.slice(0,80), Math.round(+F.k||0), Math.round(+F.p||0), F.g.slice()];
       fdF = null; fdExp = F.mid === 'x' ? {id:id, mid:'x'} : null;
