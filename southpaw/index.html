@@ -630,7 +630,7 @@ body.has-dock .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 body:not([data-pane="day"]) .today-box{display:none} /* other panes get a short hero */
 body:not([data-pane="day"]) .hero{padding-bottom:16px}
 
-/* ---------- CHRISTMAS (html[data-season="xmas"], Dec 1 – Jan 6 or forced in settings) ---------- */
+/* ---------- CHRISTMAS (html[data-season="xmas"], Dec 1 – Jan 6, automatic) ---------- */
 .snow,.hero > .lights{display:none}
 :root[data-season="xmas"]{--pink:#D62839; --fire1:#C1121F; --fire2:#E63946; --sun:#F4C542; --volt:#F4C542; --volt-ink:#2A1A00;
   --bg:#F7F4EF; --glow1:#FFD9DC; --glow2:#D3EFDF; --glow3:#FFF0C7; --flake:rgba(150,175,195,.55)}
@@ -882,7 +882,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
 
   /* ---------- DEVICE SETTINGS (per device, not synced) ---------- */
   var SKEY = 'southpaw-settings';
-  var SET = Object.assign({autoRest:true, sound:true, vibrate:true, keepAwake:false, theme:'auto', xmas:'auto', push:false}, lsJSON(SKEY, {}));
+  var SET = Object.assign({autoRest:true, sound:true, vibrate:true, keepAwake:false, theme:'auto', push:false}, lsJSON(SKEY, {}));
   function saveSet(){ lsSet(SKEY, JSON.stringify(SET)); }
   function applyTheme(){
     var r = document.documentElement;
@@ -894,7 +894,7 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     $('foot').textContent = xm ? 'Merry Christmas 🎄 ซ้อมให้สุด ฉลองให้เต็มที่ 🥊' : 'ซ้อมหนักวันนี้ ชกง่ายบนเวที 🥊';
   }
   // Christmas look: on by itself from Dec 1 to Jan 6, or forced on/off in settings
-  function isXmas(){ var n = new Date(), m = n.getMonth(); return SET.xmas === 'on' || (SET.xmas !== 'off' && (m === 11 || (m === 0 && n.getDate() <= 6))); }
+  function isXmas(){ var n = new Date(), m = n.getMonth(); return m === 11 || (m === 0 && n.getDate() <= 6); }
   applyTheme();
 
   /* ---------- PROGRAM (synced; editable in the app) ----------
@@ -1536,8 +1536,6 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
       sw('keepAwake','เปิดจอค้างตลอดตอนเปิดแอป','ปกติจอจะค้างเองเฉพาะตอนจับเวลาและโหมดซ้อม')+'</div>';
     h += '<div class="sec"><h4>🎨 หน้าตา</h4><div class="pills">'+
       [['auto','ตามเครื่อง'],['light','☀️ สว่าง'],['dark','🌙 มืด']].map(function(t){ return '<button type="button" class="pill" data-theme-set="'+t[0]+'" aria-pressed="'+(SET.theme===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div></div>';
-    h += '<div class="sec"><h4>🎄 ธีมคริสต์มาส</h4><div class="pills">'+
-      [['auto','อัตโนมัติ (1 ธ.ค.–6 ม.ค.)'],['on','เปิด'],['off','ปิด']].map(function(t){ return '<button type="button" class="pill" data-xmas-set="'+t[0]+'" aria-pressed="'+(SET.xmas===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div></div>';
     h += '<div class="sec"><h4>🔔 เตือนให้ไปซ้อม</h4>'+
       '<p class="hint" style="margin-bottom:6px">ส่งแผนของวันนั้นทุกเช้าประมาณ 6 โมง (±1 ชม.) · บน iPhone ต้องเพิ่มแอปไว้ที่หน้าจอโฮมก่อน แล้วเปิดจากไอคอน</p>'+
       sw('push','เปิดการแจ้งเตือนในเครื่องนี้')+
@@ -1884,7 +1882,6 @@ body{margin:0} img{max-width:100%} [hidden]{display:none!important}
     if(b.dataset.date){ openSheet('date', b.dataset.date); return; }
     if(b.dataset.goday !== undefined){ sel = +b.dataset.goday; closeSheet(); setPane('day'); return; }
     if(b.dataset.themeSet){ SET.theme = b.dataset.themeSet; saveSet(); applyTheme(); refreshSheet(); return; }
-    if(b.dataset.xmasSet){ SET.xmas = b.dataset.xmasSet; saveSet(); applyTheme(); refreshSheet(); return; }
     if(b.dataset.edit !== undefined){ if(!guard(openEditor)) return; openEditor(); return; }
     if(b.dataset.edDay !== undefined){ edDay = +b.dataset.edDay; refreshSheet(); $('sheetBody').parentNode.scrollTop = 0; return; }
     if(b.dataset.edact){ edAction(b); return; }
