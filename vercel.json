@@ -1,14 +1,36 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/southpaw", "destination": "https://southpaw.ifrank.club/", "permanent": true },
-    { "source": "/southpaw/:path*", "destination": "https://southpaw.ifrank.club/:path*", "permanent": true },
-    { "source": "/api/southpaw:rest(.*)", "destination": "https://southpaw.ifrank.club/api/southpaw:rest", "permanent": true }
+    {
+      "source": "/southpaw",
+      "destination": "https://southpaw.ifrank.club/",
+      "permanent": true
+    },
+    {
+      "source": "/southpaw/",
+      "destination": "https://southpaw.ifrank.club/",
+      "permanent": true
+    },
+    {
+      "source": "/southpaw/:path*",
+      "destination": "https://southpaw.ifrank.club/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/api/southpaw:rest(.*)",
+      "destination": "https://southpaw.ifrank.club/api/southpaw:rest",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
