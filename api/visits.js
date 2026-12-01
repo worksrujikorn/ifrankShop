@@ -6,10 +6,12 @@
 // Counts are kept in Redis: a running total plus one counter per Bangkok day
 // (day counters expire after 60 days). Without Redis it answers with zeros.
 
+const crypto = require('crypto');
 const { kv, HAS_KV } = require('./_lib');
 
 const TOTAL = 'ifrank:visits:total';
 const DAY = (d) => `ifrank:visits:day:${d}`;
+const SEEN = (d, who) => `ifrank:visits:seen:${d}:${who}`; // one count per IP per Bangkok day
 
 const bkkDate = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
 const lastDays = (n) => Array.from({ length: n }, (_, i) => bkkDate(new Date(Date.now() - i * 864e5)));
@@ -20,6 +22,11 @@ module.exports = async (req, res) => {
     if (req.method === 'POST') {
       if (!HAS_KV) return res.status(200).json({ ok: false });
       const today = bkkDate();
+      // count each IP once per day, so calling the endpoint directly can't inflate the numbers
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+      const who = crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16);
+      const fresh = await kv(['SET', SEEN(today, who), '1', 'NX', 'EX', 2 * 86400]);
+      if (!fresh) return res.status(200).json({ ok: false, counted: false });
       const total = await kv(['INCR', TOTAL]);
       const n = await kv(['INCR', DAY(today)]);
       if (n === 1) await kv(['EXPIRE', DAY(today), 60 * 86400]);

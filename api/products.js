@@ -9,33 +9,11 @@
 //   KV_REST_API_URL / KV_REST_API_TOKEN    → auto-added by Upstash Redis integration
 //   (or UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN)
 
-const crypto = require('crypto');
 const SEED = require('../data/products.json');
+const { kv, passwordOk, readBody, HAS_KV, ADMIN_PASSWORD } = require('./_lib');
 
 const KEY = 'ifrank:data:v1';
 const HISTORY_KEY = 'ifrank:history:v1';
-const KV_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const KV_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-const HAS_KV = Boolean(KV_URL && KV_TOKEN);
-
-async function kv(command) {
-  const r = await fetch(KV_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${KV_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(command),
-  });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.error) throw new Error(j.error || `Database error ${r.status}`);
-  return j.result;
-}
-
-function passwordOk(input) {
-  if (!ADMIN_PASSWORD || typeof input !== 'string') return false;
-  const a = Buffer.from(input);
-  const b = Buffer.from(ADMIN_PASSWORD);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
 
 function validate(d) {
   if (!d || typeof d !== 'object') return 'ข้อมูลไม่ถูกต้อง';
@@ -83,7 +61,7 @@ module.exports = async (req, res) => {
         return res.status(401).json({ error: 'รหัสผ่านไม่ถูกต้อง' });
       }
 
-      const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+      const body = readBody(req);
 
       if (body.action === 'verify') return res.status(200).json({ ok: true, storage });
 
