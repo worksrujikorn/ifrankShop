@@ -18,6 +18,8 @@
 // PUT    ?doc=push               { subscription }          remember this device for reminders
 // DELETE ?doc=push               { endpoint }
 // POST   ?doc=pushtest           { endpoint }              send a test notification now
+// GET    ?doc=food&from=&to=     food log per day (open to read, like the weeks)
+// PUT    ?doc=food               { date, data }            merge one day's food log, returns the merged day
 import { timingSafeEqual, createHmac } from 'node:crypto';
 import { HAS_DB, col, mergeWeek, getVapid, sendPush, todayMessage } from './_southpaw-db.mjs';
 
@@ -108,6 +110,81 @@ async function pushDoc(req, res, doc) {
   return null;
 }
 
+
+/* ---------- food log ----------
+   One document per day (_id = YYYY-MM-DD). Each field keeps its own edit time in ts and the newer edit wins:
+   type ('train'|'rest'), m.<meal> ({o:[name,kcal,protein,groups[5]], a:[add-on ids]} | 'skip' | 0 = cleared), x (extras list). */
+const MEAL_IDS = ['b', 's', 'l', 'p', 'd', 'n'];
+const num = (v, lo, hi) => Math.min(hi, Math.max(lo, +v || 0));
+function cleanItem(o) {
+  if (!Array.isArray(o)) return null;
+  const g = Array.isArray(o[3]) ? o[3].slice(0, 5).map((v) => num(v, -5, 20)) : [0, 0, 0, 0, 0];
+  while (g.length < 5) g.push(0);
+  return [String(o[0] || '').slice(0, 80), num(o[1], -500, 3000), num(o[2], -50, 300), g];
+}
+function cleanMeal(v) {
+  if (v === 'skip') return 'skip';
+  if (!v || typeof v !== 'object') return 0;
+  const o = cleanItem(v.o);
+  if (!o) return 0;
+  return { o, a: Array.isArray(v.a) ? v.a.slice(0, 12).map((j) => num(j, 0, 50) | 0) : [] };
+}
+function normFood(x) {
+  x = x && typeof x === 'object' ? x : {};
+  const m = {};
+  const mi = x.m && typeof x.m === 'object' ? x.m : {};
+  MEAL_IDS.forEach((k) => { if (k in mi) m[k] = cleanMeal(mi[k]); });
+  return {
+    type: x.type === 'rest' ? 'rest' : x.type === 'train' ? 'train' : '',
+    m,
+    x: Array.isArray(x.x) ? x.x.slice(0, 40).map(cleanItem).filter(Boolean) : [],
+    ts: x.ts && typeof x.ts === 'object' ? x.ts : {},
+  };
+}
+function mergeFood(a, b) {
+  a = normFood(a); b = normFood(b);
+  const out = { type: '', m: {}, x: [], ts: {} };
+  const pick = (f, hasA, hasB, va, vb, set) => {
+    if (!hasA && !hasB) return;
+    const ta = hasA ? +a.ts[f] || 0 : -1, tb = hasB ? +b.ts[f] || 0 : -1;
+    set(tb > ta ? vb : va); out.ts[f] = Math.max(ta, tb);
+  };
+  pick('type', !!a.type, !!b.type, a.type, b.type, (v) => { out.type = v; });
+  MEAL_IDS.forEach((k) => pick('m:' + k, k in a.m, k in b.m, a.m[k], b.m[k], (v) => { out.m[k] = v; }));
+  pick('x', 'x' in a.ts, 'x' in b.ts, a.x, b.x, (v) => { out.x = v; });
+  return out;
+}
+async function foodDoc(req, res) {
+  const days = col('food_days');
+  if (req.method === 'GET') {
+    const from = String(req.query.from || ''), to = String(req.query.to || '');
+    if (!WEEK_RE.test(from) || !WEEK_RE.test(to) || from > to) return res.status(400).json({ error: 'bad range' });
+    if ((new Date(to) - new Date(from)) / 864e5 > 120) return res.status(400).json({ error: 'range too long' });
+    const docs = await days.find({ _id: { $gte: from, $lte: to } }).toArray();
+    const out = {};
+    docs.forEach((d) => { out[d._id] = d.data; });
+    return res.status(200).json({ days: out });
+  }
+  if (req.method === 'PUT') {
+    const { date, data } = readBody(req);
+    if (!WEEK_RE.test(String(date || '')) || !data || typeof data !== 'object') return res.status(400).json({ error: 'bad body' });
+    if (JSON.stringify(data).length > 30000) return res.status(413).json({ error: 'too large' });
+    for (let i = 0; i < 5; i++) {
+      const cur = await days.findOne({ _id: date });
+      const merged = mergeFood(cur && cur.data, data);
+      if (!cur) {
+        try { await days.insertOne({ _id: date, data: merged, v: 1, savedAt: new Date() }); }
+        catch (e) { if (e.code === 11000) continue; throw e; }
+        return res.status(200).json({ ok: true, data: merged });
+      }
+      const r = await days.updateOne({ _id: date, v: cur.v ?? null }, { $set: { data: merged, v: (cur.v || 0) + 1, savedAt: new Date() } });
+      if (r.matchedCount) return res.status(200).json({ ok: true, data: merged });
+    }
+    return res.status(409).json({ error: 'busy, try again' });
+  }
+  return null;
+}
+
 async function weekDoc(req, res) {
   const weeks = col('weeks');
   if (req.method === 'GET' && req.query.list) {
@@ -155,7 +232,7 @@ export default async function handler(req, res) {
     const doc = String(req.query.doc || '');
     if (doc === 'unlock' && req.method === 'POST') return await unlock(req, res);
     if (req.method !== 'GET' && !canWrite(req)) return res.status(401).json({ error: 'locked' });
-    const r = doc === 'program' ? await programDoc(req, res) : doc ? await pushDoc(req, res, doc) : await weekDoc(req, res);
+    const r = doc === 'program' ? await programDoc(req, res) : doc === 'food' ? await foodDoc(req, res) : doc ? await pushDoc(req, res, doc) : await weekDoc(req, res);
     if (r !== null) return r;
     res.setHeader('Allow', 'GET, PUT, POST, DELETE');
     return res.status(405).json({ error: 'method not allowed' });
