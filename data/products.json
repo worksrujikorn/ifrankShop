@@ -311,51 +311,6 @@
       }
     },
     {
-      "id": "lemon-cherry-gelato",
-      "name": "Lemon Cherry Gelato",
-      "emoji": "🍋🍒",
-      "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "Sunset Sherbet x Girl Scout Cookies",
-      "flavor": "berry",
-      "terp": "lemon zest, cherry candy, creamy gelato, light pepper",
-      "effect": "ผ่อนคลาย อารมณ์ดี ยิ้มง่าย ซ่าๆ ทั้งตัว",
-      "feel": "เจลาโต้เลมอนเชอร์รี่ — เปรี้ยวซ่าตัดหวานครีมมี่",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [
-        "new"
-      ],
-      "soldOut": false,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 60
-        },
-        {
-          "key": "linalool",
-          "level": 40
-        }
-      ],
-      "profile": {
-        "citrus": 4,
-        "floral": 2,
-        "earthy": 1,
-        "gas": 2,
-        "sweet": 4,
-        "berry": 4
-      }
-    },
-    {
       "id": "zero",
       "name": "Zero",
       "emoji": "0️⃣❄️",
