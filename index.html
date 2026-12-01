@@ -116,7 +116,8 @@
     .shelf-cap b { display: block; font-family: var(--fontd); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .shelf-cap span { font-size: 11.5px; color: var(--muted); }
     .shelf-cap .price { font-family: var(--fontd); font-weight: 800; font-size: 17px; white-space: nowrap; }
-    .shelf-cap .plus { width: 38px; height: 38px; border-radius: 12px; background: var(--c1); color: var(--ct); font-size: 20px; font-weight: 800; flex: none; box-shadow: 0 6px 14px color-mix(in srgb, var(--c1) 35%, transparent); }
+    .shelf-cap .plus svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 3; stroke-linecap: round; fill: none; }
+    .shelf-cap .plus { display: grid; place-items: center; padding: 0; line-height: 0; width: 38px; height: 38px; border-radius: 12px; background: var(--c1); color: var(--ct); font-size: 20px; font-weight: 800; flex: none; box-shadow: 0 6px 14px color-mix(in srgb, var(--c1) 35%, transparent); }
     .shelf-cap .plus:disabled { background: var(--btnoff); color: var(--dim); box-shadow: none; }
     .jar.lift .jar-focus { translate: 0 -18px; }
     .jar.lift .lid { translate: 0 -8px; }
@@ -137,6 +138,17 @@
     .legal { display: flex; gap: 10px; text-align: left; margin-top: 18px; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); background: color-mix(in srgb, var(--amber) 7%, transparent); font-size: 11.5px; color: var(--muted); }
     .legal b { color: var(--amber); display: block; margin-bottom: 2px; font-size: 12px; }
     .copy { margin-top: 16px; font-size: 11px; color: var(--dim); }
+
+    /* ---------- "more below" hint ---------- */
+    .more-hint { position: fixed; left: 50%; bottom: calc(var(--tabh) + var(--safe) + 14px); z-index: 39; display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px 9px 14px; border-radius: 999px; background: var(--card2);
+      border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 18px var(--glow);
+      color: var(--text); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+      opacity: 0; transform: translate(-50%, 16px); pointer-events: none; transition: opacity .3s, transform .3s; }
+    .more-hint.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .more-hint svg { width: 16px; height: 16px; color: var(--accent); animation: hint-bob 1.4s ease-in-out infinite; }
+    @keyframes hint-bob { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }
+    @media (prefers-reduced-motion: reduce) { .more-hint svg { animation: none; } }
 
     /* ---------- CART BAR + TAB BAR ---------- */
     .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; pointer-events: none; }
@@ -417,6 +429,8 @@
     </main>
   </div>
 
+  <button class="more-hint" id="moreHint" onclick="scrollToMore()"></button>
+
   <!-- dock: cart bar + tabs -->
   <div class="dock">
     <div class="cartbar" id="cartbar">
@@ -531,6 +545,7 @@
     function route() {
       const v = (location.hash || '#shop').slice(1);
       view = ['shop', 'lab', 'orders', 'settings'].includes(v) ? v : 'shop';
+      queueHint();
       document.querySelectorAll('.view').forEach((el) => el.classList.toggle('hidden', el.id !== 'view-' + view));
       $('announce').classList.toggle('hidden', view === 'orders');
       document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === view));
@@ -598,6 +613,7 @@
       }
       $('shopList').innerHTML = html || `<div class="empty">ไม่พบสินค้าที่ตรงกับการค้นหา 🔍</div>`;
       Shelf.mount($('shopList'));
+      queueHint();
     }
 
     // A badge on (almost) every product says nothing — leave it off the jars.
@@ -669,7 +685,7 @@
         t.cap.dataset.id = p.id;
         t.cap.innerHTML = `<div class="t"><b>${esc(p.name)}</b><span>${esc([p.strain, (p.terp || '').split(',')[0]].filter(Boolean).join(' · '))}</span></div>
           <div class="price num">${(p.prices || []).length > 1 ? '<small style="font-size:11px;color:var(--muted)">เริ่ม </small>' : ''}${fmt(from)}<small style="font-size:11px;color:var(--muted)">฿</small></div>
-          <button class="plus" data-add ${p.soldOut ? 'disabled' : ''} aria-label="ใส่ตะกร้า">${p.soldOut ? '🔒' : '+'}</button>`;
+          <button class="plus" data-add ${p.soldOut ? 'disabled' : ''} aria-label="ใส่ตะกร้า">${p.soldOut ? '🔒' : '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'}</button>`;
       }
       function nudge(jar, amount) {
         for (const t of tracks) for (const g of t.jars) if (g.jar === jar) g.w += amount;
@@ -701,6 +717,30 @@
         setTimeout(() => { jar.classList.remove('lift'); openProduct(jar.dataset.id); }, 230);
       }
     });
+
+
+    /* ================= "MORE BELOW" HINT =================
+       Shelves scroll sideways, so make it obvious there are more shelves further down.
+       Shows on the shop tab while some category is still below the fold; gone once
+       the visitor starts scrolling (or adds to cart, when the cart bar takes that spot). */
+    let hintDone = false, hintRaf = 0;
+    const belowFold = () => [...document.querySelectorAll('#shopList .section')].filter((el) => el.getBoundingClientRect().top > innerHeight - 150);
+    function updateHint() {
+      hintRaf = 0;
+      const el = $('moreHint');
+      if (scrollY > 140) hintDone = true;
+      const rest = hintDone || view !== 'shop' || totals().count ? [] : belowFold();
+      if (rest.length) {
+        const icons = rest.map((sec) => DB.categories.find((c) => 'sec-' + c.id === sec.id)?.icon || '').join(' ');
+        el.innerHTML = `เลื่อนลงดูอีก ${rest.length} หมวด <span>${esc(icons)}</span><svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`;
+      }
+      el.classList.toggle('show', rest.length > 0);
+    }
+    const queueHint = () => { if (!hintRaf) hintRaf = requestAnimationFrame(updateHint); };
+    addEventListener('scroll', queueHint, { passive: true });
+    addEventListener('resize', queueHint);
+    setTimeout(() => { hintDone = true; queueHint(); }, 6000);   // don't sit on top of the shelf card for long
+    function scrollToMore() { hintDone = true; belowFold()[0]?.scrollIntoView({ behavior: 'smooth', block: 'start' }); queueHint(); }
 
     function clearTerp() { terpFilter = null; renderShop(); }
 
@@ -786,6 +826,7 @@
       $('barCount').textContent = count;
       $('barTotal').textContent = `${fmt(total)} ฿`;
       $('cartbar').classList.toggle('show', count > 0 && view !== 'orders');
+      queueHint();
     }
     function openCart() { renderCart(); open('cartSheet'); }
     function renderCart() {
