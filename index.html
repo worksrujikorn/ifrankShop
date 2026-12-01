@@ -99,51 +99,51 @@
     .sold-pill { background: var(--line2); color: var(--muted); }
     @media (min-width: 560px) { .grid { gap: 14px; } }
 
-    /* ---------- RAIL (hanging tags) ---------- */
+    /* ---------- SHELF (apothecary jars) ---------- */
     .layout-bar { display: flex; justify-content: flex-end; padding: 10px 16px 0; }
     .seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); }
     .seg button { padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
     .seg button.on { background: var(--accent); color: var(--on); }
-    .rail { position: relative; margin-top: 6px; }
-    .rod { position: absolute; left: 10px; right: 10px; top: 34px; height: 7px; border-radius: 4px; z-index: 2; pointer-events: none;
-      background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 85%, #fff), var(--accent2) 45%, color-mix(in srgb, var(--accent2) 55%, #000));
-      box-shadow: 0 3px 8px rgba(0,0,0,.45); }
-    .rod::before, .rod::after { content: ""; position: absolute; top: -5px; width: 9px; height: 17px; border-radius: 3px; background: color-mix(in srgb, var(--accent2) 60%, #000); }
-    .rod::before { left: -4px; } .rod::after { right: -4px; }
-    .track { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-      padding: 22px calc(50% - 78px) 26px; }
+    .shelf { position: relative; margin-top: 4px; }
+    .track { display: flex; align-items: flex-end; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; padding: 30px calc(50% - 59px) 0; position: relative; z-index: 1; }
     .track::-webkit-scrollbar { display: none; }
-    .tag { flex: none; width: 156px; scroll-snap-align: center; animation: tag-drop .7s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 70ms); }
-    @keyframes tag-drop { from { opacity: 0; transform: translateY(-46px); } to { opacity: 1; transform: none; } }
-    .tag-swing { transform-origin: 50% 10px; will-change: transform; }
-    .tag-hook { display: block; width: 26px; height: 40px; margin: 0 auto -6px; position: relative; z-index: 3; }
-    .tag-hook path { fill: none; stroke: color-mix(in srgb, var(--accent2) 70%, #ccc); stroke-width: 2.6; stroke-linecap: round; }
-    .tag-body { position: relative; border-radius: 18px 18px 20px 20px; padding: 22px 12px 12px; text-align: center; cursor: pointer;
-      background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 22%, var(--card)), var(--card) 46%); border: 1px solid color-mix(in srgb, var(--c1) 35%, var(--line));
-      box-shadow: 0 14px 28px rgba(0,0,0,.4); transform-origin: 50% 0; will-change: transform; backface-visibility: hidden;
-      transition: translate .25s cubic-bezier(.34,1.56,.64,1), scale .25s; }
-    .tag-body::before { content: ""; position: absolute; top: 8px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
-      background: var(--bg); box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 2px color-mix(in srgb, var(--c1) 50%, transparent); }
-    .tag .ribbon { position: absolute; top: 10px; right: -4px; }
-    .tag .emoji { font-size: 40px; line-height: 1; margin: 14px 0 10px; letter-spacing: 3px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
-    .tag .name { font-family: var(--fontd); font-size: 16px; font-weight: 700; line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
-    .tag .type { margin-top: 2px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--c1); }
-    .tag .row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line2); }
-    .tag .price { font-family: var(--fontd); font-size: 17px; font-weight: 800; }
-    .tag .price small { font-size: 11px; color: var(--muted); font-weight: 600; margin-left: 2px; }
-    .tag .plus { width: 34px; height: 34px; border-radius: 50%; background: var(--c1); color: var(--ct); font-size: 20px; font-weight: 800; line-height: 34px;
-      box-shadow: 0 6px 14px color-mix(in srgb, var(--c1) 35%, transparent); transition: transform .15s; }
-    .tag .plus:active { transform: scale(.85); }
-    .tag.lift .tag-body { translate: 0 -16px; scale: 1.05; }
-    .tag.bump .tag-body { animation: tag-bump .45s ease; }
-    @keyframes tag-bump { 30% { scale: 1.06; } 60% { scale: .97; } }
-    .tag.sold .emoji, .tag.sold .name, .tag.sold .type, .tag.sold .price { opacity: .35; filter: grayscale(1); }
-    .tag.sold .plus { background: var(--btnoff); color: var(--dim); box-shadow: none; }
-    .rail-cap { text-align: center; margin-top: -10px; min-height: 40px; }
-    .rail-cap b { font-family: var(--fontd); font-size: 15px; }
-    .rail-cap b span { color: var(--muted); font-weight: 600; font-size: 12px; margin-left: 6px; }
-    .rail-cap div { font-size: 11px; color: var(--dim); margin-top: 2px; }
-    @media (prefers-reduced-motion: reduce) { .tag { animation: none; } }
+    .plank { position: relative; height: 16px; margin: -4px 8px 0; border-radius: 3px 3px 8px 8px; z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 55%, #6b4a2b) 0 5px, color-mix(in srgb, var(--accent2) 25%, #3b2614) 5px);
+      box-shadow: 0 10px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25); }
+    .jar { flex: none; width: 118px; scroll-snap-align: center; cursor: pointer; animation: jar-in .6s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 60ms); }
+    @keyframes jar-in { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
+    .jar-wob { transform-origin: 50% 100%; will-change: transform; }
+    .jar-focus { transform-origin: 50% 100%; will-change: transform; transition: translate .25s cubic-bezier(.34,1.56,.64,1); }
+    .lid { position: relative; width: 72%; height: 15px; margin: 0 auto; border-radius: 6px 6px 3px 3px; transition: translate .25s cubic-bezier(.34,1.56,.64,1);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 70%, #fff), var(--c1) 40%, color-mix(in srgb, var(--c1) 60%, #000));
+      box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 -3px 0 rgba(0,0,0,.18); }
+    .lid::after { content: ""; position: absolute; left: 6px; right: 6px; top: 4px; height: 1px; background: rgba(255,255,255,.35); }
+    .neck { width: 64%; height: 6px; margin: 0 auto; background: color-mix(in srgb, var(--text) 16%, transparent); border-radius: 0 0 3px 3px; }
+    .glass { position: relative; height: 140px; border-radius: 16px 16px 20px 20px; overflow: hidden; text-align: center;
+      background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.13) 20%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.08) 85%, rgba(255,255,255,.02)),
+        radial-gradient(ellipse 70% 40% at 50% 100%, color-mix(in srgb, var(--c1) 28%, transparent), transparent 70%);
+      border: 1px solid rgba(255,255,255,.16); box-shadow: inset 0 0 18px rgba(255,255,255,.05), 0 8px 16px rgba(0,0,0,.25); }
+    .glass::before { content: ""; position: absolute; top: 10px; left: 10px; width: 7px; height: 70%; border-radius: 6px; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent); }
+    .jar .emoji { font-size: 30px; line-height: 1; margin-top: 30px; letter-spacing: 2px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+    .label { position: absolute; left: 8px; right: 8px; bottom: 12px; padding: 6px 4px 5px; border-radius: 6px; background: color-mix(in srgb, var(--card) 88%, var(--c1)); border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); }
+    .label .name { font-family: var(--fontd); font-size: 12px; font-weight: 700; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .label .type { font-size: 8.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: var(--c1); margin-top: 2px; }
+    .jar .ribbon { position: absolute; top: 6px; left: 50%; transform: translateX(-50%) scale(.85); transform-origin: top center; white-space: nowrap; }
+    .jar .ribbon .badge { padding: 2px 6px; }
+    .shelf-cap { display: flex; align-items: center; gap: 12px; margin: 14px 16px 0; padding: 10px 10px 10px 14px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); min-height: 58px; }
+    .shelf-cap .t { flex: 1; min-width: 0; }
+    .shelf-cap b { display: block; font-family: var(--fontd); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shelf-cap span { font-size: 11.5px; color: var(--muted); }
+    .shelf-cap .price { font-family: var(--fontd); font-weight: 800; font-size: 17px; white-space: nowrap; }
+    .shelf-cap .plus { width: 38px; height: 38px; border-radius: 12px; background: var(--c1); color: var(--ct); font-size: 20px; font-weight: 800; flex: none; box-shadow: 0 6px 14px color-mix(in srgb, var(--c1) 35%, transparent); }
+    .shelf-cap .plus:disabled { background: var(--btnoff); color: var(--dim); box-shadow: none; }
+    .jar.lift .jar-focus { translate: 0 -18px; }
+    .jar.lift .lid { translate: 0 -8px; }
+    .jar.bump .glass { animation: jar-bump .45s ease; }
+    @keyframes jar-bump { 30% { scale: 1.06; } 60% { scale: .97; } }
+    .jar.sold .glass, .jar.sold .lid { filter: grayscale(1); opacity: .45; }
+    @media (prefers-reduced-motion: reduce) { .jar { animation: none; } }
 
     .empty { text-align: center; color: var(--dim); padding: 50px 24px; font-size: 13px; }
 
@@ -498,7 +498,7 @@
     let DB = null;
     let view = 'shop';
     let cat = 'all';
-    let layout = store.get('ifrank_layout', 'rail'); // 'rail' (hanging tags) | 'grid'
+    let layout = store.get('ifrank_layout', 'shelf') === 'grid' ? 'grid' : 'shelf'; // 'shelf' (jars) | 'grid'
     let query = '';
     let terpFilter = null;                 // terpene key from the Lab
     let mood = 'all';
@@ -603,7 +603,7 @@
         return [p.name, p.strain, p.lineage, p.terp, p.feel, terps].join(' ').toLowerCase().includes(query);
       };
 
-      $('layoutSeg').innerHTML = [['rail', '🪝 แขวน'], ['grid', '▦ ตาราง']]
+      $('layoutSeg').innerHTML = [['shelf', '🫙 ชั้นวาง'], ['grid', '▦ ตาราง']]
         .map(([k, t]) => `<button class="${layout === k ? 'on' : ''}" onclick="setLayout('${k}')">${t}</button>`).join('');
 
       let html = '';
@@ -616,45 +616,41 @@
             <div class="sec-head"><i class="sec-dot" style="background:${esc(c.color || 'var(--accent)')};box-shadow:0 0 10px ${esc(c.color || 'var(--accent)')}"></i>
               <span class="sec-name">${esc(c.icon)} ${esc(c.name)}</span><span class="sec-count">${avail}/${items.length} พร้อมขาย</span></div>
             ${c.subtitle ? `<div class="sec-sub">${esc(c.subtitle)}</div>` : ''}
-            ${layout === 'rail'
-              ? `<div class="rail"><div class="rod"></div><div class="track">${items.map(tagHTML).join('')}</div><div class="rail-cap"></div></div>`
+            ${layout === 'shelf'
+              ? `<div class="shelf"><div class="track">${items.map(jarHTML).join('')}</div><div class="plank"></div><div class="shelf-cap"></div></div>`
               : `<div class="grid">${items.map(cardHTML).join('')}</div>`}
           </section>`;
       }
       $('shopList').innerHTML = html || `<div class="empty">ไม่พบสินค้าที่ตรงกับการค้นหา 🔍</div>`;
-      if (layout === 'rail') Rail.mount($('shopList'));
+      if (layout === 'shelf') Shelf.mount($('shopList'));
     }
     function setLayout(k) { layout = k; store.set('ifrank_layout', k); renderShop(); }
 
-    function tagHTML(p, i) {
-      const tiers = p.prices || [];
-      const from = Math.min(...tiers.map((x) => x.price));
+    function jarHTML(p, i) {
       const b = (p.badges || []).find((x) => I.BADGES[x]);
       return `
-        <div class="tag ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="--i:${i};${cssVars(p)}">
-          <div class="tag-swing">
-            <svg class="tag-hook" viewBox="0 0 26 40"><path d="M13 40V25 M13 25c-6 0-8-5-8-9a8 8 0 1116 0"/></svg>
-            <div class="tag-body">
-              ${p.soldOut ? '<span class="badge sold-pill ribbon">หมดชั่วคราว</span>' : b ? `<span class="ribbon">${badgeHTML(b)}</span>` : ''}
+        <div class="jar ${p.soldOut ? 'sold' : ''}" data-id="${esc(p.id)}" style="--i:${i};${cssVars(p)}">
+          <div class="jar-focus"><div class="jar-wob">
+            <div class="lid"></div><div class="neck"></div>
+            <div class="glass">
+              ${p.soldOut ? '<span class="ribbon"><span class="badge sold-pill">หมด</span></span>' : b ? `<span class="ribbon">${badgeHTML(b)}</span>` : ''}
               <div class="emoji">${esc(p.emoji || '🌿')}</div>
-              <h3 class="name">${esc(p.name)}</h3>
-              <div class="type">${esc(p.strain || '')}</div>
-              <div class="row"><div class="price num">${tiers.length > 1 ? '<small style="margin:0 3px 0 0">เริ่ม</small>' : ''}${fmt(from)}<small>฿</small></div>
-                <button class="plus" data-add ${p.soldOut ? 'disabled' : ''} aria-label="ใส่ตะกร้า">${p.soldOut ? '🔒' : '+'}</button></div>
+              <div class="label"><div class="name">${esc(p.name)}</div><div class="type">${esc(p.strain || '')}</div></div>
             </div>
-          </div>
+          </div></div>
         </div>`;
     }
 
-    /* Hanging-rail motion: tags swing on a damped spring driven by swipe speed,
-       and turn in 3D (rotateY) by their distance from the centre of the rail. */
-    const Rail = (() => {
+    /* Jar-shelf motion: jars wobble on their base (damped spring driven by swipe
+       speed) and the jar nearest the centre steps forward; the card under the
+       shelf shows that jar with a quick add button. */
+    const Shelf = (() => {
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       let tracks = [], raf = 0, idleAt = 0;
       function mount(root) {
         tracks = [...root.querySelectorAll('.track')].map((el) => {
-          const t = { el, cap: el.parentNode.querySelector('.rail-cap'), x: el.scrollLeft, v: 0, centre: null,
-            tags: [...el.querySelectorAll('.tag')].map((tag, i) => ({ tag, swing: tag.querySelector('.tag-swing'), body: tag.querySelector('.tag-body'), a: 0, w: 0, k: 0.035 + (i % 3) * 0.008 })) };
+          const t = { el, cap: el.parentNode.querySelector('.shelf-cap'), x: el.scrollLeft, v: 0, centre: null,
+            jars: [...el.querySelectorAll('.jar')].map((jar, i) => ({ jar, wob: jar.querySelector('.jar-wob'), focus: jar.querySelector('.jar-focus'), a: 0, w: 0, k: 0.05 + (i % 3) * 0.012 })) };
           el.addEventListener('scroll', kick, { passive: true });
           return t;
         });
@@ -667,32 +663,36 @@
         for (const t of tracks) {
           if (!t.el.isConnected) continue;
           const x = t.el.scrollLeft, dx = x - t.x; t.x = x;
-          t.v += (dx - t.v) * 0.3;                                  // smoothed swipe speed (px/frame)
+          t.v += (dx - t.v) * 0.3;
           const box = t.el.getBoundingClientRect(), mid = box.left + box.width / 2;
           let best = null, bestD = 1e9;
-          for (const g of t.tags) {
-            const r = g.tag.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / (box.width / 2);
+          for (const g of t.jars) {
+            const r = g.jar.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / (box.width / 2);
             if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = g; }
-            const target = calm ? 0 : Math.max(-14, Math.min(14, -t.v * 0.9));   // lag behind the swipe
-            g.w = (g.w + (target - g.a) * g.k) * 0.9; g.a += g.w;
+            const target = calm ? 0 : Math.max(-9, Math.min(9, -t.v * 0.6));   // tips against the swipe
+            g.w = (g.w + (target - g.a) * g.k) * 0.86; g.a += g.w;
             if (Math.abs(g.w) > 0.01 || Math.abs(target - g.a) > 0.05) moving = true;
-            const n = Math.max(-1, Math.min(1, d));
-            g.swing.style.transform = `rotate(${g.a.toFixed(2)}deg)`;
-            g.body.style.transform = `perspective(700px) rotateY(${(n * -34).toFixed(1)}deg) scale(${(1 - Math.abs(n) * 0.1).toFixed(3)})`;
-            g.body.style.opacity = (1 - Math.abs(n) * 0.35).toFixed(2);
+            const n = Math.min(1, Math.abs(d) * 1.6);
+            g.wob.style.transform = `rotate(${g.a.toFixed(2)}deg)`;
+            g.focus.style.transform = `scale(${(1.08 - n * 0.16).toFixed(3)})`;
+            g.focus.style.opacity = (1 - n * 0.3).toFixed(2);
           }
           if (best && best !== t.centre) { t.centre = best; caption(t); }
         }
         if (moving) raf = requestAnimationFrame(step);
       }
       function caption(t) {
-        const p = product(t.centre.tag.dataset.id);
+        const p = product(t.centre.jar.dataset.id);
         if (!p || !t.cap) return;
         const from = Math.min(...(p.prices || []).map((x) => x.price));
-        t.cap.innerHTML = `<b>${esc(p.name)}<span>${esc(p.strain || '')} · ${fmt(from)}฿</span></b><div>ปัดเพื่อเลื่อน · แตะเพื่อหยิบลงมาดู</div>`;
+        t.cap.style.cssText = cssVars(p);
+        t.cap.dataset.id = p.id;
+        t.cap.innerHTML = `<div class="t"><b>${esc(p.name)}</b><span>${esc([p.strain, (p.terp || '').split(',')[0]].filter(Boolean).join(' · '))}</span></div>
+          <div class="price num">${(p.prices || []).length > 1 ? '<small style="font-size:11px;color:var(--muted)">เริ่ม </small>' : ''}${fmt(from)}<small style="font-size:11px;color:var(--muted)">฿</small></div>
+          <button class="plus" data-add ${p.soldOut ? 'disabled' : ''} aria-label="ใส่ตะกร้า">${p.soldOut ? '🔒' : '+'}</button>`;
       }
-      function nudge(tag, amount) {          // little swing when a tag is tapped
-        for (const t of tracks) for (const g of t.tags) if (g.tag === tag) g.w += amount;
+      function nudge(jar, amount) {
+        for (const t of tracks) for (const g of t.jars) if (g.jar === jar) g.w += amount;
         kick();
       }
       addEventListener('resize', kick);
@@ -717,22 +717,25 @@
     }
 
     $('shopList').addEventListener('click', (e) => {
-      const tag = e.target.closest('.tag');
-      if (tag) {
-        const p = product(tag.dataset.id);
+      const cap = e.target.closest('.shelf-cap');
+      if (cap && cap.dataset.id) {
+        const p = product(cap.dataset.id), jar = cap.parentNode.querySelector(`.jar[data-id="${CSS.escape(p.id)}"]`);
         if (e.target.closest('[data-add]')) {
           if (p.soldOut) return;
           addToCart(p.id, p.prices[selTier[p.id] || 0].label, 1);
-          tag.classList.remove('bump'); void tag.offsetWidth; tag.classList.add('bump'); Rail.nudge(tag, 3);
+          if (jar) { jar.classList.remove('bump'); void jar.offsetWidth; jar.classList.add('bump'); Shelf.nudge(jar, 3); }
           return;
         }
-        const track = tag.parentNode, r = tag.getBoundingClientRect(), box = track.getBoundingClientRect();
-        if (Math.abs(r.left + r.width / 2 - (box.left + box.width / 2)) > r.width * 0.6) {   // off-centre: bring it to the middle first
-          track.scrollBy({ left: r.left + r.width / 2 - (box.left + box.width / 2), behavior: 'smooth' });
-          return;
-        }
-        tag.classList.add('lift'); Rail.nudge(tag, -2.5);                                   // take it off the hook
-        setTimeout(() => { tag.classList.remove('lift'); openProduct(p.id); }, 230);
+        openProduct(p.id);
+        return;
+      }
+      const jar = e.target.closest('.jar');
+      if (jar) {
+        const track = jar.parentNode, r = jar.getBoundingClientRect(), box = track.getBoundingClientRect();
+        const off = r.left + r.width / 2 - (box.left + box.width / 2);
+        if (Math.abs(off) > r.width * 0.6) { track.scrollBy({ left: off, behavior: 'smooth' }); return; }   // bring it to the middle first
+        jar.classList.add('lift'); Shelf.nudge(jar, -2);                                              // lift it off the shelf
+        setTimeout(() => { jar.classList.remove('lift'); openProduct(jar.dataset.id); }, 230);
         return;
       }
       const card = e.target.closest('.card');
