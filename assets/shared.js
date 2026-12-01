@@ -170,6 +170,15 @@ window.IFRANK = (() => {
       fontd: "'Outfit','Anuphan',sans-serif", radius: '20px', pill: '999px',
       brandgrad: 'linear-gradient(180deg,#ffffff 30%,#ffc6dc)', brandw: '800', brandcase: 'none', brandls: '-1.5px', brandsize: '50px',
     }),
+    xmas: T('Christmas', 'เขียวสนเข้ม แดงคริสต์มาส ทองอุ่น มีหิมะโปรย', {
+      bg: '#071510', bgfx: 'radial-gradient(1.6px 1.6px at 20px 30px, rgba(255,255,255,.55) 50%, transparent 51%) 0 0 / 200px 210px, radial-gradient(1.2px 1.2px at 90px 120px, rgba(255,255,255,.4) 50%, transparent 51%) 0 0 / 200px 210px, radial-gradient(2px 2px at 150px 70px, rgba(255,255,255,.45) 50%, transparent 51%) 0 0 / 200px 210px, radial-gradient(ellipse 90% 45% at 50% -5%, rgba(220,40,60,.34), transparent 70%), radial-gradient(ellipse 70% 40% at 0% 100%, rgba(60,200,120,.12), transparent 70%)',
+      card: '#0e1f18', card2: '#13271f', sheet: '#11241c', line: '#1b3428', line2: '#2a4a39', input: '#0a1a13',
+      accent: '#e8384f', accent2: '#ffd36b', soft: '#ffd36b', on: '#ffffff', mint: '#6fe39a', amber: '#ffd36b',
+      text: '#f4ecdc', muted: '#b5c2b4', dim: '#7a8f80', red: '#ff5a6a',
+      glow: 'rgba(232,56,79,.35)', barbg: 'rgba(7,21,16,.88)', overlay: 'rgba(2,8,5,.8)', btnoff: '#1b3428',
+      fontd: "'Outfit','Anuphan',sans-serif", radius: '20px', pill: '999px',
+      brandgrad: 'linear-gradient(180deg,#fff6e0 20%,#ffd36b)', brandw: '800', brandcase: 'none', brandls: '-1.5px', brandsize: '50px',
+    }),
     gold: T('Midnight Gold', 'ดำอุ่น ทองหรู แบบ luxury boutique', {
       bg: '#080604', bgfx: 'radial-gradient(circle at 50% 0%, rgba(196,154,60,.14), transparent 45%)',
       card: '#0f0c08', card2: '#15110b', sheet: '#15110b', line: '#211a0e', line2: '#3a2d14', input: '#0a0806',
