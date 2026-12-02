@@ -104,6 +104,18 @@
     .plank { position: relative; height: 12px; margin: -4px 8px 0; border-radius: 3px 3px 8px 8px; z-index: 2; pointer-events: none;
       background: linear-gradient(180deg, color-mix(in srgb, var(--accent2) 55%, #6b4a2b) 0 5px, color-mix(in srgb, var(--accent2) 25%, #3b2614) 5px);
       box-shadow: 0 10px 22px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25); }
+    /* Christmas: snow on the planks + a string of chasing lights under them */
+    .xmas .plank::before { content: ''; position: absolute; left: -3px; right: -3px; top: -5px; height: 9px; border-radius: 8px 8px 5px 5px;
+      background: radial-gradient(circle at 50% 100%, #fff 60%, transparent 62%) 0 100% / 22px 9px repeat-x, linear-gradient(#fff, #e9f3ff) 0 0 / 100% 5px no-repeat;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+    .xmas .plank::after { content: ''; position: absolute; left: 6px; right: 6px; top: calc(100% - 1px); height: 13px;
+      background: radial-gradient(circle at 9px 8px, #ff4d5e 3px, rgba(255,77,94,.35) 4.5px, transparent 7px),
+        radial-gradient(circle at 27px 9px, #6fe39a 3px, rgba(111,227,154,.35) 4.5px, transparent 7px),
+        radial-gradient(circle at 45px 8px, #ffd36b 3px, rgba(255,211,107,.35) 4.5px, transparent 7px),
+        linear-gradient(transparent 3px, rgba(255,255,255,.25) 3px 4px, transparent 4px);
+      background-size: 54px 13px, 54px 13px, 54px 13px, 100% 13px; animation: xmas-chase 2.4s steps(3) infinite; }
+    @keyframes xmas-chase { to { background-position: 54px 0, 54px 0, 54px 0, 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .xmas .plank::after { animation: none; } }
     .jar { flex: none; width: 92px; scroll-snap-align: center; cursor: pointer; animation: jar-in .6s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 60ms); }
     @keyframes jar-in { from { opacity: 0; transform: translateY(26px) scale(.9); } to { opacity: 1; transform: none; } }
     .jar-wob { transform-origin: 50% 100%; will-change: transform; }
@@ -691,6 +703,7 @@
     function setTheme() {
       const k = I.themeKey(activeTheme());
       I.applyTheme(k);
+      document.documentElement.classList.toggle('xmas', k === 'xmas');
       $('themeName').textContent = (!PREVIEW && FEST?.label) || THEMES[k].name;
     }
     setTheme();
@@ -1004,7 +1017,18 @@
             { duration: 700 + Math.random() * 400, delay: i * 25, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }).onfinish = () => el.remove();
         }
       }
+      function festive(fromEl) {                      // Christmas: snowflakes and stars pop out of the button
+        if (calm || !fromEl || !document.documentElement.classList.contains('xmas')) return;
+        const [x, y] = centre(fromEl), bits = ['❄️', '⭐', '❄️', '✨', '🎁'];
+        for (let i = 0; i < 10; i++) {
+          const el = sprite(bits[i % bits.length], x, y, 12 + Math.random() * 10), a = Math.random() * 6.283, d = 50 + Math.random() * 60;
+          el.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 0 }, { opacity: 1, offset: .15 },
+            { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 30}px) rotate(${(Math.random() - .5) * 180}deg) scale(1)`, opacity: 0 }],
+            { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }).onfinish = () => el.remove();
+        }
+      }
       function toCart(fromEl, emoji) {                // emoji arcs into the cart button, which catches it
+        festive(fromEl);
         const cartBtn = $('topCount').parentNode;
         const done = () => { cartBtn.classList.remove('catch'); void cartBtn.offsetWidth; cartBtn.classList.add('catch'); navigator.vibrate?.(12); };
         if (calm || !fromEl) return done();
