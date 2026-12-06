@@ -56,7 +56,6 @@
         }
       ],
       "badges": [
-        "new",
         "hot"
       ],
       "soldOut": false,
@@ -101,9 +100,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -371,9 +368,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": true,
       "hidden": false,
       "terpenes": [
@@ -417,7 +412,6 @@
         }
       ],
       "badges": [
-        "new",
         "restock"
       ],
       "soldOut": true,
@@ -462,9 +456,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": true,
       "hidden": false,
       "terpenes": [
@@ -507,9 +499,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": true,
       "hidden": false,
       "terpenes": [
@@ -553,7 +543,6 @@
         }
       ],
       "badges": [
-        "new",
         "topshelf"
       ],
       "soldOut": false,
@@ -599,7 +588,6 @@
         }
       ],
       "badges": [
-        "new",
         "pop"
       ],
       "soldOut": false,
@@ -645,7 +633,6 @@
         }
       ],
       "badges": [
-        "new",
         "pop"
       ],
       "soldOut": false,
@@ -691,7 +678,6 @@
         }
       ],
       "badges": [
-        "new",
         "pop"
       ],
       "soldOut": false,
@@ -737,7 +723,6 @@
         }
       ],
       "badges": [
-        "new",
         "pop"
       ],
       "soldOut": false,
@@ -790,9 +775,7 @@
           "price": 1050
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -843,9 +826,7 @@
           "price": 1050
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
