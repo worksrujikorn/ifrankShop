@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iFrank Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0f;
+      color: #f0eeff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding: 0 0 60px;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: 48px 24px 32px;
+      position: relative;
+    }
+
+    .header::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #9b5cff, #3dffc0);
+      margin: 20px auto 0;
+      border-radius: 2px;
+    }
+
+    .brand {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #c084fc, #818cf8, #3dffc0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #6b7280;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 0 16px;
+      margin-top: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .section-label span {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #1f1f2e;
+    }
+
+    /* CARD */
+    .card {
+      background: #111118;
+      border: 1px solid #1e1e2e;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #2e2e4a;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .card.candy::before  { background: linear-gradient(180deg, #f472b6, #c084fc); }
+    .card.gas::before    { background: linear-gradient(180deg, #facc15, #f97316); }
+    .card.cream::before  { background: linear-gradient(180deg, #fbbf24, #d97706); }
+    .card.fruit::before  { background: linear-gradient(180deg, #4ade80, #22d3ee); }
+    .card.exotic::before { background: linear-gradient(180deg, #c084fc, #818cf8); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .strain-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f0eeff;
+      letter-spacing: -0.3px;
+    }
+
+    .strain-emoji {
+      font-size: 20px;
+      margin-right: 6px;
+    }
+
+    .price-badge {
+      background: #1a1a2e;
+      border: 1px solid #2e2e4a;
+      color: #c084fc;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .strain-type {
+      font-size: 11px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .info-label {
+      color: #4b5563;
+      font-weight: 500;
+      min-width: 60px;
+      font-size: 12px;
+    }
+
+    .info-value {
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    .feel-value {
+      color: #c4b5fd;
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding: 0 24px;
+    }
+
+    .footer-brand {
+      font-size: 13px;
+      color: #374151;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-sub {
+      font-size: 11px;
+      color: #1f2937;
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* HOMEGROW BADGE */
+    .homegrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d1f1a;
+      border: 1px solid #065f46;
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* TERPENE PREMIUM BADGE */
+    .terp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1a0d2e;
+      border: 1px solid #6d28d9;
+      color: #a78bfa;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">iFrank</div>
+    <div class="tagline">Premium flower. Real terps.</div>
+  </div>
+
+  <!-- HOMEGROW SECTION -->
+  <div class="section" style="margin-top: 28px;">
+    <div style="margin-bottom: 16px; padding: 0 4px;">
+      <div class="homegrow-badge">🌿 Homegrow</div>
+      <div style="font-size: 12px; color: #4b5563; padding-left: 2px;">ปลูกเอง ใส่ใจเอง — จากมือเรา ถึงมือคุณ</div>
+    </div>
+
+    <div class="section-label"><span>80 บาท</span></div>
+
+    <!-- Sour Lemon Z -->
+    <div class="card fruit">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍋⚡</span>Sour Lemon Z</div>
+          <div class="strain-type">Sativa</div>
+        </div>
+        <div class="price-badge">80 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">เลมอนเปรี้ยวคม, citrus candy, zesty gas</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">หัวสด โฟกัสดี อารมณ์ดีตลอดวัน</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">เหมือนเปิดมะนาวสดๆ — พุ่งแต่ไม่หนัก</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tropical Z -->
+    <div class="card fruit">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🌴🍍</span>Tropical Z</div>
+          <div class="strain-type">Hybrid</div>
+        </div>
+        <div class="price-badge">80 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">tropical fruit หวานฉ่ำ, mango, fizzy candy</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ชิลล์ เบา อารมณ์เพลิน</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">สายทรอปิคอลชัด กลิ่นฟรุตตี้เต็มคำ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Peach Pie -->
+    <div class="card cream">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🥧🍑</span>Peach Pie</div>
+          <div class="strain-type">Indica</div>
+        </div>
+        <div class="price-badge">80 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">peach สุก, vanilla cream, buttery dough</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ผ่อนคลาย ตัวอุ่น นอนหลับง่าย</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">ขนมอบอุ่นหอมหวาน — ชิลล์ลึกแบบ dessert strain</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gastro Pop -->
+    <div class="card candy">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍭⛽</span>Gastro Pop</div>
+          <div class="strain-type">Hybrid</div>
+        </div>
+        <div class="price-badge">80 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">candy sweet, grape gas, funky cream</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ลอยเพลิน อารมณ์ดี ฟีล premium ชัด</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">หวานคมผสม gas — ซับซ้อนแต่ติดใจ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cherry Blvd -->
+    <div class="card candy">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍒🌆</span>Cherry Blvd</div>
+          <div class="strain-type">Indica 70%</div>
+        </div>
+        <div class="price-badge">80 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">dark cherry หวานลึก, floral gas, earthy musk</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ผ่อนคลายลึก ช้า หนัก นิ่ม</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">กลางคืน dark cherry — ดูหนัง ฟังเพลง ก่อนนอนเหมาะมาก</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERPENE PREMIUM SECTION -->
+  <div class="section" style="margin-top: 36px;">
+    <div style="margin-bottom: 16px; padding: 0 4px;">
+      <div class="terp-badge">💎 Terpene Premium</div>
+    </div>
+
+    <div class="section-label"><span>100 บาท</span></div>
+
+    <!-- Super Boof -->
+    <div class="card gas">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍊🔥</span>Super Boof</div>
+          <div class="strain-type">Sativa 60%</div>
+        </div>
+        <div class="price-badge">100 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">citrus orange เปรี้ยวคม, funky diesel, dirty gas</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">คึก คุยสนุก อารมณ์ดี ใช้งานได้ทั้งวัน</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">ส้มเปรี้ยวปนน้ำมัน เปิดถุงกลิ่นพุ่ง — raw และ energetic</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sherb Cream -->
+    <div class="card cream">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍨🌿</span>Sherb Cream</div>
+          <div class="strain-type">Hybrid 60% Indica</div>
+        </div>
+        <div class="price-badge">100 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">creamy dessert, berry sherb, exotic cream ฟุ้ง</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ชิลล์ เคลิ้มสบาย body relax ดี</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">เชอร์เบทครีมนุ่มหวาน — exotic smooth ไม่หนักเกิน</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banana Runtz -->
+    <div class="card fruit">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍌🍬</span>Banana Runtz</div>
+          <div class="strain-type">Hybrid 65% Indica</div>
+        </div>
+        <div class="price-badge">100 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">tropical banana ชัด, creamy candy, sweet finish</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ลอยเพลิน นุ่ม body ผ่อน</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">กล้วยหวานผสม candy cream — dessert terp ชัด หวานจัด</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREMIUM SECTION -->
+  <div class="section" style="margin-top: 36px;">
+    <div class="section-label"><span>Premium · 150 บาท</span></div>
+
+    <!-- King Sherb IX -->
+    <div class="card exotic">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🟠🍓</span>King Sherb IX</div>
+          <div class="strain-type">Hybrid · OGKB V.2 × Blue Sherbet</div>
+        </div>
+        <div class="price-badge">150 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">ส้มหวาน, sweet berry สุก, musky earth ลึก</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ผ่อนคลายนุ่ม หัวเคลิ้มสบาย ไม่หนักเกิน</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">sherbet premium ติดดิน ทั้งหวานทั้ง funk</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neon Icon -->
+    <div class="card gas">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🟠⛽</span>Neon Icon</div>
+          <div class="strain-type">Hybrid-Indica · Permanent Marker × Super Boof</div>
+        </div>
+        <div class="price-badge">150 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">ส้มซ่า, citrus zest, ink oil diesel</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">หนักหัวดี ตัวนิ่ม ฟีล indica ชัด</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">ส้มปนน้ำมัน กลิ่นเข้มแบบ marker — bold และ raw</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dopamine -->
+    <div class="card candy">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍇⛽</span>Dopamine</div>
+          <div class="strain-type">Hybrid · Grape Gas × Blueberry Banana</div>
+        </div>
+        <div class="price-badge">150 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">grape candy, fuel gas, floral bloom</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">euphoric สูง creative โฟกัสได้ดี</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">กลิ่นหนักแต่หวาน — ไฟอยู่ข้างใน</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rainbow Smoothie -->
+    <div class="card cream">
+      <div class="card-top">
+        <div>
+          <div class="strain-name"><span class="strain-emoji">🍓🍦</span>Rainbow Smoothie</div>
+          <div class="strain-type">Hybrid-Indica · LCG × RS11 × Zlushiez</div>
+        </div>
+        <div class="price-badge">150 ฿</div>
+      </div>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="info-label">เทอร์ปีน</span>
+          <span class="info-value">strawberry สด, creamy vanilla, fresh milk</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">เอฟเฟกต์</span>
+          <span class="info-value">ผ่อนคลายลึก ตัวอุ่น หัวลอยเบา</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">ฟีล</span>
+          <span class="feel-value">หวานครีมนุ่มแบบ top shelf — dessert strain เต็มคำ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">iFrank</div>
+    <div class="footer-sub">Terpene-first · Premium Cannabis</div>
+  </div>
+
+</body>
+</html>
