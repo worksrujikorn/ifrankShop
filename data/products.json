@@ -143,9 +143,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -188,9 +186,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -233,9 +229,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -278,9 +272,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -323,9 +315,7 @@
           "price": 80
         }
       ],
-      "badges": [
-        "new"
-      ],
+      "badges": [],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -768,7 +758,8 @@
         }
       ],
       "badges": [
-        "new"
+        "new",
+        "pop"
       ],
       "soldOut": false,
       "hidden": false,
@@ -813,7 +804,8 @@
         }
       ],
       "badges": [
-        "new"
+        "new",
+        "pop"
       ],
       "soldOut": false,
       "hidden": false,
@@ -858,7 +850,8 @@
         }
       ],
       "badges": [
-        "new"
+        "new",
+        "pop"
       ],
       "soldOut": false,
       "hidden": false,
@@ -903,7 +896,8 @@
         }
       ],
       "badges": [
-        "new"
+        "new",
+        "pop"
       ],
       "soldOut": false,
       "hidden": false,
