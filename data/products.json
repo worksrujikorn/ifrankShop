@@ -751,6 +751,186 @@
       }
     },
     {
+      "id": "permanent-kush",
+      "name": "Permanent Kush",
+      "emoji": "🖊️🌲",
+      "category": "premium",
+      "strain": "Hybrid-Indica",
+      "lineage": "",
+      "flavor": "gas",
+      "terp": "kush, gas, earthy, light candy",
+      "effect": "ผ่อนคลาย ตัวนิ่ง ชิลล์ยาว",
+      "feel": "คุชแก๊สหนักแน่น หวานนิดๆ ปลายดิน",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "caryophyllene",
+          "level": 65
+        },
+        {
+          "key": "myrcene",
+          "level": 55
+        },
+        {
+          "key": "limonene",
+          "level": 40
+        }
+      ],
+      "profile": {
+        "citrus": 1,
+        "floral": 1,
+        "earthy": 4,
+        "gas": 4,
+        "sweet": 2,
+        "berry": 0
+      }
+    },
+    {
+      "id": "neon-icon",
+      "name": "Neon Icon",
+      "emoji": "🌈⚡",
+      "category": "premium",
+      "strain": "Hybrid",
+      "lineage": "",
+      "flavor": "candy",
+      "terp": "sweet candy, fruit, light gas",
+      "effect": "อารมณ์ดี สดใส ผ่อนคลาย",
+      "feel": "หวานแคนดี้สีนีออน สดใส ตัดแก๊สเบาๆ",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "limonene",
+          "level": 60
+        },
+        {
+          "key": "caryophyllene",
+          "level": 50
+        },
+        {
+          "key": "linalool",
+          "level": 40
+        }
+      ],
+      "profile": {
+        "citrus": 3,
+        "floral": 2,
+        "earthy": 1,
+        "gas": 2,
+        "sweet": 4,
+        "berry": 2
+      }
+    },
+    {
+      "id": "laughing-gas-x-lemon-kush",
+      "name": "Laughing Gas x Lemon Kush",
+      "emoji": "😂🍋",
+      "category": "premium",
+      "strain": "Hybrid",
+      "lineage": "Laughing Gas x Lemon Kush",
+      "flavor": "gas",
+      "terp": "lemon, gas, kush",
+      "effect": "อารมณ์ดี หัวเราะง่าย ผ่อนคลาย",
+      "feel": "มะนาวสดตัดแก๊ส กลิ่นคุชลอยปลาย",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "limonene",
+          "level": 65
+        },
+        {
+          "key": "caryophyllene",
+          "level": 55
+        },
+        {
+          "key": "myrcene",
+          "level": 45
+        }
+      ],
+      "profile": {
+        "citrus": 4,
+        "floral": 1,
+        "earthy": 2,
+        "gas": 4,
+        "sweet": 2,
+        "berry": 0
+      }
+    },
+    {
+      "id": "macmosa",
+      "name": "Macmosa",
+      "emoji": "🍊🥂",
+      "category": "premium",
+      "strain": "Hybrid",
+      "lineage": "MAC x Mimosa",
+      "flavor": "fruit",
+      "terp": "orange, citrus, floral, creamy",
+      "effect": "สดชื่น อารมณ์ดี ตื่นตัว",
+      "feel": "ส้มสดแบบมิโมซ่า หอมดอกไม้ ครีมมี่นิดๆ",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 120
+        }
+      ],
+      "badges": [
+        "new"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "limonene",
+          "level": 70
+        },
+        {
+          "key": "caryophyllene",
+          "level": 50
+        },
+        {
+          "key": "myrcene",
+          "level": 45
+        }
+      ],
+      "profile": {
+        "citrus": 5,
+        "floral": 3,
+        "earthy": 1,
+        "gas": 2,
+        "sweet": 3,
+        "berry": 1
+      }
+    },
+    {
       "id": "mango-sunrise",
       "name": "Sunburst Haze",
       "emoji": "☀️🍋",
