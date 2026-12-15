@@ -99,7 +99,7 @@
         }
       ],
       "badges": [],
-      "soldOut": false,
+      "soldOut": true,
       "hidden": false,
       "terpenes": [
         {
@@ -189,7 +189,7 @@
       "badges": [
         "new"
       ],
-      "soldOut": false,
+      "soldOut": true,
       "hidden": false,
       "terpenes": [
         {
@@ -215,8 +215,8 @@
       }
     },
     {
-      "id": "rainbow-rave",
-      "name": "Rainbow Rave",
+      "id": "rainbow-pave",
+      "name": "Rainbow Pave",
       "emoji": "🌈🍭",
       "category": "homegrow",
       "strain": "Hybrid",
@@ -234,7 +234,7 @@
       "badges": [
         "new"
       ],
-      "soldOut": false,
+      "soldOut": true,
       "hidden": false,
       "terpenes": [
         {
