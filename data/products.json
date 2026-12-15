@@ -39,180 +39,6 @@
   ],
   "products": [
     {
-      "id": "runtz-x-jealousy",
-      "name": "Runtz x Jealousy",
-      "emoji": "🍬💚",
-      "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "",
-      "flavor": "candy",
-      "terp": "fruity candy, creamy, sweet gas",
-      "effect": "อารมณ์ดี ผ่อนคลาย บาลานซ์",
-      "feel": "ลูกอมผลไม้ตัดครีมมี่ — หวานแน่นปลายแก๊สนิดๆ",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [
-        "hot"
-      ],
-      "soldOut": false,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 55
-        },
-        {
-          "key": "linalool",
-          "level": 40
-        }
-      ],
-      "profile": {
-        "citrus": 2,
-        "floral": 2,
-        "earthy": 1,
-        "gas": 3,
-        "sweet": 5,
-        "berry": 3
-      }
-    },
-    {
-      "id": "sunset-sherbet",
-      "name": "Sunset Sherbet",
-      "emoji": "🌅🍧",
-      "category": "homegrow",
-      "strain": "Indica",
-      "lineage": "",
-      "flavor": "cream",
-      "terp": "fruity sherbet, creamy, light gas",
-      "effect": "ผ่อนคลาย body นุ่ม ชิลล์ยาว",
-      "feel": "เชอร์เบทผลไม้ครีมมี่ — หวานนุ่ม ชิลล์ยามเย็น",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [],
-      "soldOut": false,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 55
-        },
-        {
-          "key": "myrcene",
-          "level": 45
-        }
-      ],
-      "profile": {
-        "citrus": 3,
-        "floral": 1,
-        "earthy": 1,
-        "gas": 2,
-        "sweet": 4,
-        "berry": 3
-      }
-    },
-    {
-      "id": "dantes-inferno",
-      "name": "Dante's Inferno",
-      "emoji": "🔥😈",
-      "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "Oreoz x Devil Driver",
-      "flavor": "gas",
-      "terp": "cookies & cream, sweet gas, earthy spice",
-      "effect": "ผ่อนคลายหนัก ตัวเบา โล่งหัว",
-      "feel": "คุกกี้ร้อนแรง — หวานเข้ม แก๊สหนัก ฟีลแรง",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [],
-      "soldOut": false,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 55
-        },
-        {
-          "key": "myrcene",
-          "level": 40
-        }
-      ],
-      "profile": {
-        "citrus": 1,
-        "floral": 1,
-        "earthy": 3,
-        "gas": 4,
-        "sweet": 3,
-        "berry": 1
-      }
-    },
-    {
-      "id": "platinum-kush",
-      "name": "Platinum Kush",
-      "emoji": "🥈✨",
-      "category": "homegrow",
-      "strain": "Indica",
-      "lineage": "OG Kush x Afghani",
-      "flavor": "earthy",
-      "terp": "earthy, pepper, sweet hash",
-      "effect": "ง่วง ผ่อนคลาย หิวง่าย",
-      "feel": "คุชคลาสสิก — ดิน พริกไทย หวานนิดๆ หลับสบาย",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [],
-      "soldOut": false,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "myrcene",
-          "level": 55
-        },
-        {
-          "key": "limonene",
-          "level": 40
-        }
-      ],
-      "profile": {
-        "citrus": 1,
-        "floral": 1,
-        "earthy": 5,
-        "gas": 3,
-        "sweet": 2,
-        "berry": 0
-      }
-    },
-    {
       "id": "super-boof",
       "name": "Super Boof",
       "emoji": "🍊🍒",
@@ -299,23 +125,25 @@
       }
     },
     {
-      "id": "vanilla-frosting",
-      "name": "Vanilla Frosting",
-      "emoji": "🧁🍦",
+      "id": "green-crack",
+      "name": "Green Crack",
+      "emoji": "🍏⚡",
       "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "Gelato x Frost OG",
-      "flavor": "cream",
-      "terp": "vanilla, buttercream, sweet",
-      "effect": "ผ่อนคลาย อารมณ์ดี หิวง่าย",
-      "feel": "บัตเตอร์ครีมวานิลลา — หวานนุ่ม ละมุนลิ้น",
+      "strain": "Sativa",
+      "lineage": "Skunk #1 x Afghani",
+      "flavor": "fruit",
+      "terp": "mango, citrus, sweet earth",
+      "effect": "ตื่นตัว โฟกัส พลังงานดี",
+      "feel": "มะม่วงซิตรัสสดๆ — ตาสว่าง เหมาะกับกลางวัน",
       "prices": [
         {
           "label": "1g",
           "price": 80
         }
       ],
-      "badges": [],
+      "badges": [
+        "new"
+      ],
       "soldOut": false,
       "hidden": false,
       "terpenes": [
@@ -324,77 +152,34 @@
           "level": 60
         },
         {
+          "key": "caryophyllene",
+          "level": 45
+        },
+        {
           "key": "pinene",
-          "level": 45
-        },
-        {
-          "key": "caryophyllene",
-          "level": 45
+          "level": 40
         }
       ],
       "profile": {
-        "citrus": 1,
-        "floral": 2,
+        "citrus": 4,
+        "floral": 1,
         "earthy": 2,
-        "gas": 2,
-        "sweet": 5,
+        "gas": 1,
+        "sweet": 3,
         "berry": 1
       }
     },
     {
-      "id": "london-jelly",
-      "name": "London Jelly",
-      "emoji": "🇬🇧🍬",
+      "id": "critical-mango",
+      "name": "Critical Mango",
+      "emoji": "🥭🌿",
       "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "",
-      "flavor": "candy",
-      "terp": "sweet jelly candy, berry, creamy cake",
-      "effect": "ผ่อนคลาย บาลานซ์ดี อารมณ์ดี",
-      "feel": "เยลลี่หวานสไตล์ลอนดอน — นุ่ม หวาน ละมุน",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [],
-      "soldOut": true,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 55
-        },
-        {
-          "key": "linalool",
-          "level": 35
-        }
-      ],
-      "profile": {
-        "citrus": 2,
-        "floral": 2,
-        "earthy": 1,
-        "gas": 2,
-        "sweet": 5,
-        "berry": 3
-      }
-    },
-    {
-      "id": "nam-wah",
-      "name": "Nam Wah",
-      "emoji": "🍌🌿",
-      "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "",
+      "strain": "Indica-Hybrid",
+      "lineage": "Critical x Mango",
       "flavor": "fruit",
-      "terp": "ripe banana, sweet cream, light earth",
-      "effect": "ผ่อนคลาย ชิลล์ สบายๆ",
-      "feel": "กล้วยน้ำว้าหอมหวาน — นุ่มนวล ละมุนคอ",
+      "terp": "ripe mango, sweet, earthy",
+      "effect": "ผ่อนคลาย ตัวเบา ชิลล์",
+      "feel": "มะม่วงสุกหวานฉ่ำ — ปลายดินนุ่มๆ ผ่อนคลายสบาย",
       "prices": [
         {
           "label": "1g",
@@ -402,138 +187,7 @@
         }
       ],
       "badges": [
-        "restock"
-      ],
-      "soldOut": true,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "myrcene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 50
-        },
-        {
-          "key": "caryophyllene",
-          "level": 40
-        }
-      ],
-      "profile": {
-        "citrus": 1,
-        "floral": 1,
-        "earthy": 2,
-        "gas": 1,
-        "sweet": 4,
-        "berry": 2
-      }
-    },
-    {
-      "id": "primetime",
-      "name": "Primetime",
-      "emoji": "⏰✨",
-      "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "",
-      "flavor": "gas",
-      "terp": "sweet gas, fruity, pepper",
-      "effect": "บาลานซ์ อารมณ์ดี",
-      "feel": "หวานผลไม้ตัดแก๊ส — ฟุ้งชัด เต็มปาก",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [],
-      "soldOut": true,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "caryophyllene",
-          "level": 65
-        },
-        {
-          "key": "limonene",
-          "level": 50
-        },
-        {
-          "key": "myrcene",
-          "level": 45
-        }
-      ],
-      "profile": {
-        "citrus": 2,
-        "floral": 1,
-        "earthy": 2,
-        "gas": 4,
-        "sweet": 3,
-        "berry": 2
-      }
-    },
-    {
-      "id": "24-gold",
-      "name": "24 Gold",
-      "emoji": "🥇🍊",
-      "category": "homegrow",
-      "strain": "Hybrid",
-      "lineage": "",
-      "flavor": "fruit",
-      "terp": "tangerine, citrus zest, sweet",
-      "effect": "สดชื่น อารมณ์ดี ตื่นตัว",
-      "feel": "ส้มแทนเจอรีนสดซ่า — สว่าง หอมสะอาด",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 80
-        }
-      ],
-      "badges": [],
-      "soldOut": true,
-      "hidden": false,
-      "terpenes": [
-        {
-          "key": "limonene",
-          "level": 70
-        },
-        {
-          "key": "myrcene",
-          "level": 50
-        },
-        {
-          "key": "caryophyllene",
-          "level": 40
-        }
-      ],
-      "profile": {
-        "citrus": 5,
-        "floral": 2,
-        "earthy": 1,
-        "gas": 1,
-        "sweet": 3,
-        "berry": 1
-      }
-    },
-    {
-      "id": "manzano",
-      "name": "Manzano",
-      "emoji": "🍏✨",
-      "category": "premium",
-      "strain": "Indica",
-      "lineage": "",
-      "flavor": "fruit",
-      "terp": "crisp green apple, sour candy, light gas",
-      "effect": "ผ่อนคลาย body นุ่ม ชิลล์ยาว",
-      "feel": "แอปเปิ้ลเขียวเปรี้ยวซ่า — หอมสดแต่ตัวหนัก ชิลล์ยามค่ำ",
-      "prices": [
-        {
-          "label": "1g",
-          "price": 150
-        }
-      ],
-      "badges": [
-        "topshelf"
+        "new"
       ],
       "soldOut": false,
       "hidden": false,
@@ -543,12 +197,57 @@
           "level": 75
         },
         {
+          "key": "caryophyllene",
+          "level": 45
+        },
+        {
+          "key": "limonene",
+          "level": 35
+        }
+      ],
+      "profile": {
+        "citrus": 2,
+        "floral": 1,
+        "earthy": 3,
+        "gas": 1,
+        "sweet": 4,
+        "berry": 1
+      }
+    },
+    {
+      "id": "rainbow-rave",
+      "name": "Rainbow Rave",
+      "emoji": "🌈🍭",
+      "category": "homegrow",
+      "strain": "Hybrid",
+      "lineage": "",
+      "flavor": "candy",
+      "terp": "sweet candy, fruit, light gas",
+      "effect": "อารมณ์ดี สนุก ผ่อนคลาย",
+      "feel": "หวานลูกอมผลไม้รวม — สดใส ฟีลปาร์ตี้",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 80
+        }
+      ],
+      "badges": [
+        "new"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
           "key": "limonene",
           "level": 60
         },
         {
           "key": "caryophyllene",
-          "level": 45
+          "level": 50
+        },
+        {
+          "key": "linalool",
+          "level": 35
         }
       ],
       "profile": {
@@ -556,8 +255,8 @@
         "floral": 2,
         "earthy": 1,
         "gas": 2,
-        "sweet": 4,
-        "berry": 2
+        "sweet": 5,
+        "berry": 3
       }
     },
     {
