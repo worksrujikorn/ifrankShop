@@ -264,6 +264,51 @@
       }
     },
     {
+      "id": "super-boof",
+      "name": "Super Boof",
+      "emoji": "🍊🍒",
+      "category": "homegrow",
+      "strain": "Hybrid",
+      "lineage": "Black Cherry Punch x Tropicana Cookies",
+      "flavor": "fruit",
+      "terp": "grapefruit, orange, cherry candy",
+      "effect": "อารมณ์ดี ขำง่าย กระฉับกระเฉง",
+      "feel": "ซิตรัสเชอร์รี่สดซ่า — ส้มโอ ส้ม หวานเปรี้ยว",
+      "prices": [
+        {
+          "label": "1g",
+          "price": 80
+        }
+      ],
+      "badges": [
+        "low"
+      ],
+      "soldOut": false,
+      "hidden": false,
+      "terpenes": [
+        {
+          "key": "myrcene",
+          "level": 65
+        },
+        {
+          "key": "limonene",
+          "level": 60
+        },
+        {
+          "key": "caryophyllene",
+          "level": 40
+        }
+      ],
+      "profile": {
+        "citrus": 5,
+        "floral": 1,
+        "earthy": 1,
+        "gas": 2,
+        "sweet": 3,
+        "berry": 3
+      }
+    },
+    {
       "id": "mango-sunrise",
       "name": "Sunburst Haze",
       "emoji": "☀️🍋",
